@@ -1,0 +1,952 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head profile="http://gmpg.org/xfn/11">
+
+	<title>סוכן תרבות</title>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />	
+	<meta name="generator" content="WordPress abc" /> <!-- leave this for stats please -->
+
+	<link rel="stylesheet" href="http://iblog.hasharat.co.il/wp-content/themes/wpd-expanded/style.css" type="text/css" media="screen" />
+	<link rel="alternate" type="application/rss+xml" title="RSS 2.0" href="http://iblog.hasharat.co.il/?feed=rss2" />
+	<link rel="alternate" type="text/xml" title="RSS .92" href="http://iblog.hasharat.co.il/?feed=rss" />
+	<link rel="alternate" type="application/atom+xml" title="Atom 0.3" href="http://iblog.hasharat.co.il/?feed=atom" />
+	<link rel="pingback" href="http://iblog.hasharat.co.il/xmlrpc.php" />
+
+		<link rel='archives' title='June 2008' href='http://iblog.hasharat.co.il/?m=200806' />
+	<link rel='archives' title='May 2008' href='http://iblog.hasharat.co.il/?m=200805' />
+	<link rel='archives' title='April 2008' href='http://iblog.hasharat.co.il/?m=200804' />
+		<link rel="EditURI" type="application/rsd+xml" title="RSD" href="http://iblog.hasharat.co.il/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="http://iblog.hasharat.co.il/wp-includes/wlwmanifest.xml" /> 
+
+	<!-- About Me widget -->
+	<link rel="stylesheet" href="http://iblog.hasharat.co.il/wp-content/plugins/about-me-widget/aboutme.css" type="text/css" media="screen" />
+<link rel="stylesheet" href="http://iblog.hasharat.co.il/wp-content/plugins/ajah-comments/css/ajah-comments.css" type="text/css" media="screen" /><script type='text/javascript' src='http://iblog.hasharat.co.il/wp-content/plugins/ajah-comments/js/ajah.js?ver=1'></script>
+
+<!-- all in one seo pack 1.4.6.8 [212,238] -->
+<!-- /all in one seo pack -->
+<script language="javascript" type="text/javascript">
+<!--
+		function collapseThread( theId ) {
+			var comment = document.getElementById(theId);
+			if(!comment)
+			{
+				alert("ERROR:\nThe document structure is different\nfrom what Threaded Comments expects.\nYou are missing the element '"+theId+"'");
+				return;
+			}
+			var theBody = findBody(comment);
+			if(comment.className.indexOf("collapsed") > -1) {
+				comment.className = comment.className.replace(" collapsed", "");;
+			} else {
+				comment.className += " collapsed";
+			}
+		}
+
+		function expandThread( theId ) {
+			var comment = document.getElementById(theId);
+			if(!comment)
+			{
+				alert("ERROR:\nThe document structure is different\nfrom what Threaded Comments expects.\nYou are missing the element '"+theId+"'");
+				return;
+			}
+			var theBody = findBody(comment);
+			if(comment.className.indexOf("collapsed") > -1) {
+				comment.className = comment.className.replace(" collapsed", "");;
+			} 
+		}
+		
+		function findBody(el)
+		{
+			var divs = el.getElementsByTagName("div");
+			var ret;
+			for(var i = 0; i < divs.length; ++i) {
+				if(divs.item(i).className.indexOf("body") > -1)
+					return divs.item(i);
+			}
+			return false;
+		}
+	
+		function onAddComment() {
+			//checkDocumentIntegrity();
+			var el = document.getElementById("commentform");
+			// Future release: Check if form is filled correctly and mark the form fields.
+			el.submit();
+		}
+		
+		function moveAddCommentBelow(theId, threadId, collapse)
+		{
+			expandThread( theId );
+			var addComment = document.getElementById("addcomment");
+			if(!addComment)
+			{
+			  	alert("ERROR:\nThreaded Comments can't find the 'addcomment' div.\nThis is probably because you have changed\nthe comments.php file.\nMake sure there is a tag around the form\nthat has the id 'addcomment'"); 
+				return
+			}
+			var comment = document.getElementById(theId);
+			if(collapse)
+			{
+				for(var i = 0; i < comment.childNodes.length; ++i) {
+					var c = comment.childNodes.item(i);
+					if(typeof(c.className) == "string" && c.className.indexOf("collapsed")<0) {
+						c.className += " collapsed";
+					}
+				}
+			}
+			addComment.parentNode.removeChild(addComment);
+
+			comment.appendChild(addComment);
+			if(comment.className.indexOf("alt")>-1) {
+				addComment.className = addComment.className.replace(" alt", "");					
+			} else {
+				addComment.className += " alt";
+			}
+		        var replyId = document.getElementById("comment_reply_ID");
+			if(replyId == null)
+			{
+				alert("Brians Threaded Comments Error:\nThere is no hidden form field called\n'comment_reply_ID'. This is probably because you\nchanged the comments.php file and forgot\nto include the field. Please take a look\nat the original comments.php and copy the\nform field over.");
+			}
+			replyId.value = threadId;
+			var reRootElement = document.getElementById("reroot");
+			if(reRootElement == null)
+			{
+				alert("Brians Threaded Comments Error:\nThere is no anchor tag called 'reroot' where\nthe comment form starts.\nPlease compare your comments.php to the original\ncomments.php and copy the reroot anchor tag over.");
+			}
+			reRootElement.style.display = "block";
+			var aTags = comment.getElementsByTagName("A");
+			var anc = aTags.item(0).id;
+			//document.location.href = "#"+anc;
+			document.getElementById("comment").focus();
+		}
+
+		function checkDocumentIntegrity()
+		{
+			str = "";
+			
+			str += checkElement("reroot","div tag");
+			str += checkElement("addcomment", "div tag");
+			str += checkElement("comment_reply_ID", "hidden form field");
+			str += checkElement("content", "div tag");
+			str += checkElement("comment", "textfield");
+			str += checkElement("addcommentanchor", "anchor tag");
+			
+			if(str != "")
+			{
+				str = "Brian's Threaded Comments are missing some of the elements that are required for it to function correctly.\nThis is probably the because you have changed the original comments.php that was included with the plugin.\n\nThese are the errors:\n" + str;
+				str += "\nYou should compare your comments.php with the original comments.php and make sure the required elements have not been removed.";
+
+				alert(str);
+			}
+		}
+               
+		function checkElement(theId, elDesc)
+		{
+			var el = document.getElementById(theId);
+			if(!el)
+			{
+				if(elDesc == null)
+					elDesc = "element";
+				return "- The "+elDesc+" with the ID '" +theId + "' is missing\n"; 
+			}
+			else 
+				return "";
+		}
+		
+		function reRoot()
+		{
+			var addComment = document.getElementById("addcomment");			
+			var reRootElement = document.getElementById("reroot");
+			reRootElement.style.display = "none";
+			var content = document.getElementById("content");
+			addComment.parentNode.removeChild(addComment);
+			content.appendChild(addComment);
+			addComment.className = addComment.className.replace(" alt", "");
+			document.location.href = "#addcommentanchor";
+			document.getElementById("comment").focus();				
+			document.getElementById("comment_reply_ID").value = "0";
+		}			
+		
+		function changeCommentSize(d)
+		{
+			var el = document.getElementById("comment");
+			var height = parseInt(el.style.height);
+			if(!height && el.offsetHeight)
+				height = el.offsetHeight;
+			height += d;
+			if(height < 20) 
+				height = 20;
+			el.style.height = height+"px";
+		}		
+-->
+</script>
+<style type="text/css">
+.comment 
+{
+	position: 				relative;
+	margin:					3px;
+	margin-top:				6px;
+/*	border: 				1px solid #666; */
+	padding:				4px 8px 4px 4px;
+	background-color:		#fff;
+}
+
+.odd
+{
+	background-color: #f8f8f8;
+}
+
+.comment div {
+	position: 				relative;
+}
+
+.comment .comment img
+{
+	margin: 				0px;
+}
+
+.comment .collapseicon 
+{
+	width: 					13px;
+	height: 				13px;
+	overflow:				hidden;
+	background-image: 		url(http://iblog.hasharat.co.il/wp-content/plugins/briansthreadedcomments.php?image=subthread-open.png);
+}
+
+.collapsed .collapseicon 
+{
+	background-image: 		url(http://iblog.hasharat.co.il/wp-content/plugins/briansthreadedcomments.php?image=subthread.png);
+}
+
+
+.comment .reply {
+	text-align: 			right;
+	font-size: 				80%;
+	padding: 				0px 6px 6px 0px;
+}
+
+.comment
+{
+	border: 	1px solid #ddd;
+	margin-top: 			10px;
+}
+
+input#subscribe
+{
+	width: auto;
+}
+
+.comment .body .content
+{
+	padding:				0px 3px 0px 3px;
+	width: 					100%;	
+	overflow: 				auto; 
+}
+
+.comment .title abbr
+{
+	border: none;
+}
+
+.collapsed .body, .collapsed .comment
+{
+	display:				none;
+}
+/*
+#addcomment small, #addcomment div
+{
+	padding:				3px;
+}
+*/
+#commentform textarea {
+	width: 97%;
+}
+</style>
+	<!-- Category LiveBookmarks Plus (2.3.0) by Monzilla Media ( monzilla.biz ) -->
+	<link rel="alternate" type="application/rss+xml" title="סוכן תרבות: נקודת קיצון" href="http://iblog.hasharat.co.il?feed=rss2&amp;cat=1" />
+	<link rel="alternate" type="application/rss+xml" title="סוכן תרבות: מבזקים" href="http://iblog.hasharat.co.il?feed=rss2&amp;cat=12" />
+	<link rel="alternate" type="application/rss+xml" title="סוכן תרבות: israel underground" href="http://iblog.hasharat.co.il?feed=rss2&amp;cat=13" />
+	<link rel="alternate" type="application/rss+xml" title="סוכן תרבות: עובד כללי" href="http://iblog.hasharat.co.il?feed=rss2&amp;cat=15" />
+	<link rel="alternate" type="application/rss+xml" title="סוכן תרבות: תורמי תוכן" href="http://iblog.hasharat.co.il?feed=rss2&amp;cat=16" />
+	<link rel="alternate" type="application/rss+xml" title="סוכן תרבות: המלצות בזק" href="http://iblog.hasharat.co.il?feed=rss2&amp;cat=17" />
+	<link rel="alternate" type="application/rss+xml" title="סוכן תרבות: Comments" href="http://iblog.hasharat.co.il/?feed=comments-rss2" />
+<script type="text/javascript">
+// <![CDATA[
+// These variables are part of the Collapsing Archives Plugin version: 0.8.9
+// Copyright 2007 Robert Felty (robfelty.com)
+collapsArchExpCurrYear = true;
+;
+collapsArchExpCurrMonth = false;
+function expandArch( e ) {
+	if( e.target ) {
+		src = e.target;
+	}
+	else {
+		src = window.event.srcElement;
+	}
+
+	srcList = src.parentNode;
+	childList = null;
+
+	for( i = 0; i < srcList.childNodes.length; i++ ) {
+		if( srcList.childNodes[i].nodeName.toLowerCase() == 'ul' ) {
+			childList = srcList.childNodes[i];
+		}
+	}
+
+	if( src.getAttribute( 'class' ) == 'collapsArch hide' ) {
+		childList.style.display = 'none';
+		src.setAttribute('class','collapsArch show');
+		src.setAttribute('title','click to expand');
+    src.innerHTML='+';
+	}
+	else {
+		childList.style.display = '';
+		src.setAttribute('class','collapsArch hide');
+		src.setAttribute('title','click to collapse');
+    src.innerHTML='&mdash;';
+	}
+
+	if( e.preventDefault ) {
+		e.preventDefault();
+	}
+
+	return false;
+}
+;
+// ]]>
+</script>
+<style type='text/css'>
+		@import 'http://iblog.hasharat.co.il/wp-content/plugins/collapsing-archives/collapsArch.css';
+    </style>
+<style type='text/css'>
+		@import 'http://iblog.hasharat.co.il/wp-content/plugins/collapsing-categories/collapsCat.css';
+    </style>
+<script type="text/javascript">
+// <![CDATA[
+// These variables are part of the Collapsing Categories Plugin version: 0.5.8
+// Copyright 2007 Robert Felty (robfelty.com)
+function expandCat( e ) {
+    if( e.target ) {
+      src = e.target;
+    }
+    else {
+      src = window.event.srcElement;
+    }
+
+    srcList = src.parentNode;
+    childList = null;
+
+    for( i = 0; i < srcList.childNodes.length; i++ ) {
+      if( srcList.childNodes[i].nodeName.toLowerCase() == 'ul' ) {
+        childList = srcList.childNodes[i];
+      }
+    }
+
+    if( src.getAttribute( 'class' ) == 'collapsCat hide' ) {
+      childList.style.display = 'none';
+      src.setAttribute('class','collapsCat show');
+      src.setAttribute('title','click to expand');
+      src.innerHTML='+';
+    }
+    else {
+      childList.style.display = '';
+      src.setAttribute('class','collapsCat hide');
+      src.setAttribute('title','click to collapse');
+      src.innerHTML='&mdash;';
+    }
+
+    if( e.preventDefault ) {
+      e.preventDefault();
+    }
+
+    return false;
+  }
+// ]]>
+</script>
+
+			<!-- Added by "del.icio.us - Bookmark this!", a WordPress Plugin of Arne Brachhold, v1.2 -->
+			<script type="text/javascript" language="JavaScript">
+				//<![CDATA[
+				//Bookmark on del.icio.us
+				function dbt_bookmark(targetURL,service) {
+					//URL of this document
+					if(!service) service='delicious';
+					var loc=(targetURL && targetURL.length>0?targetURL:location.href);
+					//Strip out any anchors
+					var apos=loc.indexOf('#');
+					loc=encodeURIComponent((apos>0?loc.substring(0,apos):loc));
+					
+					//Get Title and encode
+					var title = encodeURIComponent(document.title); 
+					
+					var url='';
+					
+					//Redirect to service
+					if(service=='digg') url='http://www.digg.com/submit?phase=2&url=' + loc + '&title=' + title;
+					else if(service=='newsvine') url='http://www.newsvine.com/_tools/seed&save?u=' + loc + '&h=' + title;
+					else if(service=='furl') url='http://www.furl.net/storeIt.jsp?p=1&u='+ loc +'&t=' + title;
+					else if(service=='blinklist') url='http://www.blinklist.com/index.php?Action=Blink/addblink.php&Description=&Url=' + loc + '&Title=' + title;
+					else url='http://del.icio.us/post?v=2&url=' + loc + '&amp;title=' + title;
+					
+					location.href = url;
+					return false;
+				}
+				//]]>
+			</script>
+			
+<script src="http://iblog.hasharat.co.il/wp-content/plugins/embed_quicktime/jquery-1.2.1.pack.js" type="text/javascript"></script>
+
+<script src="http://iblog.hasharat.co.il/wp-content/plugins/embed_quicktime/jquery.embedquicktime.js" type="text/javascript"></script>
+<script type="text/javascript" charset="utf-8">
+  jQuery.noConflict();
+  jQuery(document).ready(function() {
+    jQuery.embedquicktime({jquery: "http://iblog.hasharat.co.il/wp-content/plugins/embed_quicktime/jquery-1.2.1.pack.js", plugin: "http://iblog.hasharat.co.il/wp-content/plugins/embed_quicktime/jquery.embedquicktime.js"});
+  });
+  </script><script type="text/javascript"><!-- 
+	 
+	            function addEvent(elm, evType, fn, useCapture) 
+	            // addEvent and removeEvent 
+	            // cross-browser event handling for IE5+,  NS6 and Mozilla 
+	            // By Scott Andrew 
+	            { 
+	              if (elm.addEventListener){ 
+	                  elm.addEventListener(evType, fn, useCapture); 
+	                  return true; 
+	              } else if (elm.attachEvent){ 
+	                  var r = elm.attachEvent("on"+evType, fn); 
+	                  return r; 
+	              } else { 
+	                  alert("Handler could not be removed"); 
+	              } 
+	            }  
+	            function externalLinks() { 
+	             if (!document.getElementsByTagName) return; 
+	             var anchors = document.getElementsByTagName("a"); 
+				 var newwindows =0;
+	             for (var i=0; i<anchors.length; i++) { 
+	               var anchor = anchors[i]; 
+	               if (anchor.getAttribute("href") && anchor.getAttribute("rel") == "external") {
+	                        anchor.setAttribute("target","_blank"); 
+							newwindows++;
+					}
+	             } 
+	            } 
+	 
+	            addEvent(window, "load", externalLinks); 
+
+	            //--> 
+	            </script> 
+	            <link rel="stylesheet" href="http://iblog.hasharat.co.il/wp-content/plugins/googlepr/googlepr.css" />
+<script type="text/javascript" src="http://iblog.hasharat.co.il/wp-content/plugins/googlepr/phprpc_client.js"></script>
+<script type="text/javascript" src="http://iblog.hasharat.co.il/wp-content/plugins/googlepr/googlepr.js"></script>
+<script src="http://iblog.hasharat.co.il/wp-content/plugins/enhanced-links/js/enhanced-links.js" type="text/javascript" ></script>
+	<script type='text/javascript' src='http://iblog.hasharat.co.il/wp-content/plugins/microaudio/jquery.js.php?ver=1.2.3'></script>
+<script type='text/javascript' src='http://iblog.hasharat.co.il/wp-content/plugins/microaudio/microAudio.js.php?siteurl=http://iblog.hasharat.co.il&autostart=no&autoconfig=false'></script>
+<link rel="stylesheet" href="/wp-content/plugins/mp3inline/css/player.css" type="text/css" media="screen" />
+<script type="text/javascript" src="/wp-content/plugins/mp3inline/javascripts/prototype.js"></script>
+<script type="text/javascript" src="/wp-content/plugins/mp3inline/javascripts/domready.js"></script>
+<script type="text/javascript" src="/wp-content/plugins/mp3inline/javascripts/sprintf.js"></script>
+<script type="text/javascript" src="/wp-content/plugins/mp3inline/javascripts/Sound.js"></script>
+<script type="text/javascript" src="/wp-content/plugins/mp3inline/javascripts/Player.js"></script>
+<script type="text/javascript" src="/wp-content/plugins/mp3inline/javascripts/scriptaculous.js"></script>
+		<link rel="stylesheet" href="http://iblog.hasharat.co.il/wp-content/plugins/pageview/pageview.css" type="text/css" media="screen" title="no title" charset="utf-8"/>
+		<script type="text/javascript" src="http://iblog.hasharat.co.il/wp-includes/js/jquery/jquery.js"></script><script type="text/javascript" src="http://iblog.hasharat.co.il/wp-content/plugins/pb-embedflash/js/sbadapter/shadowbox-jquery.js"></script><script type="text/javascript" src="http://iblog.hasharat.co.il/wp-content/plugins/pb-embedflash/js/shadowbox.js"></script><script type="text/javascript">window.onload = function() {var options ={assetURL:'',loadingImage:'http://iblog.hasharat.co.il/wp-content/plugins/pb-embedflash/css/images/loading.gif',flvPlayer:'http://iblog.hasharat.co.il/wp-content/plugins/pb-embedflash/swf/mediaplayer.swf',animate:true,animSequence:'wh',overlayColor:'#000',overlayOpacity:0.85,overlayBgImage:'http://iblog.hasharat.co.il/wp-content/plugins/pb-embedflash/css/images/overlay-85.png',listenOverlay:true,autoplayMovies:true,showMovieControls:true,resizeDuration:0.35,fadeDuration:0.35,displayNav:true,continuous:false,displayCounter:true,counterType:'default',viewportPadding:20,handleLgImages:'resize',initialHeight:160,initialWidth:320,enableKeys:true,keysClose:['c', 'q', 27],keysPrev:['p', 37],keysNext:['n', 39],handleUnsupported:'',text: {cancel:'Cancel',loading: 'loading',close:'<span class="shortcut">C</span>lose',next:'<span class="shortcut">N</span>ext',prev:'<span class="shortcut">P</span>revious',errors:{single: 'You must install the <a href="{0}">{1}</a> browser plugin to view this content.',shared: 'You must install both the <a href="{0}">{1}</a> and <a href="{2}">{3}</a> browser plugins to view this content.',either: 'You must install either the <a href="{0}">{1}</a> or the <a href="{2}">{3}</a> browser plugin to view this content.'}}};Shadowbox.init(options);}</script><link rel="stylesheet" type="text/css" media="screen" href="http://iblog.hasharat.co.il/wp-content/plugins/pb-embedflash/css/shadowbox.css" /><script src="http://iblog.hasharat.co.il/wp-content/plugins/wordphonic/ephonic/swfobject.js" type="text/javascript"></script><script type="text/javascript" src="http://iblog.hasharat.co.il/wp-content/plugins/wordpress-tweaks/tweaks.php?js=functions"></script>
+<link rel="stylesheet" type="text/css" media="screen" href="http://iblog.hasharat.co.il/wp-content/plugins/wordpress-tweaks/tweaks.php?css=footer_count" />
+<style type="text/css" media="screen">
+
+/* Begin Contact Form CSS */
+.contactform {
+	position: static;
+	overflow: hidden;
+}
+
+.contactleft {
+	width: 25%;
+	text-align: left;
+	clear: both;
+	float: right;
+	display: inline;
+	padding: 4px;
+	margin: 5px 0;
+}
+
+.contactright {
+	width: 70%;
+	text-align: right;
+	float: left;
+	display: inline;
+	padding: 4px;
+	margin: 5px 0;
+}
+
+.contacterror {
+	border: 1px solid #ff0000;
+}
+/* End Contact Form CSS */
+
+	</style>
+
+<link rel="stylesheet" href="http://iblog.hasharat.co.il/wp-content/plugins/wp-page-numbers/Lohet/wp-page-numbers.css" type="text/css" media="screen" />
+<!-- Start Of Script Generated By WP-PageNavi 2.30 -->
+<link rel="stylesheet" href="http://iblog.hasharat.co.il/wp-content/plugins/wp-pagenavi/pagenavi-css.css" type="text/css" media="screen" />
+<!-- End Of Script Generated By WP-PageNavi 2.30 -->
+
+<!-- Start Of Script Generated By WP-PostRatings 1.30 -->
+<script type='text/javascript' src='http://iblog.hasharat.co.il/wp-includes/js/tw-sack.js?ver=1.6.1'></script>
+<script type='text/javascript' src='http://iblog.hasharat.co.il/wp-content/plugins/wp-postratings/postratings-js.php?ver=1.30'></script>
+<link rel="stylesheet" href="http://iblog.hasharat.co.il/wp-content/plugins/wp-postratings/postratings-css.css" type="text/css" media="screen" />
+<!-- End Of Script Generated By WP-PostRatings 1.30 -->
+
+<!-- Start Of Script Generated By WP-UserOnline 2.30 -->
+<script type="text/javascript">
+/* <![CDATA[ */
+	var useronline_ajax_url = 'http://iblog.hasharat.co.il/wp-content/plugins/wp-useronline/wp-useronline.php';
+	var useronline_timeout = 300000;
+/* ]]> */
+</script>
+<script type='text/javascript' src='http://iblog.hasharat.co.il/wp-content/plugins/wp-useronline/useronline-js-packed.js?ver=2.30'></script>
+<!-- End Of Script Generated By WP-UserOnline 2.30 -->
+<link href="http://iblog.hasharat.co.il/wp-content/themes/wpd-expanded/style.php" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" href="http://iblog.hasharat.co.il/wp-content/plugins/minimeta-widget/minimeta-widget.css" type="text/css" media="screen" /></head>
+<body>
+
+<div id="container">
+
+	<div id="header">
+
+<h1><a href="http://iblog.hasharat.co.il" title="סוכן תרבות דף הבית">סוכן תרבות</a></h1>
+
+	</div>
+
+	<div class="sidebar">
+<ul>
+<li id="video-153568311" class="widget widget_video"><h2 class="widgettitle">קליפ השבוע</h2>
+<p class="video_widget_before_video">גנגסטר אמריקאי</p><object type="application/x-shockwave-flash" width="160" height="120" data="http://www.youtube.com/v/FsrN3qxX2Yw"><param name="movie" value="http://www.youtube.com/v/FsrN3qxX2Yw" /><param name="wmode" value="transparent" /><param name="quality" value="high" /></object></li>
+<li id="samsarin-php-4" class="widget spw_widget"> <h3><a href="http://iblog.hasharat.co.il/?feed=rss2&cat=17" title="המלצות בזק">
+<img src="http://iblog.hasharat.co.il/wp-includes/images/rss.png" alt="RSS" style="position:relative;left:0px;" /></a><a href="http://iblog.hasharat.co.il/?cat=17" title="More asides.">המלצות בזק</a></h3>
+<div class="aside_post">
+<a href="http://iblog.hasharat.co.il/?p=62">Primal Scream - Urban Guerilla</a> #
+</div>
+<div class="aside_post">
+<a href="http://iblog.hasharat.co.il/?p=57">Snoop Dogg feat. Willie Nelson - My Medicine</a> #
+</div>
+<div class="aside_post">
+<a href="http://iblog.hasharat.co.il/?p=53">Jon Sonnenberg - The Door With 5000 Locks</a> #
+</div>
+<div class="aside_post">
+<a href="http://iblog.hasharat.co.il/?p=49">the verve - love is noise</a> #
+</div>
+ </li>
+<li id="samsarin-php-1" class="widget spw_widget"> <h3><a href="http://iblog.hasharat.co.il/?feed=rss2&cat=12" title="מבזקים">
+<img src="http://iblog.hasharat.co.il/wp-includes/images/rss.png" alt="RSS" style="position:relative;left:0px;" /></a><a href="http://iblog.hasharat.co.il/?cat=12" title="More asides.">מבזקים</a></h3>
+<div class="aside_post">
+<a href="http://iblog.hasharat.co.il/?p=66">גיבור סיטאר</a>
+<div style="text-align: center;margin: 3px;"><script type="text/javascript"><!--
+google_ad_client = "pub-";
+google_alternate_color = "FFFFFF";
+google_ad_width = ;
+google_ad_height = ;
+google_ad_format = "_as";
+google_ad_type = "";
+google_ad_channel ="";
+google_color_border = "";
+google_color_link = "";
+google_color_bg = "";
+google_color_text = "";
+google_color_url = "";
+google_ui_features = "";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script></div><p>השמועה החזקה שרצה: גיטאר הירו ביטלס. כן, תאמינו. יוקו אונו ואוליביה האריסון, כך <a href="http://www.nytimes.com/2008/06/25/opinion/25wed4.html?_r=3&#038;ref=opinion&#038;oref=slogin&#038;oref=slogin&#038;oref=slogin" onclick="urchinTracker('/outgoing/www.nytimes.com/2008/06/25/opinion/25wed4.html?_r=3_038_ref=opinion_038_oref=slogin_038_oref=slogin_038_oref=slogin&amp;referer=');">טוענים</a>, נמצאות במו&#8221;מ עם יוצרי המשחק, ה-MTV, על גרסת משחק רשמית של הלהקה. ובתוך כך היא תהפוך גם רשמית ל&#8221;מסחרית&#8221;, משהו שפעם חבריה סירבו בתוקף להיות. אבל המטרה מקדמת את האמצעים</p>
+<p class="bookmark-me"><a title="technorati.com" href="http://www.technorati.com/faves?add=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D66" onclick="urchinTracker('/outgoing/www.technorati.com/faves?add=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D66&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/technorati.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="del.icio.us" href="http://del.icio.us/post?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D66&amp;title=%D7%92%D7%99%D7%91%D7%95%D7%A8+%D7%A1%D7%99%D7%98%D7%90%D7%A8" onclick="urchinTracker('/outgoing/del.icio.us/post?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D66_amp_title=_D7_92_D7_99_D7_91_D7_95_D7_A8+_D7_A1_D7_99_D7_98_D7_90_D7_A8&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/delicious.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="stumbleupon.com" href="http://www.stumbleupon.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D66&amp;title=%D7%92%D7%99%D7%91%D7%95%D7%A8+%D7%A1%D7%99%D7%98%D7%90%D7%A8" onclick="urchinTracker('/outgoing/www.stumbleupon.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D66_amp_title=_D7_92_D7_99_D7_91_D7_95_D7_A8+_D7_A1_D7_99_D7_98_D7_90_D7_A8&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/stumbleupon.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="digg.com" href="http://digg.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D66&amp;title=%D7%92%D7%99%D7%91%D7%95%D7%A8+%D7%A1%D7%99%D7%98%D7%90%D7%A8" onclick="urchinTracker('/outgoing/digg.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D66_amp_title=_D7_92_D7_99_D7_91_D7_95_D7_A8+_D7_A1_D7_99_D7_98_D7_90_D7_A8&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/digg.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.facebook.com" href="http://www.facebook.com/share.php?u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D66&amp;t=%D7%92%D7%99%D7%91%D7%95%D7%A8+%D7%A1%D7%99%D7%98%D7%90%D7%A8" onclick="urchinTracker('/outgoing/www.facebook.com/share.php?u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D66_amp_t=_D7_92_D7_99_D7_91_D7_95_D7_A8+_D7_A1_D7_99_D7_98_D7_90_D7_A8&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/facebook.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="bookmarks.yahoo.com" href="http://bookmarks.yahoo.com/toolbar/savebm?opener=tb&amp;u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D66" onclick="urchinTracker('/outgoing/bookmarks.yahoo.com/toolbar/savebm?opener=tb_amp_u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D66&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/yahoo.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.google.com" href="http://www.google.com/bookmarks/mark?op=edit&amp;output=popup&amp;bkmk=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D66&amp;title=%D7%92%D7%99%D7%91%D7%95%D7%A8+%D7%A1%D7%99%D7%98%D7%90%D7%A8" onclick="urchinTracker('/outgoing/www.google.com/bookmarks/mark?op=edit_amp_output=popup_amp_bkmk=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D66_amp_title=_D7_92_D7_99_D7_91_D7_95_D7_A8+_D7_A1_D7_99_D7_98_D7_90_D7_A8&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/google.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a href="http://reddit.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D66&amp;title=%D7%92%D7%99%D7%91%D7%95%D7%A8+%D7%A1%D7%99%D7%98%D7%90%D7%A8" onclick="urchinTracker('/outgoing/reddit.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D66_amp_title=_D7_92_D7_99_D7_91_D7_95_D7_A8+_D7_A1_D7_99_D7_98_D7_90_D7_A8&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/reddit.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> </p></div>
+<div class="aside_post">
+<a href="http://iblog.hasharat.co.il/?p=64">מזל טוב</a>
+<div style="text-align: center;margin: 3px;"><script type="text/javascript"><!--
+google_ad_client = "pub-";
+google_alternate_color = "FFFFFF";
+google_ad_width = ;
+google_ad_height = ;
+google_ad_format = "_as";
+google_ad_type = "";
+google_ad_channel ="";
+google_color_border = "";
+google_color_link = "";
+google_color_bg = "";
+google_color_text = "";
+google_color_url = "";
+google_ui_features = "";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script></div><p>אווריל לאווין שברה היום את שיא הצפיות ביוטיוב, והדיחה את &#8220;אבולושן אוף דאנס&#8221; . אלא שהשיא היה ברמיה, אז מה החכמה? לפני שבוע וחצי המעריצים שלה החלו ב&#8221;קמפיין&#8221; למען קביעת שיא חדש כסרטון הראשון שיעבור את ה-100,000,000. נכון לאז היו חסרים לה 13 מיליון צפיות וזה לא בשמים בכלל, במיוחד כשיש את הפטנט: שימוש ב&#8221;נשק סודי&#8221; <a href="http://www.avrilbandaids.com/youtubeviewer.html" onclick="urchinTracker('/outgoing/www.avrilbandaids.com/youtubeviewer.html?referer=');">בוט</a> שעושה אוטו-ריפרש בכל 15 שניות. התוצאות לא מאחרות לבוא: בשלושת הימים האחרונים 1.3 מיליון צפיות, כשבשבוע שלפני כן &#8220;רק&#8221; 100,000. איך זה קורה? כנראה שגם צ&#8217;יטים זה טרנד, אם כמה וכמה אנשים מריצים את הבוט במקביל היעילות שלו מוכפלת פי המון.</p>
+<p class="bookmark-me"><a title="technorati.com" href="http://www.technorati.com/faves?add=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D64" onclick="urchinTracker('/outgoing/www.technorati.com/faves?add=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D64&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/technorati.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="del.icio.us" href="http://del.icio.us/post?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D64&amp;title=%D7%9E%D7%96%D7%9C+%D7%98%D7%95%D7%91" onclick="urchinTracker('/outgoing/del.icio.us/post?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D64_amp_title=_D7_9E_D7_96_D7_9C+_D7_98_D7_95_D7_91&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/delicious.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="stumbleupon.com" href="http://www.stumbleupon.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D64&amp;title=%D7%9E%D7%96%D7%9C+%D7%98%D7%95%D7%91" onclick="urchinTracker('/outgoing/www.stumbleupon.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D64_amp_title=_D7_9E_D7_96_D7_9C+_D7_98_D7_95_D7_91&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/stumbleupon.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="digg.com" href="http://digg.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D64&amp;title=%D7%9E%D7%96%D7%9C+%D7%98%D7%95%D7%91" onclick="urchinTracker('/outgoing/digg.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D64_amp_title=_D7_9E_D7_96_D7_9C+_D7_98_D7_95_D7_91&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/digg.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.facebook.com" href="http://www.facebook.com/share.php?u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D64&amp;t=%D7%9E%D7%96%D7%9C+%D7%98%D7%95%D7%91" onclick="urchinTracker('/outgoing/www.facebook.com/share.php?u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D64_amp_t=_D7_9E_D7_96_D7_9C+_D7_98_D7_95_D7_91&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/facebook.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="bookmarks.yahoo.com" href="http://bookmarks.yahoo.com/toolbar/savebm?opener=tb&amp;u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D64" onclick="urchinTracker('/outgoing/bookmarks.yahoo.com/toolbar/savebm?opener=tb_amp_u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D64&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/yahoo.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.google.com" href="http://www.google.com/bookmarks/mark?op=edit&amp;output=popup&amp;bkmk=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D64&amp;title=%D7%9E%D7%96%D7%9C+%D7%98%D7%95%D7%91" onclick="urchinTracker('/outgoing/www.google.com/bookmarks/mark?op=edit_amp_output=popup_amp_bkmk=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D64_amp_title=_D7_9E_D7_96_D7_9C+_D7_98_D7_95_D7_91&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/google.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a href="http://reddit.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D64&amp;title=%D7%9E%D7%96%D7%9C+%D7%98%D7%95%D7%91" onclick="urchinTracker('/outgoing/reddit.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D64_amp_title=_D7_9E_D7_96_D7_9C+_D7_98_D7_95_D7_91&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/reddit.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> </p></div>
+<div class="aside_post">
+<a href="http://iblog.hasharat.co.il/?p=63">אוסף כפול לכמיקל בראדרס</a>
+<div style="text-align: center;margin: 3px;"><script type="text/javascript"><!--
+google_ad_client = "pub-2941637122112958";
+google_alternate_color = "FFFFFF";
+google_ad_width = ;
+google_ad_height = ;
+google_ad_format = "_as";
+google_ad_type = "";
+google_ad_channel ="1838017730";
+google_color_border = "";
+google_color_link = "";
+google_color_bg = "";
+google_color_text = "";
+google_color_url = "";
+google_ui_features = "";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script></div><p>עוד <a href="http://www.xfm.co.uk/news/2008/the-chemical-brothers-best-of-on-the-way" onclick="urchinTracker('/outgoing/www.xfm.co.uk/news/2008/the-chemical-brothers-best-of-on-the-way?referer=');">אוסף</a>? הרי רק לפני רגע הוצאתם אחד כזה. אז זהו, שמסתבר ש-א&#8217; יצאו מאז שני אלבומים, חמש שנים בכל זאת. ו-ב&#8217; זו ההזדמנות להוציא את כל הקטעים בסדרת &#8220;Electronic Battle Weapons&#8221; תחת כותר אחד. עד כה היו 9 כאלה, העשירי הושמע ביום שישי אצל פיט טונג (למרות שכל רדיו ריפ שהיה הוסר מהרשת) והוא יוצע להורדה חינמית ב-4 לאוגוסט תחת השם &#8220;Midnight Madness&#8221;. אבל זה הדיסק השני מאוסף כפול, הראשון יכלול 14 סינגלים, אחד מהם שיר חדש, &#8220;Keep My Composure&#8221; עם ספאנק רוק.</p>
+<p class="bookmark-me"><a title="technorati.com" href="http://www.technorati.com/faves?add=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D63" onclick="urchinTracker('/outgoing/www.technorati.com/faves?add=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D63&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/technorati.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="del.icio.us" href="http://del.icio.us/post?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D63&amp;title=%D7%90%D7%95%D7%A1%D7%A3+%D7%9B%D7%A4%D7%95%D7%9C+%D7%9C%D7%9B%D7%9E%D7%99%D7%A7%D7%9C+%D7%91%D7%A8%D7%90%D7%93%D7%A8%D7%A1" onclick="urchinTracker('/outgoing/del.icio.us/post?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D63_amp_title=_D7_90_D7_95_D7_A1_D7_A3+_D7_9B_D7_A4_D7_95_D7_9C+_D7_9C_D7_9B_D7_9E_D7_99_D7_A7_D7_9C+_D7_91_D7_A8_D7_90_D7_93_D7_A8_D7_A1&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/delicious.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="stumbleupon.com" href="http://www.stumbleupon.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D63&amp;title=%D7%90%D7%95%D7%A1%D7%A3+%D7%9B%D7%A4%D7%95%D7%9C+%D7%9C%D7%9B%D7%9E%D7%99%D7%A7%D7%9C+%D7%91%D7%A8%D7%90%D7%93%D7%A8%D7%A1" onclick="urchinTracker('/outgoing/www.stumbleupon.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D63_amp_title=_D7_90_D7_95_D7_A1_D7_A3+_D7_9B_D7_A4_D7_95_D7_9C+_D7_9C_D7_9B_D7_9E_D7_99_D7_A7_D7_9C+_D7_91_D7_A8_D7_90_D7_93_D7_A8_D7_A1&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/stumbleupon.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="digg.com" href="http://digg.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D63&amp;title=%D7%90%D7%95%D7%A1%D7%A3+%D7%9B%D7%A4%D7%95%D7%9C+%D7%9C%D7%9B%D7%9E%D7%99%D7%A7%D7%9C+%D7%91%D7%A8%D7%90%D7%93%D7%A8%D7%A1" onclick="urchinTracker('/outgoing/digg.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D63_amp_title=_D7_90_D7_95_D7_A1_D7_A3+_D7_9B_D7_A4_D7_95_D7_9C+_D7_9C_D7_9B_D7_9E_D7_99_D7_A7_D7_9C+_D7_91_D7_A8_D7_90_D7_93_D7_A8_D7_A1&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/digg.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.facebook.com" href="http://www.facebook.com/share.php?u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D63&amp;t=%D7%90%D7%95%D7%A1%D7%A3+%D7%9B%D7%A4%D7%95%D7%9C+%D7%9C%D7%9B%D7%9E%D7%99%D7%A7%D7%9C+%D7%91%D7%A8%D7%90%D7%93%D7%A8%D7%A1" onclick="urchinTracker('/outgoing/www.facebook.com/share.php?u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D63_amp_t=_D7_90_D7_95_D7_A1_D7_A3+_D7_9B_D7_A4_D7_95_D7_9C+_D7_9C_D7_9B_D7_9E_D7_99_D7_A7_D7_9C+_D7_91_D7_A8_D7_90_D7_93_D7_A8_D7_A1&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/facebook.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="bookmarks.yahoo.com" href="http://bookmarks.yahoo.com/toolbar/savebm?opener=tb&amp;u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D63" onclick="urchinTracker('/outgoing/bookmarks.yahoo.com/toolbar/savebm?opener=tb_amp_u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D63&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/yahoo.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.google.com" href="http://www.google.com/bookmarks/mark?op=edit&amp;output=popup&amp;bkmk=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D63&amp;title=%D7%90%D7%95%D7%A1%D7%A3+%D7%9B%D7%A4%D7%95%D7%9C+%D7%9C%D7%9B%D7%9E%D7%99%D7%A7%D7%9C+%D7%91%D7%A8%D7%90%D7%93%D7%A8%D7%A1" onclick="urchinTracker('/outgoing/www.google.com/bookmarks/mark?op=edit_amp_output=popup_amp_bkmk=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D63_amp_title=_D7_90_D7_95_D7_A1_D7_A3+_D7_9B_D7_A4_D7_95_D7_9C+_D7_9C_D7_9B_D7_9E_D7_99_D7_A7_D7_9C+_D7_91_D7_A8_D7_90_D7_93_D7_A8_D7_A1&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/google.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a href="http://reddit.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D63&amp;title=%D7%90%D7%95%D7%A1%D7%A3+%D7%9B%D7%A4%D7%95%D7%9C+%D7%9C%D7%9B%D7%9E%D7%99%D7%A7%D7%9C+%D7%91%D7%A8%D7%90%D7%93%D7%A8%D7%A1" onclick="urchinTracker('/outgoing/reddit.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D63_amp_title=_D7_90_D7_95_D7_A1_D7_A3+_D7_9B_D7_A4_D7_95_D7_9C+_D7_9C_D7_9B_D7_9E_D7_99_D7_A7_D7_9C+_D7_91_D7_A8_D7_90_D7_93_D7_A8_D7_A1&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/reddit.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> </p></div>
+<div class="aside_post">
+<a href="http://iblog.hasharat.co.il/?p=52">אלבום איחוד לוורב, ראשון מזה 11 שנה</a>
+<p>האיחוד של הלהקה בשנה שעברה <a href="http://www.billboard.com/bbcom/news/article_display.jsp?vnu_content_id=1003819809" onclick="urchinTracker('/outgoing/www.billboard.com/bbcom/news/article_display.jsp?vnu_content_id=1003819809&amp;referer=');">מוביל</a> כצפוי לא רק להופעות אלא גם לחומרים חדשים. האלבום ייצא ב-18.8, הסינגל הראשון ממנו הושמע אתמול בבכורה ב-BBC. ניתן לשמוע אותו <a href="http://iblog.hasharat.co.il/?p=49">כאן</a></p>
+<p class="bookmark-me"><a title="technorati.com" href="http://www.technorati.com/faves?add=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D52" onclick="urchinTracker('/outgoing/www.technorati.com/faves?add=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D52&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/technorati.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="del.icio.us" href="http://del.icio.us/post?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D52&amp;title=%D7%90%D7%9C%D7%91%D7%95%D7%9D+%D7%90%D7%99%D7%97%D7%95%D7%93+%D7%9C%D7%95%D7%95%D7%A8%D7%91%2C+%D7%A8%D7%90%D7%A9%D7%95%D7%9F+%D7%9E%D7%96%D7%94+11+%D7%A9%D7%A0%D7%94" onclick="urchinTracker('/outgoing/del.icio.us/post?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D52_amp_title=_D7_90_D7_9C_D7_91_D7_95_D7_9D+_D7_90_D7_99_D7_97_D7_95_D7_93+_D7_9C_D7_95_D7_95_D7_A8_D7_91_2C+_D7_A8_D7_90_D7_A9_D7_95_D7_9F+_D7_9E_D7_96_D7_94+11+_D7_A9_D7_A0_D7_94&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/delicious.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="stumbleupon.com" href="http://www.stumbleupon.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D52&amp;title=%D7%90%D7%9C%D7%91%D7%95%D7%9D+%D7%90%D7%99%D7%97%D7%95%D7%93+%D7%9C%D7%95%D7%95%D7%A8%D7%91%2C+%D7%A8%D7%90%D7%A9%D7%95%D7%9F+%D7%9E%D7%96%D7%94+11+%D7%A9%D7%A0%D7%94" onclick="urchinTracker('/outgoing/www.stumbleupon.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D52_amp_title=_D7_90_D7_9C_D7_91_D7_95_D7_9D+_D7_90_D7_99_D7_97_D7_95_D7_93+_D7_9C_D7_95_D7_95_D7_A8_D7_91_2C+_D7_A8_D7_90_D7_A9_D7_95_D7_9F+_D7_9E_D7_96_D7_94+11+_D7_A9_D7_A0_D7_94&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/stumbleupon.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="digg.com" href="http://digg.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D52&amp;title=%D7%90%D7%9C%D7%91%D7%95%D7%9D+%D7%90%D7%99%D7%97%D7%95%D7%93+%D7%9C%D7%95%D7%95%D7%A8%D7%91%2C+%D7%A8%D7%90%D7%A9%D7%95%D7%9F+%D7%9E%D7%96%D7%94+11+%D7%A9%D7%A0%D7%94" onclick="urchinTracker('/outgoing/digg.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D52_amp_title=_D7_90_D7_9C_D7_91_D7_95_D7_9D+_D7_90_D7_99_D7_97_D7_95_D7_93+_D7_9C_D7_95_D7_95_D7_A8_D7_91_2C+_D7_A8_D7_90_D7_A9_D7_95_D7_9F+_D7_9E_D7_96_D7_94+11+_D7_A9_D7_A0_D7_94&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/digg.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.facebook.com" href="http://www.facebook.com/share.php?u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D52&amp;t=%D7%90%D7%9C%D7%91%D7%95%D7%9D+%D7%90%D7%99%D7%97%D7%95%D7%93+%D7%9C%D7%95%D7%95%D7%A8%D7%91%2C+%D7%A8%D7%90%D7%A9%D7%95%D7%9F+%D7%9E%D7%96%D7%94+11+%D7%A9%D7%A0%D7%94" onclick="urchinTracker('/outgoing/www.facebook.com/share.php?u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D52_amp_t=_D7_90_D7_9C_D7_91_D7_95_D7_9D+_D7_90_D7_99_D7_97_D7_95_D7_93+_D7_9C_D7_95_D7_95_D7_A8_D7_91_2C+_D7_A8_D7_90_D7_A9_D7_95_D7_9F+_D7_9E_D7_96_D7_94+11+_D7_A9_D7_A0_D7_94&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/facebook.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="bookmarks.yahoo.com" href="http://bookmarks.yahoo.com/toolbar/savebm?opener=tb&amp;u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D52" onclick="urchinTracker('/outgoing/bookmarks.yahoo.com/toolbar/savebm?opener=tb_amp_u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D52&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/yahoo.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.google.com" href="http://www.google.com/bookmarks/mark?op=edit&amp;output=popup&amp;bkmk=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D52&amp;title=%D7%90%D7%9C%D7%91%D7%95%D7%9D+%D7%90%D7%99%D7%97%D7%95%D7%93+%D7%9C%D7%95%D7%95%D7%A8%D7%91%2C+%D7%A8%D7%90%D7%A9%D7%95%D7%9F+%D7%9E%D7%96%D7%94+11+%D7%A9%D7%A0%D7%94" onclick="urchinTracker('/outgoing/www.google.com/bookmarks/mark?op=edit_amp_output=popup_amp_bkmk=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D52_amp_title=_D7_90_D7_9C_D7_91_D7_95_D7_9D+_D7_90_D7_99_D7_97_D7_95_D7_93+_D7_9C_D7_95_D7_95_D7_A8_D7_91_2C+_D7_A8_D7_90_D7_A9_D7_95_D7_9F+_D7_9E_D7_96_D7_94+11+_D7_A9_D7_A0_D7_94&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/google.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a href="http://reddit.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D52&amp;title=%D7%90%D7%9C%D7%91%D7%95%D7%9D+%D7%90%D7%99%D7%97%D7%95%D7%93+%D7%9C%D7%95%D7%95%D7%A8%D7%91%2C+%D7%A8%D7%90%D7%A9%D7%95%D7%9F+%D7%9E%D7%96%D7%94+11+%D7%A9%D7%A0%D7%94" onclick="urchinTracker('/outgoing/reddit.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D52_amp_title=_D7_90_D7_9C_D7_91_D7_95_D7_9D+_D7_90_D7_99_D7_97_D7_95_D7_93+_D7_9C_D7_95_D7_95_D7_A8_D7_91_2C+_D7_A8_D7_90_D7_A9_D7_95_D7_9F+_D7_9E_D7_96_D7_94+11+_D7_A9_D7_A0_D7_94&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/reddit.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> </p></div>
+ </li>
+<li id="collapsing-archives" class="widget collapsArchWidget"><h2 class="widgettitle">ארכיון</h2>
+
+<ul id="collapsArchList">
+  <li class='collapsArch'><span title='click to collapse' class='collapsArch hide' onclick='expandArch(event); return false' >&mdash;</span>&nbsp;<a href='http://iblog.hasharat.co.il/?m=2008'>2008</a>
+    <ul  id='collapsArchList-2008'>
+      <li class='collapsArch'><span title='click to expand' class='collapsArch show' onclick="expandArch(event); return false">+</span>&nbsp;<a href='http://iblog.hasharat.co.il/?m=200806' title='June'>June</a>
+ (21)
+        <ul style='display:none' id="collapsArchList-2008-6">
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=69' title='oh my ass'>oh my ass</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=68' title='גם אני פלסטיקמן'>גם אני פלסטיקמן</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=67' title='אני התמכרתי'>אני התמכרתי</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=66' title='גיבור סיטאר'>גיבור סיטאר</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=65' title='גם זו תעמולה'>גם זו תעמולה</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=64' title='מזל טוב'>מזל טוב</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=63' title='אוסף כפול לכמיקל בראדרס'>אוסף כפול לכמיקל בראדרס</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=62' title='Primal Scream - Urban Guerilla'>Primal Scream - Urban Guerilla</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=58' title='bucleta'>bucleta</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=57' title='Snoop Dogg feat. Willie Nelson - My Medicine'>Snoop Dogg feat. Willie Nelson - My Medicine</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=56' title='חייזרים מחרבנים'>חייזרים מחרבנים</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=55' title='הי מיקי'>הי מיקי</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=54' title='תינוק צוחק - זה ויראלי?'>תינוק צוחק - זה ויראלי?</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=53' title='Jon Sonnenberg - The Door With 5000 Locks'>Jon Sonnenberg - The Door With 5000 Locks</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=52' title='אלבום איחוד לוורב, ראשון מזה 11 שנה'>אלבום איחוד לוורב, ראשון מזה 11 שנה</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=51' title='puzzle farter'>puzzle farter</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=49' title='the verve - love is noise'>the verve - love is noise</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=50' title='ליגת האינטליגנציה'>ליגת האינטליגנציה</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=42' title='לא שולט בפיו'>לא שולט בפיו</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=41' title='מאש-אפ'>מאש-אפ</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=40' title='עשה זאת בעצמך'>עשה זאת בעצמך</a></li>
+        </ul>
+      </li> <!-- close expanded month --> 
+      <li class='collapsArch'><span title='click to expand' class='collapsArch show' onclick="expandArch(event); return false">+</span>&nbsp;<a href='http://iblog.hasharat.co.il/?m=200805' title='May'>May</a>
+ (21)
+        <ul style='display:none' id="collapsArchList-2008-5">
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=39' title='אונו אל בריקידאנס'>אונו אל בריקידאנס</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=38' title='הניסוי נכשל. חבל'>הניסוי נכשל. חבל</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=37' title='בריאן מיי'>בריאן מיי</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=36' title='ברמן'>ברמן</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=35' title='אתה צריך לראות פחות פורנו'>אתה צריך לראות פחות פורנו</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=34' title='טרררללמפם'>טרררללמפם</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=33' title='אלישע, תרים ת&amp;#8217;פלאג'>אלישע, תרים ת&amp;#8217;פלאג</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=32' title='אברהם הירשזון'>אברהם הירשזון</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=31' title='יוסף'>יוסף</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=30' title='לידת עכוז'>לידת עכוז</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=29' title='בובת פיפי'>בובת פיפי</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=28' title='שאגה'>שאגה</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=27' title='הנדריקס, מאחוריך'>הנדריקס, מאחוריך</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=26' title='טרמפולינה'>טרמפולינה</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=25' title='הופה לתוך הג&amp;#8217;ינס'>הופה לתוך הג&amp;#8217;ינס</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=24' title='מריו דאנס רבולושן'>מריו דאנס רבולושן</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=23' title='מערבון היי-טק'>מערבון היי-טק</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=22' title='הו הא'>הו הא</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=21' title='בשלל תנוחות'>בשלל תנוחות</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=20' title='סיי בום בום בום'>סיי בום בום בום</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=19' title='תשכחו מהסקרייפר בייק'>תשכחו מהסקרייפר בייק</a></li>
+        </ul>
+      </li> <!-- close expanded month --> 
+      <li class='collapsArch'><span title='click to expand' class='collapsArch show' onclick="expandArch(event); return false">+</span>&nbsp;<a href='http://iblog.hasharat.co.il/?m=200804' title='April'>April</a>
+ (13)
+        <ul style='display:none' id="collapsArchList-2008-4">
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=18' title='מודע מדי לעצמו'>מודע מדי לעצמו</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=17' title='ואגב קריפי'>ואגב קריפי</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=15' title='מאסטר'>מאסטר</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=14' title='אקסטרים שופינג'>אקסטרים שופינג</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=13' title='in your head'>in your head</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=12' title='עומס יתר'>עומס יתר</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=11' title='יו סקסי ת&amp;#8217;ינג'>יו סקסי ת&amp;#8217;ינג</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=10' title='סיי וואט?'>סיי וואט?</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=9' title='זמן טוב'>זמן טוב</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=8' title='קטנה על יעילות'>קטנה על יעילות</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=7' title='קומפיוטר-מן'>קומפיוטר-מן</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=6' title='כוכב עולה'>כוכב עולה</a></li>
+          <li class='collapsArchPost'><a href='http://iblog.hasharat.co.il/?p=5' title='Flatulist'>Flatulist</a></li>
+        </ul>
+
+      </li> <!-- close month -->
+    </ul>  </li> <!-- close year -->
+</ul>
+</li>
+<li id="collapsing-categories" class="widget collapsCatWidget"><h2 class="widgettitle">מדורים</h2>
+
+    <ul id='collapsCatList'>
+      <li class='collapsCat'>&nbsp;&nbsp;<a href='http://iblog.hasharat.co.il/?cat=13' title="הסקציה של קהילת הקלאברים "ישראל אנדרגראונד"">israel underground</a>(1)      </li> <!-- ending category -->
+      <li class='collapsCat'>&nbsp;&nbsp;<a href='http://iblog.hasharat.co.il/?cat=17' title="שירים/אלבומים שאהבנו ואנחנו רוצים להמליץ עליהם">המלצות בזק</a>(4)      </li> <!-- ending category -->
+      <li class='collapsCat'>&nbsp;&nbsp;<a href='http://iblog.hasharat.co.il/?cat=12' title="מבזקים">מבזקים</a>(4)      </li> <!-- ending category -->
+      <li class='collapsCat'>&nbsp;&nbsp;<a href='http://iblog.hasharat.co.il/?cat=1' title="סרטונים ויראליים וקיצוניים">נקודת קיצון</a>(41)      </li> <!-- ending category -->
+      <li class='collapsCat'>&nbsp;&nbsp;<a href='http://iblog.hasharat.co.il/?cat=15' title="לינקים מגניבים, וואן ליינרס - dump a link">עובד כללי</a>(6)      </li> <!-- ending category -->
+    </ul> <!-- ending collapsCat -->
+</li>
+<li id="widget_stags-1" class="widget widget_stags_cloud"><h2 class="widgettitle">טאגים נפוצים</h2>
+
+<!-- Generated by Simple Tags 1.5.7 - http://wordpress.org/extend/plugins/simple-tags -->
+	<ul class="st-tag-cloud">
+	<li><a href="http://iblog.hasharat.co.il/?tag=%d7%a9%d7%9c%d7%90%d7%92%d7%a8" id="tag-link-20" class="st-tags t10" title="4 topics"  style="font-size:22pt; ">שלאגר</a></li>
+	<li><a href="http://iblog.hasharat.co.il/?tag=%d7%9e%d7%a9%d7%97%d7%a7%d7%99%d7%9d" id="tag-link-18" class="st-tags t1" title="1 topics"  style="font-size:8pt; ">משחקים</a></li>
+	<li><a href="http://iblog.hasharat.co.il/?tag=%d7%90%d7%aa%d7%a8%d7%99%d7%9d" id="tag-link-19" class="st-tags t1" title="1 topics"  style="font-size:8pt; ">אתרים</a></li>
+</ul>
+
+</li>
+</ul>
+	</div>
+
+	<div class="narrowcolumn">
+
+				<div class="post" id="post-66">
+			<h2><a href="http://iblog.hasharat.co.il/?p=66" rel="bookmark" title="גיבור סיטאר">גיבור סיטאר</a></h2>
+			<div class="entry">
+
+				<p>השמועה החזקה שרצה: גיטאר הירו ביטלס. כן, תאמינו. יוקו אונו ואוליביה האריסון, כך <a href="http://www.nytimes.com/2008/06/25/opinion/25wed4.html?_r=3&#038;ref=opinion&#038;oref=slogin&#038;oref=slogin&#038;oref=slogin" onclick="urchinTracker('/outgoing/www.nytimes.com/2008/06/25/opinion/25wed4.html?_r=3_038_ref=opinion_038_oref=slogin_038_oref=slogin_038_oref=slogin&amp;referer=');">טוענים</a>, נמצאות במו&#8221;מ עם יוצרי המשחק, ה-MTV, על גרסת משחק רשמית של הלהקה. ובתוך כך היא תהפוך גם רשמית ל&#8221;מסחרית&#8221;, משהו שפעם חבריה סירבו בתוקף להיות. אבל המטרה מקדמת את האמצעים</p>
+<p class="bookmark-me"><a title="technorati.com" href="http://www.technorati.com/faves?add=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D66" onclick="urchinTracker('/outgoing/www.technorati.com/faves?add=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D66&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/technorati.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="del.icio.us" href="http://del.icio.us/post?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D66&amp;title=%D7%92%D7%99%D7%91%D7%95%D7%A8+%D7%A1%D7%99%D7%98%D7%90%D7%A8" onclick="urchinTracker('/outgoing/del.icio.us/post?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D66_amp_title=_D7_92_D7_99_D7_91_D7_95_D7_A8+_D7_A1_D7_99_D7_98_D7_90_D7_A8&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/delicious.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="stumbleupon.com" href="http://www.stumbleupon.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D66&amp;title=%D7%92%D7%99%D7%91%D7%95%D7%A8+%D7%A1%D7%99%D7%98%D7%90%D7%A8" onclick="urchinTracker('/outgoing/www.stumbleupon.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D66_amp_title=_D7_92_D7_99_D7_91_D7_95_D7_A8+_D7_A1_D7_99_D7_98_D7_90_D7_A8&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/stumbleupon.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="digg.com" href="http://digg.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D66&amp;title=%D7%92%D7%99%D7%91%D7%95%D7%A8+%D7%A1%D7%99%D7%98%D7%90%D7%A8" onclick="urchinTracker('/outgoing/digg.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D66_amp_title=_D7_92_D7_99_D7_91_D7_95_D7_A8+_D7_A1_D7_99_D7_98_D7_90_D7_A8&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/digg.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.facebook.com" href="http://www.facebook.com/share.php?u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D66&amp;t=%D7%92%D7%99%D7%91%D7%95%D7%A8+%D7%A1%D7%99%D7%98%D7%90%D7%A8" onclick="urchinTracker('/outgoing/www.facebook.com/share.php?u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D66_amp_t=_D7_92_D7_99_D7_91_D7_95_D7_A8+_D7_A1_D7_99_D7_98_D7_90_D7_A8&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/facebook.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="bookmarks.yahoo.com" href="http://bookmarks.yahoo.com/toolbar/savebm?opener=tb&amp;u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D66" onclick="urchinTracker('/outgoing/bookmarks.yahoo.com/toolbar/savebm?opener=tb_amp_u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D66&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/yahoo.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.google.com" href="http://www.google.com/bookmarks/mark?op=edit&amp;output=popup&amp;bkmk=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D66&amp;title=%D7%92%D7%99%D7%91%D7%95%D7%A8+%D7%A1%D7%99%D7%98%D7%90%D7%A8" onclick="urchinTracker('/outgoing/www.google.com/bookmarks/mark?op=edit_amp_output=popup_amp_bkmk=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D66_amp_title=_D7_92_D7_99_D7_91_D7_95_D7_A8+_D7_A1_D7_99_D7_98_D7_90_D7_A8&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/google.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a href="http://reddit.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D66&amp;title=%D7%92%D7%99%D7%91%D7%95%D7%A8+%D7%A1%D7%99%D7%98%D7%90%D7%A8" onclick="urchinTracker('/outgoing/reddit.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D66_amp_title=_D7_92_D7_99_D7_91_D7_95_D7_A8+_D7_A1_D7_99_D7_98_D7_90_D7_A8&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/reddit.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> </p>
+				<p class="postinfo">
+<a href="http://iblog.hasharat.co.il/?p=66#respond" title="Comment on גיבור סיטאר">אין תגובות &#187;</a> &#124; נושאים&#58; <a href="http://iblog.hasharat.co.il/?cat=12" title="View all posts in מבזקים" rel="category">מבזקים</a><br />
+בתאריך 27 בJune, 2008 מאת אבי לבקוביץ 				</p>
+
+				<!--
+				<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+				xmlns:dc="http://purl.org/dc/elements/1.1/"
+				xmlns:trackback="http://madskills.com/public/xml/rss/module/trackback/">
+			<rdf:Description rdf:about="http://iblog.hasharat.co.il/?p=66"
+    dc:identifier="http://iblog.hasharat.co.il/?p=66"
+    dc:title="גיבור סיטאר"
+    trackback:ping="http://iblog.hasharat.co.il/wp-trackback.php?p=66" />
+</rdf:RDF>				-->
+
+			</div>
+		</div>
+
+				<div class="post" id="post-64">
+			<h2><a href="http://iblog.hasharat.co.il/?p=64" rel="bookmark" title="מזל טוב">מזל טוב</a></h2>
+			<div class="entry">
+
+				<p>אווריל לאווין שברה היום את שיא הצפיות ביוטיוב, והדיחה את &#8220;אבולושן אוף דאנס&#8221; . אלא שהשיא היה ברמיה, אז מה החכמה? לפני שבוע וחצי המעריצים שלה החלו ב&#8221;קמפיין&#8221; למען קביעת שיא חדש כסרטון הראשון שיעבור את ה-100,000,000. נכון לאז היו חסרים לה 13 מיליון צפיות וזה לא בשמים בכלל, במיוחד כשיש את הפטנט: שימוש ב&#8221;נשק סודי&#8221; <a href="http://www.avrilbandaids.com/youtubeviewer.html" onclick="urchinTracker('/outgoing/www.avrilbandaids.com/youtubeviewer.html?referer=');">בוט</a> שעושה אוטו-ריפרש בכל 15 שניות. התוצאות לא מאחרות לבוא: בשלושת הימים האחרונים 1.3 מיליון צפיות, כשבשבוע שלפני כן &#8220;רק&#8221; 100,000. איך זה קורה? כנראה שגם צ&#8217;יטים זה טרנד, אם כמה וכמה אנשים מריצים את הבוט במקביל היעילות שלו מוכפלת פי המון.</p>
+<p class="bookmark-me"><a title="technorati.com" href="http://www.technorati.com/faves?add=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D64" onclick="urchinTracker('/outgoing/www.technorati.com/faves?add=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D64&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/technorati.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="del.icio.us" href="http://del.icio.us/post?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D64&amp;title=%D7%9E%D7%96%D7%9C+%D7%98%D7%95%D7%91" onclick="urchinTracker('/outgoing/del.icio.us/post?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D64_amp_title=_D7_9E_D7_96_D7_9C+_D7_98_D7_95_D7_91&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/delicious.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="stumbleupon.com" href="http://www.stumbleupon.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D64&amp;title=%D7%9E%D7%96%D7%9C+%D7%98%D7%95%D7%91" onclick="urchinTracker('/outgoing/www.stumbleupon.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D64_amp_title=_D7_9E_D7_96_D7_9C+_D7_98_D7_95_D7_91&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/stumbleupon.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="digg.com" href="http://digg.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D64&amp;title=%D7%9E%D7%96%D7%9C+%D7%98%D7%95%D7%91" onclick="urchinTracker('/outgoing/digg.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D64_amp_title=_D7_9E_D7_96_D7_9C+_D7_98_D7_95_D7_91&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/digg.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.facebook.com" href="http://www.facebook.com/share.php?u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D64&amp;t=%D7%9E%D7%96%D7%9C+%D7%98%D7%95%D7%91" onclick="urchinTracker('/outgoing/www.facebook.com/share.php?u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D64_amp_t=_D7_9E_D7_96_D7_9C+_D7_98_D7_95_D7_91&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/facebook.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="bookmarks.yahoo.com" href="http://bookmarks.yahoo.com/toolbar/savebm?opener=tb&amp;u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D64" onclick="urchinTracker('/outgoing/bookmarks.yahoo.com/toolbar/savebm?opener=tb_amp_u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D64&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/yahoo.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.google.com" href="http://www.google.com/bookmarks/mark?op=edit&amp;output=popup&amp;bkmk=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D64&amp;title=%D7%9E%D7%96%D7%9C+%D7%98%D7%95%D7%91" onclick="urchinTracker('/outgoing/www.google.com/bookmarks/mark?op=edit_amp_output=popup_amp_bkmk=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D64_amp_title=_D7_9E_D7_96_D7_9C+_D7_98_D7_95_D7_91&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/google.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a href="http://reddit.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D64&amp;title=%D7%9E%D7%96%D7%9C+%D7%98%D7%95%D7%91" onclick="urchinTracker('/outgoing/reddit.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D64_amp_title=_D7_9E_D7_96_D7_9C+_D7_98_D7_95_D7_91&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/reddit.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> </p>
+				<p class="postinfo">
+<a href="http://iblog.hasharat.co.il/?p=64#respond" title="Comment on מזל טוב">אין תגובות &#187;</a> &#124; נושאים&#58; <a href="http://iblog.hasharat.co.il/?cat=12" title="View all posts in מבזקים" rel="category">מבזקים</a><br />
+בתאריך 27 בJune, 2008 מאת אבי לבקוביץ 				</p>
+
+				<!--
+				<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+				xmlns:dc="http://purl.org/dc/elements/1.1/"
+				xmlns:trackback="http://madskills.com/public/xml/rss/module/trackback/">
+			<rdf:Description rdf:about="http://iblog.hasharat.co.il/?p=64"
+    dc:identifier="http://iblog.hasharat.co.il/?p=64"
+    dc:title="מזל טוב"
+    trackback:ping="http://iblog.hasharat.co.il/wp-trackback.php?p=64" />
+</rdf:RDF>				-->
+
+			</div>
+		</div>
+
+				<div class="post" id="post-63">
+			<h2><a href="http://iblog.hasharat.co.il/?p=63" rel="bookmark" title="אוסף כפול לכמיקל בראדרס">אוסף כפול לכמיקל בראדרס</a></h2>
+			<div class="entry">
+
+				<p>עוד <a href="http://www.xfm.co.uk/news/2008/the-chemical-brothers-best-of-on-the-way" onclick="urchinTracker('/outgoing/www.xfm.co.uk/news/2008/the-chemical-brothers-best-of-on-the-way?referer=');">אוסף</a>? הרי רק לפני רגע הוצאתם אחד כזה. אז זהו, שמסתבר ש-א&#8217; יצאו מאז שני אלבומים, חמש שנים בכל זאת. ו-ב&#8217; זו ההזדמנות להוציא את כל הקטעים בסדרת &#8220;Electronic Battle Weapons&#8221; תחת כותר אחד. עד כה היו 9 כאלה, העשירי הושמע ביום שישי אצל פיט טונג (למרות שכל רדיו ריפ שהיה הוסר מהרשת) והוא יוצע להורדה חינמית ב-4 לאוגוסט תחת השם &#8220;Midnight Madness&#8221;. אבל זה הדיסק השני מאוסף כפול, הראשון יכלול 14 סינגלים, אחד מהם שיר חדש, &#8220;Keep My Composure&#8221; עם ספאנק רוק.</p>
+<p class="bookmark-me"><a title="technorati.com" href="http://www.technorati.com/faves?add=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D63" onclick="urchinTracker('/outgoing/www.technorati.com/faves?add=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D63&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/technorati.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="del.icio.us" href="http://del.icio.us/post?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D63&amp;title=%D7%90%D7%95%D7%A1%D7%A3+%D7%9B%D7%A4%D7%95%D7%9C+%D7%9C%D7%9B%D7%9E%D7%99%D7%A7%D7%9C+%D7%91%D7%A8%D7%90%D7%93%D7%A8%D7%A1" onclick="urchinTracker('/outgoing/del.icio.us/post?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D63_amp_title=_D7_90_D7_95_D7_A1_D7_A3+_D7_9B_D7_A4_D7_95_D7_9C+_D7_9C_D7_9B_D7_9E_D7_99_D7_A7_D7_9C+_D7_91_D7_A8_D7_90_D7_93_D7_A8_D7_A1&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/delicious.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="stumbleupon.com" href="http://www.stumbleupon.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D63&amp;title=%D7%90%D7%95%D7%A1%D7%A3+%D7%9B%D7%A4%D7%95%D7%9C+%D7%9C%D7%9B%D7%9E%D7%99%D7%A7%D7%9C+%D7%91%D7%A8%D7%90%D7%93%D7%A8%D7%A1" onclick="urchinTracker('/outgoing/www.stumbleupon.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D63_amp_title=_D7_90_D7_95_D7_A1_D7_A3+_D7_9B_D7_A4_D7_95_D7_9C+_D7_9C_D7_9B_D7_9E_D7_99_D7_A7_D7_9C+_D7_91_D7_A8_D7_90_D7_93_D7_A8_D7_A1&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/stumbleupon.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="digg.com" href="http://digg.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D63&amp;title=%D7%90%D7%95%D7%A1%D7%A3+%D7%9B%D7%A4%D7%95%D7%9C+%D7%9C%D7%9B%D7%9E%D7%99%D7%A7%D7%9C+%D7%91%D7%A8%D7%90%D7%93%D7%A8%D7%A1" onclick="urchinTracker('/outgoing/digg.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D63_amp_title=_D7_90_D7_95_D7_A1_D7_A3+_D7_9B_D7_A4_D7_95_D7_9C+_D7_9C_D7_9B_D7_9E_D7_99_D7_A7_D7_9C+_D7_91_D7_A8_D7_90_D7_93_D7_A8_D7_A1&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/digg.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.facebook.com" href="http://www.facebook.com/share.php?u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D63&amp;t=%D7%90%D7%95%D7%A1%D7%A3+%D7%9B%D7%A4%D7%95%D7%9C+%D7%9C%D7%9B%D7%9E%D7%99%D7%A7%D7%9C+%D7%91%D7%A8%D7%90%D7%93%D7%A8%D7%A1" onclick="urchinTracker('/outgoing/www.facebook.com/share.php?u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D63_amp_t=_D7_90_D7_95_D7_A1_D7_A3+_D7_9B_D7_A4_D7_95_D7_9C+_D7_9C_D7_9B_D7_9E_D7_99_D7_A7_D7_9C+_D7_91_D7_A8_D7_90_D7_93_D7_A8_D7_A1&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/facebook.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="bookmarks.yahoo.com" href="http://bookmarks.yahoo.com/toolbar/savebm?opener=tb&amp;u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D63" onclick="urchinTracker('/outgoing/bookmarks.yahoo.com/toolbar/savebm?opener=tb_amp_u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D63&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/yahoo.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.google.com" href="http://www.google.com/bookmarks/mark?op=edit&amp;output=popup&amp;bkmk=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D63&amp;title=%D7%90%D7%95%D7%A1%D7%A3+%D7%9B%D7%A4%D7%95%D7%9C+%D7%9C%D7%9B%D7%9E%D7%99%D7%A7%D7%9C+%D7%91%D7%A8%D7%90%D7%93%D7%A8%D7%A1" onclick="urchinTracker('/outgoing/www.google.com/bookmarks/mark?op=edit_amp_output=popup_amp_bkmk=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D63_amp_title=_D7_90_D7_95_D7_A1_D7_A3+_D7_9B_D7_A4_D7_95_D7_9C+_D7_9C_D7_9B_D7_9E_D7_99_D7_A7_D7_9C+_D7_91_D7_A8_D7_90_D7_93_D7_A8_D7_A1&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/google.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a href="http://reddit.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D63&amp;title=%D7%90%D7%95%D7%A1%D7%A3+%D7%9B%D7%A4%D7%95%D7%9C+%D7%9C%D7%9B%D7%9E%D7%99%D7%A7%D7%9C+%D7%91%D7%A8%D7%90%D7%93%D7%A8%D7%A1" onclick="urchinTracker('/outgoing/reddit.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D63_amp_title=_D7_90_D7_95_D7_A1_D7_A3+_D7_9B_D7_A4_D7_95_D7_9C+_D7_9C_D7_9B_D7_9E_D7_99_D7_A7_D7_9C+_D7_91_D7_A8_D7_90_D7_93_D7_A8_D7_A1&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/reddit.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> </p>
+				<p class="postinfo">
+<a href="http://iblog.hasharat.co.il/?p=63#respond" title="Comment on אוסף כפול לכמיקל בראדרס">אין תגובות &#187;</a> &#124; נושאים&#58; <a href="http://iblog.hasharat.co.il/?cat=12" title="View all posts in מבזקים" rel="category">מבזקים</a><br />
+בתאריך 27 בJune, 2008 מאת אבי לבקוביץ 				</p>
+
+				<!--
+				<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+				xmlns:dc="http://purl.org/dc/elements/1.1/"
+				xmlns:trackback="http://madskills.com/public/xml/rss/module/trackback/">
+			<rdf:Description rdf:about="http://iblog.hasharat.co.il/?p=63"
+    dc:identifier="http://iblog.hasharat.co.il/?p=63"
+    dc:title="אוסף כפול לכמיקל בראדרס"
+    trackback:ping="http://iblog.hasharat.co.il/wp-trackback.php?p=63" />
+</rdf:RDF>				-->
+
+			</div>
+		</div>
+
+				<div class="post" id="post-52">
+			<h2><a href="http://iblog.hasharat.co.il/?p=52" rel="bookmark" title="אלבום איחוד לוורב, ראשון מזה 11 שנה">אלבום איחוד לוורב, ראשון מזה 11 שנה</a></h2>
+			<div class="entry">
+
+				<p>האיחוד של הלהקה בשנה שעברה <a href="http://www.billboard.com/bbcom/news/article_display.jsp?vnu_content_id=1003819809" onclick="urchinTracker('/outgoing/www.billboard.com/bbcom/news/article_display.jsp?vnu_content_id=1003819809&amp;referer=');">מוביל</a> כצפוי לא רק להופעות אלא גם לחומרים חדשים. האלבום ייצא ב-18.8, הסינגל הראשון ממנו הושמע אתמול בבכורה ב-BBC. ניתן לשמוע אותו <a href="http://iblog.hasharat.co.il/?p=49">כאן</a></p>
+<p class="bookmark-me"><a title="technorati.com" href="http://www.technorati.com/faves?add=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D52" onclick="urchinTracker('/outgoing/www.technorati.com/faves?add=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D52&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/technorati.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="del.icio.us" href="http://del.icio.us/post?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D52&amp;title=%D7%90%D7%9C%D7%91%D7%95%D7%9D+%D7%90%D7%99%D7%97%D7%95%D7%93+%D7%9C%D7%95%D7%95%D7%A8%D7%91%2C+%D7%A8%D7%90%D7%A9%D7%95%D7%9F+%D7%9E%D7%96%D7%94+11+%D7%A9%D7%A0%D7%94" onclick="urchinTracker('/outgoing/del.icio.us/post?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D52_amp_title=_D7_90_D7_9C_D7_91_D7_95_D7_9D+_D7_90_D7_99_D7_97_D7_95_D7_93+_D7_9C_D7_95_D7_95_D7_A8_D7_91_2C+_D7_A8_D7_90_D7_A9_D7_95_D7_9F+_D7_9E_D7_96_D7_94+11+_D7_A9_D7_A0_D7_94&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/delicious.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="stumbleupon.com" href="http://www.stumbleupon.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D52&amp;title=%D7%90%D7%9C%D7%91%D7%95%D7%9D+%D7%90%D7%99%D7%97%D7%95%D7%93+%D7%9C%D7%95%D7%95%D7%A8%D7%91%2C+%D7%A8%D7%90%D7%A9%D7%95%D7%9F+%D7%9E%D7%96%D7%94+11+%D7%A9%D7%A0%D7%94" onclick="urchinTracker('/outgoing/www.stumbleupon.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D52_amp_title=_D7_90_D7_9C_D7_91_D7_95_D7_9D+_D7_90_D7_99_D7_97_D7_95_D7_93+_D7_9C_D7_95_D7_95_D7_A8_D7_91_2C+_D7_A8_D7_90_D7_A9_D7_95_D7_9F+_D7_9E_D7_96_D7_94+11+_D7_A9_D7_A0_D7_94&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/stumbleupon.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="digg.com" href="http://digg.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D52&amp;title=%D7%90%D7%9C%D7%91%D7%95%D7%9D+%D7%90%D7%99%D7%97%D7%95%D7%93+%D7%9C%D7%95%D7%95%D7%A8%D7%91%2C+%D7%A8%D7%90%D7%A9%D7%95%D7%9F+%D7%9E%D7%96%D7%94+11+%D7%A9%D7%A0%D7%94" onclick="urchinTracker('/outgoing/digg.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D52_amp_title=_D7_90_D7_9C_D7_91_D7_95_D7_9D+_D7_90_D7_99_D7_97_D7_95_D7_93+_D7_9C_D7_95_D7_95_D7_A8_D7_91_2C+_D7_A8_D7_90_D7_A9_D7_95_D7_9F+_D7_9E_D7_96_D7_94+11+_D7_A9_D7_A0_D7_94&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/digg.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.facebook.com" href="http://www.facebook.com/share.php?u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D52&amp;t=%D7%90%D7%9C%D7%91%D7%95%D7%9D+%D7%90%D7%99%D7%97%D7%95%D7%93+%D7%9C%D7%95%D7%95%D7%A8%D7%91%2C+%D7%A8%D7%90%D7%A9%D7%95%D7%9F+%D7%9E%D7%96%D7%94+11+%D7%A9%D7%A0%D7%94" onclick="urchinTracker('/outgoing/www.facebook.com/share.php?u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D52_amp_t=_D7_90_D7_9C_D7_91_D7_95_D7_9D+_D7_90_D7_99_D7_97_D7_95_D7_93+_D7_9C_D7_95_D7_95_D7_A8_D7_91_2C+_D7_A8_D7_90_D7_A9_D7_95_D7_9F+_D7_9E_D7_96_D7_94+11+_D7_A9_D7_A0_D7_94&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/facebook.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="bookmarks.yahoo.com" href="http://bookmarks.yahoo.com/toolbar/savebm?opener=tb&amp;u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D52" onclick="urchinTracker('/outgoing/bookmarks.yahoo.com/toolbar/savebm?opener=tb_amp_u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D52&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/yahoo.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.google.com" href="http://www.google.com/bookmarks/mark?op=edit&amp;output=popup&amp;bkmk=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D52&amp;title=%D7%90%D7%9C%D7%91%D7%95%D7%9D+%D7%90%D7%99%D7%97%D7%95%D7%93+%D7%9C%D7%95%D7%95%D7%A8%D7%91%2C+%D7%A8%D7%90%D7%A9%D7%95%D7%9F+%D7%9E%D7%96%D7%94+11+%D7%A9%D7%A0%D7%94" onclick="urchinTracker('/outgoing/www.google.com/bookmarks/mark?op=edit_amp_output=popup_amp_bkmk=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D52_amp_title=_D7_90_D7_9C_D7_91_D7_95_D7_9D+_D7_90_D7_99_D7_97_D7_95_D7_93+_D7_9C_D7_95_D7_95_D7_A8_D7_91_2C+_D7_A8_D7_90_D7_A9_D7_95_D7_9F+_D7_9E_D7_96_D7_94+11+_D7_A9_D7_A0_D7_94&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/google.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a href="http://reddit.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D52&amp;title=%D7%90%D7%9C%D7%91%D7%95%D7%9D+%D7%90%D7%99%D7%97%D7%95%D7%93+%D7%9C%D7%95%D7%95%D7%A8%D7%91%2C+%D7%A8%D7%90%D7%A9%D7%95%D7%9F+%D7%9E%D7%96%D7%94+11+%D7%A9%D7%A0%D7%94" onclick="urchinTracker('/outgoing/reddit.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D52_amp_title=_D7_90_D7_9C_D7_91_D7_95_D7_9D+_D7_90_D7_99_D7_97_D7_95_D7_93+_D7_9C_D7_95_D7_95_D7_A8_D7_91_2C+_D7_A8_D7_90_D7_A9_D7_95_D7_9F+_D7_9E_D7_96_D7_94+11+_D7_A9_D7_A0_D7_94&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/reddit.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> </p>
+				<p class="postinfo">
+<a href="http://iblog.hasharat.co.il/?p=52#respond" title="Comment on אלבום איחוד לוורב, ראשון מזה 11 שנה">אין תגובות &#187;</a> &#124; נושאים&#58; <a href="http://iblog.hasharat.co.il/?cat=12" title="View all posts in מבזקים" rel="category">מבזקים</a><br />
+בתאריך 24 בJune, 2008 מאת אבי לבקוביץ 				</p>
+
+				<!--
+				<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+				xmlns:dc="http://purl.org/dc/elements/1.1/"
+				xmlns:trackback="http://madskills.com/public/xml/rss/module/trackback/">
+			<rdf:Description rdf:about="http://iblog.hasharat.co.il/?p=52"
+    dc:identifier="http://iblog.hasharat.co.il/?p=52"
+    dc:title="אלבום איחוד לוורב, ראשון מזה 11 שנה"
+    trackback:ping="http://iblog.hasharat.co.il/wp-trackback.php?p=52" />
+</rdf:RDF>				-->
+
+			</div>
+		</div>
+
+		
+				
+		<div class="browse"></div>
+
+		
+		
+	</div>
+
+	<div class="sidebar">
+<ul>
+<li id="samsarin-php-5" class="widget spw_widget"><h2 class="widgettitle"> אודות </h2>
+ <!-- תוסף אודות: התחלה -->
+<img  style="float:right;margin:5px;" src="" alt="" title="" width="px" height="px" />
+<ul style="list-style-type: none;clear: left; height:px;">
+<li style=";color: #888;line-height: 125%;text-align:right;"><br />"סוכן תרבות" הוא בלוג קולקטיבי העוסק בתרבות פופולרית, במוסיקה ובתרבות אינטרנט</li>
+<li style="color: #888;line-height: 125%;text-align:right;"><a href="http://iblog.hasharat.co.il/?page_id=2">התורמים</a></li>
+<li style="color: #888;line-height: 125%;text-align:right;"><a href="http://iblog.hasharat.co.il/?page_id=43">צרו קשר</a></li></ul>
+<!-- תוסף אודות: סוף -->
+  </li>
+<li id="%d7%a9%d7%9c%d7%99%d7%97%d7%94-%d7%9c%d7%97%d7%91%d7%a8" class="widget widget_staf">	<!-- Added By Send to a Friend Plugin. Version 0.4.2 -->
+	<script type="text/javascript">var staf_confirmtext = 'הדואר נשלח'</script>
+	<script type="text/javascript" src="http://iblog.hasharat.co.il/wp-content/plugins/sendtoafriend/js.php"></script>
+	<style type="text/css">
+	#stafBlock { position: absolute !important; z-index: 100000; display: none; width: 250px; }
+	#stafForm { background-color: #ffffff; border: 1px solid #c6c6c6; padding: 5px; margin:0; }
+	#stafForm h2 { margin: 0; } 
+	
+	#stafForm input, #stafForm label, #stafForm h2 { font-family: Verdana, Arial, Sans-Serif; font-size: 1em; color: #222222; }
+	#stafForm input { width: 140px; height: 20px; margin-top: 5px; border: 1px solid #ccc; }
+	#stafForm label { float: right; display: block; width: 90px; line-height: 16px; }
+	#stafClose { float: left; margin-right: 5px; }
+	</style>
+	<div id="stafBlock">
+	<div class="top"><a href="#" onClick="return staf_Close();" id="stafClose">x</a></div>
+	<form method="post" action="/index.php" id="stafForm" onSubmit="return staf_Submit();">
+	<h2>שליחה לחבר:</h2>
+	<label id="stafLblFromName">שמך:</label><input name="staf_myname" id="stafFromName" type="text"><br>
+	<label id="stafLblFromMail">כתובת מייל:</label><input name="staf_myemail" id="stafFromMail" type="text"><br>
+	<label id="stafLblToName">שם החבר:</label><input name="staf_friendname" id="stafToName" type="text"><br>
+	<label id="stafLblToMail">מייל:</label><input name="staf_friendemail" id="stafToMail" type="text"><br>
+	<input type="hidden" name="staf_url" id="stafUrl" value=""  />
+	<input type="Submit" value="שליחה" >
+	</form>
+	<div class="bottom"></div>
+	</div>
+	<a href="#" >שליחה לחבר:</a>
+<h2 class="widgettitle"></h2>
+</li>
+<li id="samsarin-php-3" class="widget spw_widget"> <h3><a href="http://iblog.hasharat.co.il/?feed=rss2&cat=1" title="נקודת קיצון">
+<img src="http://iblog.hasharat.co.il/wp-includes/images/rss.png" alt="RSS" style="position:relative;left:0px;" /></a><a href="http://iblog.hasharat.co.il/?cat=1" title="More asides.">נקודת קיצון</a></h3>
+<div class="aside_post">
+<a href="http://iblog.hasharat.co.il/?p=69">oh my ass</a>
+<p>אם תשבו על הכסא <a href="http://www.hawaiichair.com/" onclick="urchinTracker('/outgoing/www.hawaiichair.com/?referer=');">הזה</a> תוכלו לשרוף קלוריות בלי להניד עפעף. אם כמובן תעצמו את העיניים, אתם עשויים הרי לקבל סחרחורת כשאתם עם עיניים פתוחות. אני באמת תוהה, איך מוכרים את הדבר הזה, בטח עם פרסומת כזו. מה שכן, אני חושב שבמיתוג הם שיחקו אותה בגדול. רק התדמית שהמילה הוואי נותנת, מסוגלת להפוך את זה לרב-מכר, או לפחות למשהו פחות לא-נצרך <a href="http://iblog.hasharat.co.il/?p=69#more-69" class="more-link">לצפות בסרטון&#8230;</a></p>
+<p class="bookmark-me"><a title="technorati.com" href="http://www.technorati.com/faves?add=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D69" onclick="urchinTracker('/outgoing/www.technorati.com/faves?add=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D69&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/technorati.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="del.icio.us" href="http://del.icio.us/post?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D69&amp;title=oh+my+ass" onclick="urchinTracker('/outgoing/del.icio.us/post?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D69_amp_title=oh+my+ass&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/delicious.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="stumbleupon.com" href="http://www.stumbleupon.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D69&amp;title=oh+my+ass" onclick="urchinTracker('/outgoing/www.stumbleupon.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D69_amp_title=oh+my+ass&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/stumbleupon.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="digg.com" href="http://digg.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D69&amp;title=oh+my+ass" onclick="urchinTracker('/outgoing/digg.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D69_amp_title=oh+my+ass&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/digg.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.facebook.com" href="http://www.facebook.com/share.php?u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D69&amp;t=oh+my+ass" onclick="urchinTracker('/outgoing/www.facebook.com/share.php?u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D69_amp_t=oh+my+ass&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/facebook.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="bookmarks.yahoo.com" href="http://bookmarks.yahoo.com/toolbar/savebm?opener=tb&amp;u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D69" onclick="urchinTracker('/outgoing/bookmarks.yahoo.com/toolbar/savebm?opener=tb_amp_u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D69&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/yahoo.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.google.com" href="http://www.google.com/bookmarks/mark?op=edit&amp;output=popup&amp;bkmk=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D69&amp;title=oh+my+ass" onclick="urchinTracker('/outgoing/www.google.com/bookmarks/mark?op=edit_amp_output=popup_amp_bkmk=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D69_amp_title=oh+my+ass&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/google.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a href="http://reddit.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D69&amp;title=oh+my+ass" onclick="urchinTracker('/outgoing/reddit.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D69_amp_title=oh+my+ass&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/reddit.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> </p></div>
+<div class="aside_post">
+<a href="http://iblog.hasharat.co.il/?p=56">חייזרים מחרבנים</a>
+<p>גם זה ויראלי היום. למרות שכאן לא מדובר על חייזרים אלא על הדמויות מהמשחק &#8220;Spore&#8221; וגם לא במחרבנים אלא בעושים כל מיני פוזות של פורנו, ובמקרה הזה פוזות אדומות כמו באתר goatse.cx<br />
+ <a href="http://iblog.hasharat.co.il/?p=56#more-56" class="more-link">לצפות בסרטון&#8230;</a></p>
+<p class="bookmark-me"><a title="technorati.com" href="http://www.technorati.com/faves?add=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D56" onclick="urchinTracker('/outgoing/www.technorati.com/faves?add=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D56&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/technorati.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="del.icio.us" href="http://del.icio.us/post?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D56&amp;title=%D7%97%D7%99%D7%99%D7%96%D7%A8%D7%99%D7%9D+%D7%9E%D7%97%D7%A8%D7%91%D7%A0%D7%99%D7%9D" onclick="urchinTracker('/outgoing/del.icio.us/post?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D56_amp_title=_D7_97_D7_99_D7_99_D7_96_D7_A8_D7_99_D7_9D+_D7_9E_D7_97_D7_A8_D7_91_D7_A0_D7_99_D7_9D&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/delicious.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="stumbleupon.com" href="http://www.stumbleupon.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D56&amp;title=%D7%97%D7%99%D7%99%D7%96%D7%A8%D7%99%D7%9D+%D7%9E%D7%97%D7%A8%D7%91%D7%A0%D7%99%D7%9D" onclick="urchinTracker('/outgoing/www.stumbleupon.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D56_amp_title=_D7_97_D7_99_D7_99_D7_96_D7_A8_D7_99_D7_9D+_D7_9E_D7_97_D7_A8_D7_91_D7_A0_D7_99_D7_9D&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/stumbleupon.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="digg.com" href="http://digg.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D56&amp;title=%D7%97%D7%99%D7%99%D7%96%D7%A8%D7%99%D7%9D+%D7%9E%D7%97%D7%A8%D7%91%D7%A0%D7%99%D7%9D" onclick="urchinTracker('/outgoing/digg.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D56_amp_title=_D7_97_D7_99_D7_99_D7_96_D7_A8_D7_99_D7_9D+_D7_9E_D7_97_D7_A8_D7_91_D7_A0_D7_99_D7_9D&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/digg.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.facebook.com" href="http://www.facebook.com/share.php?u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D56&amp;t=%D7%97%D7%99%D7%99%D7%96%D7%A8%D7%99%D7%9D+%D7%9E%D7%97%D7%A8%D7%91%D7%A0%D7%99%D7%9D" onclick="urchinTracker('/outgoing/www.facebook.com/share.php?u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D56_amp_t=_D7_97_D7_99_D7_99_D7_96_D7_A8_D7_99_D7_9D+_D7_9E_D7_97_D7_A8_D7_91_D7_A0_D7_99_D7_9D&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/facebook.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="bookmarks.yahoo.com" href="http://bookmarks.yahoo.com/toolbar/savebm?opener=tb&amp;u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D56" onclick="urchinTracker('/outgoing/bookmarks.yahoo.com/toolbar/savebm?opener=tb_amp_u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D56&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/yahoo.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.google.com" href="http://www.google.com/bookmarks/mark?op=edit&amp;output=popup&amp;bkmk=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D56&amp;title=%D7%97%D7%99%D7%99%D7%96%D7%A8%D7%99%D7%9D+%D7%9E%D7%97%D7%A8%D7%91%D7%A0%D7%99%D7%9D" onclick="urchinTracker('/outgoing/www.google.com/bookmarks/mark?op=edit_amp_output=popup_amp_bkmk=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D56_amp_title=_D7_97_D7_99_D7_99_D7_96_D7_A8_D7_99_D7_9D+_D7_9E_D7_97_D7_A8_D7_91_D7_A0_D7_99_D7_9D&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/google.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a href="http://reddit.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D56&amp;title=%D7%97%D7%99%D7%99%D7%96%D7%A8%D7%99%D7%9D+%D7%9E%D7%97%D7%A8%D7%91%D7%A0%D7%99%D7%9D" onclick="urchinTracker('/outgoing/reddit.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D56_amp_title=_D7_97_D7_99_D7_99_D7_96_D7_A8_D7_99_D7_9D+_D7_9E_D7_97_D7_A8_D7_91_D7_A0_D7_99_D7_9D&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/reddit.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> </p></div>
+<div class="aside_post">
+<a href="http://iblog.hasharat.co.il/?p=55">הי מיקי</a>
+<p>באווירת פלאש דאנס, או תהילה, או היינו הך. למרות שבאיחור של 8 שנים. ועדיין האייטיז הנפלאות. מתוך הסרט &#8220;Teen Witch&#8221;, פעם באמת אהבנו דברים בנאליים, נאיביים וקיטשיים כאלה. גם היום אנחנו אוהבים ושלא יגידו לכם אחרת<br />
+ <a href="http://iblog.hasharat.co.il/?p=55#more-55" class="more-link">לצפות בסרטון&#8230;</a></p>
+<p class="bookmark-me"><a title="technorati.com" href="http://www.technorati.com/faves?add=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D55" onclick="urchinTracker('/outgoing/www.technorati.com/faves?add=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D55&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/technorati.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="del.icio.us" href="http://del.icio.us/post?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D55&amp;title=%D7%94%D7%99+%D7%9E%D7%99%D7%A7%D7%99" onclick="urchinTracker('/outgoing/del.icio.us/post?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D55_amp_title=_D7_94_D7_99+_D7_9E_D7_99_D7_A7_D7_99&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/delicious.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="stumbleupon.com" href="http://www.stumbleupon.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D55&amp;title=%D7%94%D7%99+%D7%9E%D7%99%D7%A7%D7%99" onclick="urchinTracker('/outgoing/www.stumbleupon.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D55_amp_title=_D7_94_D7_99+_D7_9E_D7_99_D7_A7_D7_99&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/stumbleupon.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="digg.com" href="http://digg.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D55&amp;title=%D7%94%D7%99+%D7%9E%D7%99%D7%A7%D7%99" onclick="urchinTracker('/outgoing/digg.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D55_amp_title=_D7_94_D7_99+_D7_9E_D7_99_D7_A7_D7_99&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/digg.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.facebook.com" href="http://www.facebook.com/share.php?u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D55&amp;t=%D7%94%D7%99+%D7%9E%D7%99%D7%A7%D7%99" onclick="urchinTracker('/outgoing/www.facebook.com/share.php?u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D55_amp_t=_D7_94_D7_99+_D7_9E_D7_99_D7_A7_D7_99&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/facebook.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="bookmarks.yahoo.com" href="http://bookmarks.yahoo.com/toolbar/savebm?opener=tb&amp;u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D55" onclick="urchinTracker('/outgoing/bookmarks.yahoo.com/toolbar/savebm?opener=tb_amp_u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D55&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/yahoo.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.google.com" href="http://www.google.com/bookmarks/mark?op=edit&amp;output=popup&amp;bkmk=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D55&amp;title=%D7%94%D7%99+%D7%9E%D7%99%D7%A7%D7%99" onclick="urchinTracker('/outgoing/www.google.com/bookmarks/mark?op=edit_amp_output=popup_amp_bkmk=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D55_amp_title=_D7_94_D7_99+_D7_9E_D7_99_D7_A7_D7_99&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/google.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a href="http://reddit.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D55&amp;title=%D7%94%D7%99+%D7%9E%D7%99%D7%A7%D7%99" onclick="urchinTracker('/outgoing/reddit.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D55_amp_title=_D7_94_D7_99+_D7_9E_D7_99_D7_A7_D7_99&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/reddit.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> </p></div>
+ </li>
+<li id="samsarin-php-2" class="widget spw_widget">  <h3><a href="http://iblog.hasharat.co.il/?feed=rss2&cat=15" title="עובד כללי">
+<img src="http://iblog.hasharat.co.il/wp-includes/images/rss.png" alt="RSS" style="position:relative;left:0px;" /></a><a href="http://iblog.hasharat.co.il/?cat=15" title="More asides.">עובד כללי</a></h3>
+<div class="aside_post">
+<a href="http://iblog.hasharat.co.il/?p=68">גם אני פלסטיקמן</a>
+<p>מכונת תופים, שני בס-סיקוונסרים, שני סטים של פדלי אפקטים ומיקסר. פעם כדי להשיג ערכה כזאת היינו צריכים להוציא עשרות אלפים ולהתחיל להסתבך עם חוטים וספקי כח. היום כל מה שצריך זה להשתמש ב-<a href="http://www.hobnox.com/index.1056.en.html" onclick="urchinTracker('/outgoing/www.hobnox.com/index.1056.en.html?referer=');">Audiotool</a>, הכלי החינמי של Honbox, שמכיל את כל אלה באפליקציית פלאש אחת.  <a href="http://iblog.hasharat.co.il/?p=68#more-68" class="more-link">להמשך&#8230;</a></p>
+<p class="bookmark-me"><a title="technorati.com" href="http://www.technorati.com/faves?add=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D68" onclick="urchinTracker('/outgoing/www.technorati.com/faves?add=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D68&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/technorati.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="del.icio.us" href="http://del.icio.us/post?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D68&amp;title=%D7%92%D7%9D+%D7%90%D7%A0%D7%99+%D7%A4%D7%9C%D7%A1%D7%98%D7%99%D7%A7%D7%9E%D7%9F" onclick="urchinTracker('/outgoing/del.icio.us/post?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D68_amp_title=_D7_92_D7_9D+_D7_90_D7_A0_D7_99+_D7_A4_D7_9C_D7_A1_D7_98_D7_99_D7_A7_D7_9E_D7_9F&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/delicious.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="stumbleupon.com" href="http://www.stumbleupon.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D68&amp;title=%D7%92%D7%9D+%D7%90%D7%A0%D7%99+%D7%A4%D7%9C%D7%A1%D7%98%D7%99%D7%A7%D7%9E%D7%9F" onclick="urchinTracker('/outgoing/www.stumbleupon.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D68_amp_title=_D7_92_D7_9D+_D7_90_D7_A0_D7_99+_D7_A4_D7_9C_D7_A1_D7_98_D7_99_D7_A7_D7_9E_D7_9F&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/stumbleupon.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="digg.com" href="http://digg.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D68&amp;title=%D7%92%D7%9D+%D7%90%D7%A0%D7%99+%D7%A4%D7%9C%D7%A1%D7%98%D7%99%D7%A7%D7%9E%D7%9F" onclick="urchinTracker('/outgoing/digg.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D68_amp_title=_D7_92_D7_9D+_D7_90_D7_A0_D7_99+_D7_A4_D7_9C_D7_A1_D7_98_D7_99_D7_A7_D7_9E_D7_9F&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/digg.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.facebook.com" href="http://www.facebook.com/share.php?u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D68&amp;t=%D7%92%D7%9D+%D7%90%D7%A0%D7%99+%D7%A4%D7%9C%D7%A1%D7%98%D7%99%D7%A7%D7%9E%D7%9F" onclick="urchinTracker('/outgoing/www.facebook.com/share.php?u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D68_amp_t=_D7_92_D7_9D+_D7_90_D7_A0_D7_99+_D7_A4_D7_9C_D7_A1_D7_98_D7_99_D7_A7_D7_9E_D7_9F&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/facebook.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="bookmarks.yahoo.com" href="http://bookmarks.yahoo.com/toolbar/savebm?opener=tb&amp;u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D68" onclick="urchinTracker('/outgoing/bookmarks.yahoo.com/toolbar/savebm?opener=tb_amp_u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D68&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/yahoo.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.google.com" href="http://www.google.com/bookmarks/mark?op=edit&amp;output=popup&amp;bkmk=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D68&amp;title=%D7%92%D7%9D+%D7%90%D7%A0%D7%99+%D7%A4%D7%9C%D7%A1%D7%98%D7%99%D7%A7%D7%9E%D7%9F" onclick="urchinTracker('/outgoing/www.google.com/bookmarks/mark?op=edit_amp_output=popup_amp_bkmk=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D68_amp_title=_D7_92_D7_9D+_D7_90_D7_A0_D7_99+_D7_A4_D7_9C_D7_A1_D7_98_D7_99_D7_A7_D7_9E_D7_9F&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/google.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a href="http://reddit.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D68&amp;title=%D7%92%D7%9D+%D7%90%D7%A0%D7%99+%D7%A4%D7%9C%D7%A1%D7%98%D7%99%D7%A7%D7%9E%D7%9F" onclick="urchinTracker('/outgoing/reddit.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D68_amp_title=_D7_92_D7_9D+_D7_90_D7_A0_D7_99+_D7_A4_D7_9C_D7_A1_D7_98_D7_99_D7_A7_D7_9E_D7_9F&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/reddit.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> </p></div>
+<div class="aside_post">
+<a href="http://iblog.hasharat.co.il/?p=67">אני התמכרתי</a>
+<p>יש לכם איזה חרק שמציק לכם ומשוטט כל הזמן בסביבת מקור האור שהמסך שלכם הוא? עכשיו יש פתרון ; <a href="http://www.bugsbuzz.com/" onclick="urchinTracker('/outgoing/www.bugsbuzz.com/?referer=');">אתר שמבריח זבובים</a>. אם שמים אותו ברקע הזבובים לא יוכלו לסבול את הצליל שמתנגן ויברחו. מדובר בצליל צורם בתדירות גבוהה מאוד, וגם הצבע הצהוב של האתר לא מושך אותם מדי.  <a href="http://iblog.hasharat.co.il/?p=67#more-67" class="more-link">להמשך&#8230;</a></p>
+<p class="bookmark-me"><a title="technorati.com" href="http://www.technorati.com/faves?add=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D67" onclick="urchinTracker('/outgoing/www.technorati.com/faves?add=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D67&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/technorati.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="del.icio.us" href="http://del.icio.us/post?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D67&amp;title=%D7%90%D7%A0%D7%99+%D7%94%D7%AA%D7%9E%D7%9B%D7%A8%D7%AA%D7%99" onclick="urchinTracker('/outgoing/del.icio.us/post?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D67_amp_title=_D7_90_D7_A0_D7_99+_D7_94_D7_AA_D7_9E_D7_9B_D7_A8_D7_AA_D7_99&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/delicious.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="stumbleupon.com" href="http://www.stumbleupon.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D67&amp;title=%D7%90%D7%A0%D7%99+%D7%94%D7%AA%D7%9E%D7%9B%D7%A8%D7%AA%D7%99" onclick="urchinTracker('/outgoing/www.stumbleupon.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D67_amp_title=_D7_90_D7_A0_D7_99+_D7_94_D7_AA_D7_9E_D7_9B_D7_A8_D7_AA_D7_99&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/stumbleupon.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="digg.com" href="http://digg.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D67&amp;title=%D7%90%D7%A0%D7%99+%D7%94%D7%AA%D7%9E%D7%9B%D7%A8%D7%AA%D7%99" onclick="urchinTracker('/outgoing/digg.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D67_amp_title=_D7_90_D7_A0_D7_99+_D7_94_D7_AA_D7_9E_D7_9B_D7_A8_D7_AA_D7_99&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/digg.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.facebook.com" href="http://www.facebook.com/share.php?u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D67&amp;t=%D7%90%D7%A0%D7%99+%D7%94%D7%AA%D7%9E%D7%9B%D7%A8%D7%AA%D7%99" onclick="urchinTracker('/outgoing/www.facebook.com/share.php?u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D67_amp_t=_D7_90_D7_A0_D7_99+_D7_94_D7_AA_D7_9E_D7_9B_D7_A8_D7_AA_D7_99&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/facebook.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="bookmarks.yahoo.com" href="http://bookmarks.yahoo.com/toolbar/savebm?opener=tb&amp;u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D67" onclick="urchinTracker('/outgoing/bookmarks.yahoo.com/toolbar/savebm?opener=tb_amp_u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D67&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/yahoo.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.google.com" href="http://www.google.com/bookmarks/mark?op=edit&amp;output=popup&amp;bkmk=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D67&amp;title=%D7%90%D7%A0%D7%99+%D7%94%D7%AA%D7%9E%D7%9B%D7%A8%D7%AA%D7%99" onclick="urchinTracker('/outgoing/www.google.com/bookmarks/mark?op=edit_amp_output=popup_amp_bkmk=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D67_amp_title=_D7_90_D7_A0_D7_99+_D7_94_D7_AA_D7_9E_D7_9B_D7_A8_D7_AA_D7_99&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/google.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a href="http://reddit.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D67&amp;title=%D7%90%D7%A0%D7%99+%D7%94%D7%AA%D7%9E%D7%9B%D7%A8%D7%AA%D7%99" onclick="urchinTracker('/outgoing/reddit.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D67_amp_title=_D7_90_D7_A0_D7_99+_D7_94_D7_AA_D7_9E_D7_9B_D7_A8_D7_AA_D7_99&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/reddit.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> </p></div>
+<div class="aside_post">
+<a href="http://iblog.hasharat.co.il/?p=65">גם זו תעמולה</a>
+<p>ועוד תעמולה יעילה במיוחד כי כמו שאומר חוק האצבע, סקס מוכר. אז מה יותר טוב מאתר סקס שתומך בברק אובמה? &#8220;<a href="http://boobsforbarack.com/" onclick="urchinTracker('/outgoing/boobsforbarack.com/?referer=');">ציצים בשביל ברק</a>&#8221; הוא אתר שמציג תמונות של ציצים, כולל חשופים, שתומכים באובמה - אם בכיתוב, עם שלט, או במה שנמצא מתחת לציצי מאחורי העור - הלב.</p>
+<p class="bookmark-me"><a title="technorati.com" href="http://www.technorati.com/faves?add=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D65" onclick="urchinTracker('/outgoing/www.technorati.com/faves?add=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D65&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/technorati.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="del.icio.us" href="http://del.icio.us/post?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D65&amp;title=%D7%92%D7%9D+%D7%96%D7%95+%D7%AA%D7%A2%D7%9E%D7%95%D7%9C%D7%94" onclick="urchinTracker('/outgoing/del.icio.us/post?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D65_amp_title=_D7_92_D7_9D+_D7_96_D7_95+_D7_AA_D7_A2_D7_9E_D7_95_D7_9C_D7_94&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/delicious.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="stumbleupon.com" href="http://www.stumbleupon.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D65&amp;title=%D7%92%D7%9D+%D7%96%D7%95+%D7%AA%D7%A2%D7%9E%D7%95%D7%9C%D7%94" onclick="urchinTracker('/outgoing/www.stumbleupon.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D65_amp_title=_D7_92_D7_9D+_D7_96_D7_95+_D7_AA_D7_A2_D7_9E_D7_95_D7_9C_D7_94&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/stumbleupon.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="digg.com" href="http://digg.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D65&amp;title=%D7%92%D7%9D+%D7%96%D7%95+%D7%AA%D7%A2%D7%9E%D7%95%D7%9C%D7%94" onclick="urchinTracker('/outgoing/digg.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D65_amp_title=_D7_92_D7_9D+_D7_96_D7_95+_D7_AA_D7_A2_D7_9E_D7_95_D7_9C_D7_94&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/digg.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.facebook.com" href="http://www.facebook.com/share.php?u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D65&amp;t=%D7%92%D7%9D+%D7%96%D7%95+%D7%AA%D7%A2%D7%9E%D7%95%D7%9C%D7%94" onclick="urchinTracker('/outgoing/www.facebook.com/share.php?u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D65_amp_t=_D7_92_D7_9D+_D7_96_D7_95+_D7_AA_D7_A2_D7_9E_D7_95_D7_9C_D7_94&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/facebook.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="bookmarks.yahoo.com" href="http://bookmarks.yahoo.com/toolbar/savebm?opener=tb&amp;u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D65" onclick="urchinTracker('/outgoing/bookmarks.yahoo.com/toolbar/savebm?opener=tb_amp_u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D65&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/yahoo.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.google.com" href="http://www.google.com/bookmarks/mark?op=edit&amp;output=popup&amp;bkmk=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D65&amp;title=%D7%92%D7%9D+%D7%96%D7%95+%D7%AA%D7%A2%D7%9E%D7%95%D7%9C%D7%94" onclick="urchinTracker('/outgoing/www.google.com/bookmarks/mark?op=edit_amp_output=popup_amp_bkmk=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D65_amp_title=_D7_92_D7_9D+_D7_96_D7_95+_D7_AA_D7_A2_D7_9E_D7_95_D7_9C_D7_94&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/google.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a href="http://reddit.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D65&amp;title=%D7%92%D7%9D+%D7%96%D7%95+%D7%AA%D7%A2%D7%9E%D7%95%D7%9C%D7%94" onclick="urchinTracker('/outgoing/reddit.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D65_amp_title=_D7_92_D7_9D+_D7_96_D7_95+_D7_AA_D7_A2_D7_9E_D7_95_D7_9C_D7_94&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/reddit.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> </p></div>
+<div class="aside_post">
+<a href="http://iblog.hasharat.co.il/?p=58">bucleta</a>
+<p>אני אוהב את האתר <a href="http://www.bucleta.com/" onclick="urchinTracker('/outgoing/www.bucleta.com/?referer=');">הזה</a> ובמיוחד את הפואנטה שלו. בעיקר אני אוהב את זה שבסך הכל לקחו <a href="http://www.boohbah.tv/zone.html" onclick="urchinTracker('/outgoing/www.boohbah.tv/zone.html?referer=');">אתר קיים</a> (מתוכנית הטלוויזיה <a href="http://www.boohbah.com/" onclick="urchinTracker('/outgoing/www.boohbah.com/?referer=');">הזאת</a>) מלפני כמה שנים, שמו לו דומיין אחר שלא קשור לכלום ולא נותן רמז למה הוא קשור, והפכו אותו ללהיט רשת כי בלי קונטקסט הוא WTF מושלם.</p>
+<p class="bookmark-me"><a title="technorati.com" href="http://www.technorati.com/faves?add=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D58" onclick="urchinTracker('/outgoing/www.technorati.com/faves?add=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D58&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/technorati.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="del.icio.us" href="http://del.icio.us/post?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D58&amp;title=bucleta" onclick="urchinTracker('/outgoing/del.icio.us/post?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D58_amp_title=bucleta&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/delicious.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="stumbleupon.com" href="http://www.stumbleupon.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D58&amp;title=bucleta" onclick="urchinTracker('/outgoing/www.stumbleupon.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D58_amp_title=bucleta&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/stumbleupon.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="digg.com" href="http://digg.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D58&amp;title=bucleta" onclick="urchinTracker('/outgoing/digg.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D58_amp_title=bucleta&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/digg.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.facebook.com" href="http://www.facebook.com/share.php?u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D58&amp;t=bucleta" onclick="urchinTracker('/outgoing/www.facebook.com/share.php?u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D58_amp_t=bucleta&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/facebook.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="bookmarks.yahoo.com" href="http://bookmarks.yahoo.com/toolbar/savebm?opener=tb&amp;u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D58" onclick="urchinTracker('/outgoing/bookmarks.yahoo.com/toolbar/savebm?opener=tb_amp_u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D58&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/yahoo.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.google.com" href="http://www.google.com/bookmarks/mark?op=edit&amp;output=popup&amp;bkmk=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D58&amp;title=bucleta" onclick="urchinTracker('/outgoing/www.google.com/bookmarks/mark?op=edit_amp_output=popup_amp_bkmk=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D58_amp_title=bucleta&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/google.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a href="http://reddit.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D58&amp;title=bucleta" onclick="urchinTracker('/outgoing/reddit.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D58_amp_title=bucleta&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/reddit.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> </p></div>
+<div class="aside_post">
+<a href="http://iblog.hasharat.co.il/?p=51">puzzle farter</a>
+<p><a href=". http://puzzlefarter.com/">פאזל פארטר</a>, או אם נתרגם את זה לעברית: להפליץ בכיף - משחק פלטפורמה שבו דמות צריכה להגיע במשך 50 שלבים לנקודת הסיום, והגימיק: במקום לקפוץ היא תוקעת נאדים שמרימים אותה. זה הורס מצחוק את כל הרשת, כמו בכל פעם שיש משחק פלאש עם בדיחות פלוצים, אם אתם זוכרים את <a href="http://www.nrg.co.il/online/6/ART/915/529.html" onclick="urchinTracker('/outgoing/www.nrg.co.il/online/6/ART/915/529.html?referer=');">החזיר המפליץ</a></p>
+<p class="bookmark-me"><a title="technorati.com" href="http://www.technorati.com/faves?add=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D51" onclick="urchinTracker('/outgoing/www.technorati.com/faves?add=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D51&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/technorati.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="del.icio.us" href="http://del.icio.us/post?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D51&amp;title=puzzle+farter" onclick="urchinTracker('/outgoing/del.icio.us/post?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D51_amp_title=puzzle+farter&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/delicious.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="stumbleupon.com" href="http://www.stumbleupon.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D51&amp;title=puzzle+farter" onclick="urchinTracker('/outgoing/www.stumbleupon.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D51_amp_title=puzzle+farter&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/stumbleupon.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="digg.com" href="http://digg.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D51&amp;title=puzzle+farter" onclick="urchinTracker('/outgoing/digg.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D51_amp_title=puzzle+farter&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/digg.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.facebook.com" href="http://www.facebook.com/share.php?u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D51&amp;t=puzzle+farter" onclick="urchinTracker('/outgoing/www.facebook.com/share.php?u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D51_amp_t=puzzle+farter&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/facebook.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="bookmarks.yahoo.com" href="http://bookmarks.yahoo.com/toolbar/savebm?opener=tb&amp;u=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D51" onclick="urchinTracker('/outgoing/bookmarks.yahoo.com/toolbar/savebm?opener=tb_amp_u=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D51&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/yahoo.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a title="www.google.com" href="http://www.google.com/bookmarks/mark?op=edit&amp;output=popup&amp;bkmk=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D51&amp;title=puzzle+farter" onclick="urchinTracker('/outgoing/www.google.com/bookmarks/mark?op=edit_amp_output=popup_amp_bkmk=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D51_amp_title=puzzle+farter&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/google.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> <a href="http://reddit.com/submit?url=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Fp%3D51&amp;title=puzzle+farter" onclick="urchinTracker('/outgoing/reddit.com/submit?url=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Fp_3D51_amp_title=puzzle+farter&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/bookmark-me/images/reddit.png" style="margin:0;border:0;padding:0" alt="bookmark"/></a> </p></div>
+ </li>
+<li id="useronline" class="widget widget_useronline"><h2 class="widgettitle">גם הם נהנים</h2>
+<ul>
+<li><div id="useronline-count"><a href="http://iblog.hasharat.co.il/useronline/" title="1 User"><strong>1 User</strong> Online</a></div></li>
+<li><div id="useronline-browsing-site">Users: <strong>1 Bot</strong></div></li>
+</ul>
+</li>
+		<li id="search" class="widget widget_search">			<form id="searchform" method="get" action="http://iblog.hasharat.co.il">
+			<div>
+			<input type="text" name="s" id="s" size="15" /><br />
+			<input type="submit" value="Search" />
+			</div>
+			</form>
+		</li>
+<!-- Enhanced Links 4.2.0 --><li id="enhanced-links" class="widget EnhancedLinksWidget_render_widget"><h2 class="widgettitle">קישורים</h2>
+<script type="text/javascript">
+	jQuery(document).ready(function() {
+		jQuery('ul.enhanced-links-1').enhancedLinks({
+			// Override here the default settings for the plugin
+			expandText		: '»',
+			contractText	: '«',
+			leafText		: '-',
+			expandImage		: 'http://iblog.hasharat.co.il/wp-content/plugins/enhanced-links/images/expand.gif',
+			contractImage	: 'http://iblog.hasharat.co.il/wp-content/plugins/enhanced-links/images/contract.gif',
+			leafImage		: 'http://iblog.hasharat.co.il/wp-content/plugins/enhanced-links/images/leaf.gif',
+			isButtonAfter	: 0,
+			buttonColor		: '#AA0000',
+			contractChildren: 1		});
+	});
+</script>
+<ul class="enhanced-links-1"></ul></li>
+<!-- Enhanced Links 4.2.0 -->        <a name="a2a_dd" onmouseover="a2a_show_dropdown(this)" onmouseout="a2a_onMouseOut_delay()" href="http://www.addtoany.com/subscribe?linkname=%D7%A1%D7%95%D7%9B%D7%9F%20%D7%AA%D7%A8%D7%91%D7%95%D7%AA&amp;linkurl=http%3A%2F%2Fiblog.hasharat.co.il%2F%3Ffeed%3Drss2" onclick="urchinTracker('/outgoing/www.addtoany.com/subscribe?linkname=_D7_A1_D7_95_D7_9B_D7_9F_20_D7_AA_D7_A8_D7_91_D7_95_D7_AA_amp_linkurl=http_3A_2F_2Fiblog.hasharat.co.il_2F_3Ffeed_3Drss2&amp;referer=');"><img src="http://iblog.hasharat.co.il/wp-content/plugins/add-to-any-subscribe/subscribe_120_16.gif" width="120" height="16" border="0" alt="Subscribe"/></a>
+        <script type="text/javascript">
+			a2a_linkname="סוכן תרבות";
+			a2a_linkurl="http://iblog.hasharat.co.il/?feed=rss2";
+            					</script>
+		<script type="text/javascript" src="http://www.addtoany.com/menu/feed.js"></script>
+		<li id="minimeta-151064271" class="widget widget_minimeta"><h2 class="widgettitle"></h2>
+<ul><li><a href="http://iblog.hasharat.co.il/wp-login.php?action=lostpassword" title="Password Lost and Found" class="minimeta-lostpw">Lost your password?</a></li><li><a href="http://iblog.hasharat.co.il/?feed=rss2" title="Syndicate this site using RSS 2.0" class="minimeta-rss">Entries <abbr title="Really Simple Syndication">RSS</abbr></a></li><li><a href="http://iblog.hasharat.co.il/?feed=comments-rss2" title="The latest comments to all posts in RSS" class="minimeta-commentsrss">Comments <abbr title="Really Simple Syndication">RSS</abbr></a></li></ul></li>
+<li id="statistics" class="widget widget_stats"><h2 class="widgettitle">סטיטיסטיקות</h2>
+<ul>
+<li><strong>Total Stats</strong></li>
+<li>
+<ul>
+<li><strong>57</strong> Posts</li>
+<li><strong>1</strong> Comments</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+	</div>
+
+	<div id="footer">
+<p>סוכן תרבות מבוסס על מנגנון <a href="http://www.wordpress.org/" title="WordPress" onclick="urchinTracker('/outgoing/www.wordpress.org/?referer=');">וורדפרס</a> ותבנית <a href="http://www.wpdesigner.com" title="WordPress Themes" onclick="urchinTracker('/outgoing/www.wpdesigner.com?referer=');">WPDesigner</a>. תורגם על ידי <a href="http://www.dakars.info" onclick="urchinTracker('/outgoing/www.dakars.info?referer=');">אח"י דקר</a></p>
+	</div>
+
+</div>
+
+<!-- AdSense Manager v3.2.13 (6.817 seconds.) --></body>
+</html>

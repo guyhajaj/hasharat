@@ -1,0 +1,4636 @@
+{
+ "captures": 103808,
+ "unique_urls": 24274,
+ "by_type": [
+  [
+   "text/html",
+   12559
+  ],
+  [
+   "image/jpeg",
+   10533
+  ],
+  [
+   "image/gif",
+   504
+  ],
+  [
+   "audio/mpeg",
+   159
+  ],
+  [
+   "image/bmp",
+   108
+  ],
+  [
+   "image/png",
+   98
+  ],
+  [
+   "text/css",
+   82
+  ],
+  [
+   "application/rss+xml",
+   69
+  ],
+  [
+   "text/xml",
+   42
+  ],
+  [
+   "text/plain",
+   34
+  ],
+  [
+   "application/javascript",
+   31
+  ],
+  [
+   "application/x-shockwave-flash",
+   14
+  ],
+  [
+   "application/pdf",
+   9
+  ],
+  [
+   "image/x-icon",
+   6
+  ],
+  [
+   "video/x-ms-wmv",
+   4
+  ],
+  [
+   "application/x-javascript",
+   3
+  ],
+  [
+   "application/msword",
+   3
+  ],
+  [
+   "application/xml",
+   3
+  ],
+  [
+   "application/zip",
+   3
+  ],
+  [
+   "audio/x-mpegurl",
+   2
+  ],
+  [
+   "application/x-rar-compressed",
+   1
+  ],
+  [
+   "application/vnd.stepmania.stepchart",
+   1
+  ],
+  [
+   "audio/x-ms-wma",
+   1
+  ],
+  [
+   "video/x-msvideo",
+   1
+  ],
+  [
+   "application/x-msdownload",
+   1
+  ],
+  [
+   "application/vnd.ms-fontobject",
+   1
+  ],
+  [
+   "image/svg+xml",
+   1
+  ],
+  [
+   "application/x-font-ttf",
+   1
+  ]
+ ],
+ "by_year_of_latest_capture": [
+  [
+   "2001",
+   2
+  ],
+  [
+   "2002",
+   24
+  ],
+  [
+   "2003",
+   442
+  ],
+  [
+   "2004",
+   2038
+  ],
+  [
+   "2005",
+   1791
+  ],
+  [
+   "2006",
+   1175
+  ],
+  [
+   "2007",
+   756
+  ],
+  [
+   "2008",
+   893
+  ],
+  [
+   "2009",
+   131
+  ],
+  [
+   "2010",
+   117
+  ],
+  [
+   "2011",
+   108
+  ],
+  [
+   "2012",
+   93
+  ],
+  [
+   "2013",
+   1915
+  ],
+  [
+   "2014",
+   3834
+  ],
+  [
+   "2015",
+   2328
+  ],
+  [
+   "2016",
+   8627
+  ]
+ ],
+ "html_patterns": [
+  {
+   "pattern": "/html/article_N.php",
+   "urls": 2287,
+   "example": "http://www.hasharat.co.il:80/html/article_0.php"
+  },
+  {
+   "pattern": "/html/artist.php?id",
+   "urls": 1589,
+   "example": "http://hasharat.co.il/html/artist.php?id=0"
+  },
+  {
+   "pattern": "/html/login.php?pl",
+   "urls": 1462,
+   "example": "http://www.hasharat.co.il:80/html/login.php?pl=article_0"
+  },
+  {
+   "pattern": "/html/register.php?pl",
+   "urls": 1271,
+   "example": "http://www.hasharat.co.il:80/html/register.php?pl=article_0"
+  },
+  {
+   "pattern": "/html/forumonepost.php?id&idp&post",
+   "urls": 1155,
+   "example": "http://hasharat.co.il:80/html/forumonepost.php?id=1&idp=10001&post=10001"
+  },
+  {
+   "pattern": "/html/forumnewpost.php?forum&parent",
+   "urls": 736,
+   "example": "http://hasharat.co.il:80/html/forumnewpost.php?parent=0&forum=1"
+  },
+  {
+   "pattern": "/demo/html/article_N.php",
+   "urls": 538,
+   "example": "http://hasharat.co.il:80/demo/html/article_1846.php"
+  },
+  {
+   "pattern": "/html/writer.php?writerid",
+   "urls": 498,
+   "example": "http://hasharat.co.il/html/writer.php?writerid=0"
+  },
+  {
+   "pattern": "/html/label.php?labelid",
+   "urls": 490,
+   "example": "http://hasharat.co.il/html/label.php?labelid=0"
+  },
+  {
+   "pattern": "/demo/html/artist.php?id",
+   "urls": 219,
+   "example": "http://hasharat.co.il:80/demo/html/artist.php?id="
+  },
+  {
+   "pattern": "/html/category.php?catid",
+   "urls": 187,
+   "example": "http://hasharat.co.il/html/category.php?catid=0"
+  },
+  {
+   "pattern": "/html/magNsecN.php",
+   "urls": 156,
+   "example": "http://hasharat.co.il/html/mag10sec455.php"
+  },
+  {
+   "pattern": "/demo/html/writer.php?writerid",
+   "urls": 137,
+   "example": "http://hasharat.co.il:80/demo/html/writer.php?writerid=22"
+  },
+  {
+   "pattern": "/html/live_N.php",
+   "urls": 114,
+   "example": "http://hasharat.co.il/html/live_10207.php"
+  },
+  {
+   "pattern": "/demo/html/login.php?pl",
+   "urls": 104,
+   "example": "http://hasharat.co.il:80/demo/html/login.php?pl=article_1842"
+  },
+  {
+   "pattern": "/demo/html/label.php?labelid",
+   "urls": 75,
+   "example": "http://hasharat.co.il:80/demo/html/label.php?labelid=2142"
+  },
+  {
+   "pattern": "/demo/html/register.php?pl",
+   "urls": 64,
+   "example": "http://hasharat.co.il:80/demo/html/register.php?pl=article_1842"
+  },
+  {
+   "pattern": "/html/newsarchiveN.php",
+   "urls": 64,
+   "example": "http://hasharat.co.il/html/newsarchive0103.php"
+  },
+  {
+   "pattern": "/html/articlek.php?id",
+   "urls": 50,
+   "example": "http://hasharat.co.il/html/articleK.php?id=1"
+  },
+  {
+   "pattern": "/html/letter.php?le",
+   "urls": 49,
+   "example": "http://www.hasharat.co.il/html/letter.php?le=a"
+  },
+  {
+   "pattern": "/html/Nuneed_N.php",
+   "urls": 46,
+   "example": "http://hasharat.co.il/html/10uneed_10.php"
+  },
+  {
+   "pattern": "/html/mlist_N.php",
+   "urls": 44,
+   "example": "http://www.hasharat.co.il/html/mlist_20.php"
+  },
+  {
+   "pattern": "/?page_id",
+   "urls": 32,
+   "example": "http://sikumim.hasharat.co.il/?page_id=5573"
+  },
+  {
+   "pattern": "/html/forumkick.php?id&page",
+   "urls": 26,
+   "example": "http://www.hasharat.co.il/html/forumkick.php?id=1&page=0"
+  },
+  {
+   "pattern": "/html/special_N.php",
+   "urls": 25,
+   "example": "http://www.hasharat.co.il:80/html/special_10.php"
+  },
+  {
+   "pattern": "/demo/html/category.php?catid",
+   "urls": 23,
+   "example": "http://hasharat.co.il:80/demo/html/category.php?catid=102"
+  },
+  {
+   "pattern": "/html/mag_N.php",
+   "urls": 21,
+   "example": "http://hasharat.co.il/html/mag_1.php"
+  },
+  {
+   "pattern": "/engine/poll_res.php?id",
+   "urls": 19,
+   "example": "http://hasharat.co.il:80/engine/poll_res.php?id=104"
+  },
+  {
+   "pattern": "/evolution-and-nutrition?replytocom",
+   "urls": 19,
+   "example": "http://www.natural-hygiene.hasharat.co.il/evolution-and-nutrition?replytocom=112"
+  },
+  {
+   "pattern": "/evolution-and-nutrition/comment-page-N?replytocom",
+   "urls": 14,
+   "example": "http://www.natural-hygiene.hasharat.co.il/evolution-and-nutrition/comment-page-1?replytocom=112"
+  },
+  {
+   "pattern": "/N/N/N",
+   "urls": 13,
+   "example": "http://www.natural-hygiene.hasharat.co.il/2010/07/12"
+  },
+  {
+   "pattern": "/demo/html/Nuneed_N.php",
+   "urls": 12,
+   "example": "http://hasharat.co.il:80/demo/html/10uneed_12.php"
+  },
+  {
+   "pattern": "/N/N",
+   "urls": 11,
+   "example": "http://www.natural-hygiene.hasharat.co.il/2010/07"
+  },
+  {
+   "pattern": "/html/labels.php?page",
+   "urls": 10,
+   "example": "http://hasharat.co.il:80/html/labels.php?page=0"
+  },
+  {
+   "pattern": "/html/stylefrm.php?catid",
+   "urls": 9,
+   "example": "http://hasharat.co.il/html/styleFrm.php?catid="
+  },
+  {
+   "pattern": "/?p",
+   "urls": 9,
+   "example": "http://sikumim.hasharat.co.il:80/?p=4536"
+  },
+  {
+   "pattern": "/",
+   "urls": 8,
+   "example": "http://hasharat.co.il/"
+  },
+  {
+   "pattern": "/html/forumkick.php?id",
+   "urls": 8,
+   "example": "http://www.hasharat.co.il:80/html/forumkick.php?id="
+  },
+  {
+   "pattern": "/html/style.php?catid",
+   "urls": 8,
+   "example": "http://www.hasharat.co.il:80/html/style.php?catid=2"
+  },
+  {
+   "pattern": "/images/emotions/?C",
+   "urls": 8,
+   "example": "http://hasharat.co.il/images/emotions/?C=D;O=A"
+  },
+  {
+   "pattern": "/hebrewN.html",
+   "urls": 6,
+   "example": "http://www.hasharat.co.il:80/hebrew01.html"
+  },
+  {
+   "pattern": "/html/login.php?id&pl",
+   "urls": 5,
+   "example": "http://hasharat.co.il:80/html/login.php?pl=forumkick&id=1"
+  },
+  {
+   "pattern": "/mag/polaroidN/",
+   "urls": 5,
+   "example": "http://hasharat.co.il:80/mag/polaroid01/"
+  },
+  {
+   "pattern": "/wp-login.php?redirect_to",
+   "urls": 5,
+   "example": "http://hitbox.hasharat.co.il:80/wp-login.php?redirect_to=http%3A%2F%2Fhitbox.hasharat.co.il%2Fwp-admin%2F"
+  },
+  {
+   "pattern": "/demo/html/live_N.php",
+   "urls": 4,
+   "example": "http://hasharat.co.il:80/demo/html/live_2722.php"
+  },
+  {
+   "pattern": "/html/magN/?C",
+   "urls": 4,
+   "example": "http://www.hasharat.co.il:80/html/mag16/?C=D;O=A"
+  },
+  {
+   "pattern": "/images/banners/?C",
+   "urls": 4,
+   "example": "http://hasharat.co.il/images/banners/?C=D;O=A"
+  },
+  {
+   "pattern": "/images/?C",
+   "urls": 4,
+   "example": "http://www.hasharat.co.il/images/?C=D;O=A"
+  },
+  {
+   "pattern": "/lettermN.html",
+   "urls": 4,
+   "example": "http://www.hasharat.co.il:80/letterm01.html"
+  },
+  {
+   "pattern": "/mag/magN/",
+   "urls": 4,
+   "example": "http://www.hasharat.co.il:80/mag/mag15/"
+  },
+  {
+   "pattern": "/mag/magN/keren/?C",
+   "urls": 4,
+   "example": "http://www.hasharat.co.il:80/mag/mag17/keren/?C=D;O=A"
+  },
+  {
+   "pattern": "/mag/magN/?C",
+   "urls": 4,
+   "example": "http://www.hasharat.co.il:80/mag/mag17/?C=D;O=A"
+  },
+  {
+   "pattern": "/mag/polaroidN/?C",
+   "urls": 4,
+   "example": "http://hasharat.co.il:80/mag/polaroid01/?C=D;O=A"
+  },
+  {
+   "pattern": "/mag/?C",
+   "urls": 4,
+   "example": "http://www.hasharat.co.il:80/mag/?C=D;O=A"
+  },
+  {
+   "pattern": "/?C",
+   "urls": 4,
+   "example": "http://barak.hasharat.co.il:80/?C=D;O=A"
+  },
+  {
+   "pattern": "/%dN%aN%dN%aN%dN%N%dN%Nf-%dN%N%dN%N%dN%aN%dN%N-%dN%N%dN%Nc%dN%N%dN%N%dN%Nd-%dN%Ne%dN%N%dN%aN%dN%aN%dN%N-%dN%N%dN%Nc%dN%N-%dN%Ne%dN%aN%dN%aN%dN%N%dN%aN%dN%N%dN%Nd/comment-page-N?replytocom",
+   "urls": 4,
+   "example": "http://www.natural-hygiene.hasharat.co.il/%d7%a1%d7%a8%d7%98%d7%9f-%d7%94%d7%95%d7%a8%d7%92-%d7%99%d7%9c%d7%93%d7%99%d7%9d-%d7%9e%d7%95%d7%a6%d7%a8%d7%99-%d7%97%d7%9c%d7%91-%d7%9e%d7%a1%d7%a8%d7%98%d7%a0%d7%99%d7%9d/comment-page-1?replytocom=10"
+  },
+  {
+   "pattern": "/%dN%aN%dN%aN%dN%N%dN%Nf-%dN%N%dN%N%dN%aN%dN%N-%dN%N%dN%Nc%dN%N%dN%N%dN%Nd-%dN%Ne%dN%N%dN%aN%dN%aN%dN%N-%dN%N%dN%Nc%dN%N-%dN%Ne%dN%aN%dN%aN%dN%N%dN%aN%dN%N%dN%Nd?replytocom",
+   "urls": 4,
+   "example": "http://www.natural-hygiene.hasharat.co.il/%d7%a1%d7%a8%d7%98%d7%9f-%d7%94%d7%95%d7%a8%d7%92-%d7%99%d7%9c%d7%93%d7%99%d7%9d-%d7%9e%d7%95%d7%a6%d7%a8%d7%99-%d7%97%d7%9c%d7%91-%d7%9e%d7%a1%d7%a8%d7%98%d7%a0%d7%99%d7%9d?replytocom=10"
+  },
+  {
+   "pattern": "/jquery-waterwheel-carousel/slider-N.html",
+   "urls": 4,
+   "example": "http://sikumim.hasharat.co.il/jQuery-Waterwheel-Carousel/slider-320.html"
+  },
+  {
+   "pattern": "/demo/html/labels.php?page",
+   "urls": 3,
+   "example": "http://hasharat.co.il:80/demo/html/labels.php?page=0"
+  },
+  {
+   "pattern": "//html/article_N.php",
+   "urls": 3,
+   "example": "http://hasharat.co.il//html/article_12233.php"
+  },
+  {
+   "pattern": "/html/articleindex.php?page",
+   "urls": 3,
+   "example": "http://hasharat.co.il/html/articleindex.php?page=1"
+  },
+  {
+   "pattern": "/letteraN.html",
+   "urls": 3,
+   "example": "http://www.hasharat.co.il:80/lettera01.html"
+  },
+  {
+   "pattern": "/letterbN.html",
+   "urls": 3,
+   "example": "http://www.hasharat.co.il:80/letterb01.html"
+  },
+  {
+   "pattern": "/mag/polaroidN/?N",
+   "urls": 3,
+   "example": "http://www.hasharat.co.il:80/mag/polaroid01/?N=A"
+  },
+  {
+   "pattern": "/unsungheroN.html",
+   "urls": 3,
+   "example": "http://www.hasharat.co.il:80/unsunghero01.html"
+  },
+  {
+   "pattern": "/%dN%N%dN%Nc%dN%N-%dN%aN%dN%Nc%dN%N%dN%aN%dN%N%dN%N%dN%Nf-%dN%N%dN%N%dN%aN%dN%N%dN%aN%dN%N/comment-page-N?replytocom",
+   "urls": 3,
+   "example": "http://www.natural-hygiene.hasharat.co.il/%d7%91%d7%9c%d7%99-%d7%a7%d7%9c%d7%99%d7%a0%d7%98%d7%95%d7%9f-%d7%98%d7%91%d7%a2%d7%95%d7%a0%d7%99/comment-page-1?replytocom=4"
+  },
+  {
+   "pattern": "/%dN%N%dN%Nc%dN%N-%dN%aN%dN%Nc%dN%N%dN%aN%dN%N%dN%N%dN%Nf-%dN%N%dN%N%dN%aN%dN%N%dN%aN%dN%N?replytocom",
+   "urls": 3,
+   "example": "http://www.natural-hygiene.hasharat.co.il/%d7%91%d7%9c%d7%99-%d7%a7%d7%9c%d7%99%d7%a0%d7%98%d7%95%d7%9f-%d7%98%d7%91%d7%a2%d7%95%d7%a0%d7%99?replytocom=4"
+  },
+  {
+   "pattern": "/demo/html/special_N.php",
+   "urls": 2,
+   "example": "http://hasharat.co.il:80/demo/html/special_11.php"
+  },
+  {
+   "pattern": "/html/forumonepost.php?id",
+   "urls": 2,
+   "example": "http://hasharat.co.il:80/html/forumonepost.php?id=1&"
+  },
+  {
+   "pattern": "/images/artist_N_N-uu/?D",
+   "urls": 2,
+   "example": "http://hasharat.co.il:80/images/artist_2870_5-uu/?D=A"
+  },
+  {
+   "pattern": "/images/artist_N_N-uu/?N",
+   "urls": 2,
+   "example": "http://hasharat.co.il:80/images/artist_2870_5-uu/?N=A"
+  },
+  {
+   "pattern": "/images/artist_N_fiveuu/?S",
+   "urls": 2,
+   "example": "http://hasharat.co.il:80/images/artist_2870_fiveuu/?S=A"
+  },
+  {
+   "pattern": "/images/artist_N_jim%No/?M",
+   "urls": 2,
+   "example": "http://hasharat.co.il:80/images/artist_3068_jim%20o/?M=A"
+  },
+  {
+   "pattern": "/images/artist_N_s/?N",
+   "urls": 2,
+   "example": "http://hasharat.co.il:80/images/artist_3430_S/?N=A"
+  },
+  {
+   "pattern": "/images/artist_N_s/?S",
+   "urls": 2,
+   "example": "http://hasharat.co.il:80/images/artist_3430_S/?S=A"
+  },
+  {
+   "pattern": "/images/banners/?D",
+   "urls": 2,
+   "example": "http://hasharat.co.il:80/images/banners/?D=A"
+  },
+  {
+   "pattern": "/images/site/?D",
+   "urls": 2,
+   "example": "http://hasharat.co.il:80/images/site/?D=A"
+  },
+  {
+   "pattern": "/images/site/?N",
+   "urls": 2,
+   "example": "http://hasharat.co.il:80/images/site/?N=A"
+  },
+  {
+   "pattern": "/images/site/?S",
+   "urls": 2,
+   "example": "http://hasharat.co.il:80/images/site/?S=A"
+  },
+  {
+   "pattern": "/images/stylenanotree/?D",
+   "urls": 2,
+   "example": "http://hasharat.co.il:80/images/styleNanoTree/?D=A"
+  },
+  {
+   "pattern": "/images/uneed_N_satan/?M",
+   "urls": 2,
+   "example": "http://hasharat.co.il:80/images/uneed_24_satan/?M=A"
+  },
+  {
+   "pattern": "/images/uneed_N_satan/?N",
+   "urls": 2,
+   "example": "http://hasharat.co.il:80/images/uneed_24_satan/?N=A"
+  },
+  {
+   "pattern": "/lettereN.html",
+   "urls": 2,
+   "example": "http://www.hasharat.co.il:80/lettere01.html"
+  },
+  {
+   "pattern": "/letterfN.html",
+   "urls": 2,
+   "example": "http://www.hasharat.co.il:80/letterf01.html"
+  },
+  {
+   "pattern": "/letterlN.html",
+   "urls": 2,
+   "example": "http://www.hasharat.co.il:80/letterl01.html"
+  },
+  {
+   "pattern": "/letteroN.html",
+   "urls": 2,
+   "example": "http://www.hasharat.co.il:80/lettero01.html"
+  },
+  {
+   "pattern": "/letterpN.html",
+   "urls": 2,
+   "example": "http://www.hasharat.co.il:80/letterp01.html"
+  },
+  {
+   "pattern": "/letterrN.html",
+   "urls": 2,
+   "example": "http://www.hasharat.co.il:80/letterr01.html"
+  },
+  {
+   "pattern": "/?rsjp_job_postings",
+   "urls": 2,
+   "example": "http://sikumim.hasharat.co.il/?rsjp_job_postings=%d7%9e%d7%94%d7%a0%d7%93%d7%a1"
+  },
+  {
+   "pattern": "/N.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/0.html"
+  },
+  {
+   "pattern": "/N_american_psy.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/10_american_psy.html"
+  },
+  {
+   "pattern": "/N_british_psy.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/10_british_psy.html"
+  },
+  {
+   "pattern": "/N_britpop.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/10_britpop.html"
+  },
+  {
+   "pattern": "/N_dirty_south.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/10_dirty_south.html"
+  },
+  {
+   "pattern": "/N_easylistening.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/10_easylistening.html"
+  },
+  {
+   "pattern": "/N_funk.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/10_funk.html"
+  },
+  {
+   "pattern": "/N_garage-revival.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/10_garage-revival.html"
+  },
+  {
+   "pattern": "/N_garage.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/10_garage.html"
+  },
+  {
+   "pattern": "/N_grunge.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/10_grunge.html"
+  },
+  {
+   "pattern": "/N_hardcore.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/10_hardcore.html"
+  },
+  {
+   "pattern": "/N_hiphop.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/10_hiphop.html"
+  },
+  {
+   "pattern": "/N_industrial.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/10_industrial.html"
+  },
+  {
+   "pattern": "/N_jungle.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/10_jungle.html"
+  },
+  {
+   "pattern": "/N_manchester.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/10_manchester.html"
+  },
+  {
+   "pattern": "/N_ninja_tune.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/10_ninja_tune.html"
+  },
+  {
+   "pattern": "/N_progtrance.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/10_progtrance.html"
+  },
+  {
+   "pattern": "/N_punk.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/10_punk.html"
+  },
+  {
+   "pattern": "/N_shoegaze.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/10_shoegaze.html"
+  },
+  {
+   "pattern": "/N_zappa.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/10_zappa.html"
+  },
+  {
+   "pattern": "/Nthingshome.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/10thingshome.html"
+  },
+  {
+   "pattern": "/Nth_psychedelic.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/13th_psychedelic.html"
+  },
+  {
+   "pattern": "/Noct_Noct.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/14oct_14oct.html"
+  },
+  {
+   "pattern": "/Nproject.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/2003project.html"
+  },
+  {
+   "pattern": "/Nuus_hungers.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/5uus_hungers.html"
+  },
+  {
+   "pattern": "/acharit_apocalypse.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/acharit_apocalypse.html"
+  },
+  {
+   "pattern": "/add_avant.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/add_avant.html"
+  },
+  {
+   "pattern": "/administration.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/administration.html"
+  },
+  {
+   "pattern": "/air_virgin.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/air_virgin.html"
+  },
+  {
+   "pattern": "/airbag_maximilian_prose.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/airbag_maximilian_prose.html"
+  },
+  {
+   "pattern": "/alice_alice.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/alice_alice.html"
+  },
+  {
+   "pattern": "/alice_dirt.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/alice_dirt.html"
+  },
+  {
+   "pattern": "/amos_scarlet's.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/amos_scarlet's.html"
+  },
+  {
+   "pattern": "/anderson_olias.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/anderson_olias.html"
+  },
+  {
+   "pattern": "/angels_how.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/angels_how.html"
+  },
+  {
+   "pattern": "/anglagard_hybris.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/anglagard_hybris.html"
+  },
+  {
+   "pattern": "/anita_dirty.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/anita_dirty.html"
+  },
+  {
+   "pattern": "/anniversary_your.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/anniversary_your.html"
+  },
+  {
+   "pattern": "/arab_philo.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/arab_philo.html"
+  },
+  {
+   "pattern": "/ariel_ariel.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/ariel_ariel.html"
+  },
+  {
+   "pattern": "/ariel_shirey.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/ariel_shirey.html"
+  },
+  {
+   "pattern": "/ariel_sketches.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/ariel_sketches.html"
+  },
+  {
+   "pattern": "/ars_android.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/ars_android.html"
+  },
+  {
+   "pattern": "/ashcroft_human.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/ashcroft_human.html"
+  },
+  {
+   "pattern": "/assaf_menoim.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/assaf_menoim.html"
+  },
+  {
+   "pattern": "/astroglides_channel.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/astroglides_channel.html"
+  },
+  {
+   "pattern": "/astroglides_fondling.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/astroglides_fondling.html"
+  },
+  {
+   "pattern": "/auto_maniac.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/auto_maniac.html"
+  },
+  {
+   "pattern": "/automaniac_street.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/automaniac_street.html"
+  },
+  {
+   "pattern": "/avtipoos_how.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/avtipoos_how.html"
+  },
+  {
+   "pattern": "/banai_banai.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/banai_banai.html"
+  },
+  {
+   "pattern": "/banco_N.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/banco_10.html"
+  },
+  {
+   "pattern": "/barrett_barrett.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/barrett_barrett.html"
+  },
+  {
+   "pattern": "/beach_pet.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/beach_pet.html"
+  },
+  {
+   "pattern": "/beachwood_once.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/beachwood_once.html"
+  },
+  {
+   "pattern": "/beatles_ballads.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/beatles_ballads.html"
+  },
+  {
+   "pattern": "/beatles_magical.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/beatles_magical.html"
+  },
+  {
+   "pattern": "/beatles_rubber.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/beatles_rubber.html"
+  },
+  {
+   "pattern": "/beatles_sgt.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/beatles_sgt.html"
+  },
+  {
+   "pattern": "/beck_sea.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/beck_sea.html"
+  },
+  {
+   "pattern": "/bein_bein.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/bein_bein.html"
+  },
+  {
+   "pattern": "/ben_africa.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/ben_africa.html"
+  },
+  {
+   "pattern": "/ben_rockin.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/ben_rockin.html"
+  },
+  {
+   "pattern": "/benson_lapalco.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/benson_lapalco.html"
+  },
+  {
+   "pattern": "/berry_liveN_N.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/berry_live93_02.html"
+  },
+  {
+   "pattern": "/berry_signs.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/berry_signs.html"
+  },
+  {
+   "pattern": "/big_third.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/big_third.html"
+  },
+  {
+   "pattern": "/bird_swimming.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/bird_swimming.html"
+  },
+  {
+   "pattern": "/bis_new.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/bis_new.html"
+  },
+  {
+   "pattern": "/bjork_telegram.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/bjork_telegram.html"
+  },
+  {
+   "pattern": "/black_bridging.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/black_bridging.html"
+  },
+  {
+   "pattern": "/blackalicious_blazing.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/blackalicious_blazing.html"
+  },
+  {
+   "pattern": "/blind_nightfall.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/blind_nightfall.html"
+  },
+  {
+   "pattern": "/blind_soup.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/blind_soup.html"
+  },
+  {
+   "pattern": "/blonde_melody.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/blonde_melody.html"
+  },
+  {
+   "pattern": "/blood_child.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/blood_child.html"
+  },
+  {
+   "pattern": "/blur_N.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/blur_13.html"
+  },
+  {
+   "pattern": "/blur_great.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/blur_great.html"
+  },
+  {
+   "pattern": "/blur_modern.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/blur_modern.html"
+  },
+  {
+   "pattern": "/blur_think.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/blur_think.html"
+  },
+  {
+   "pattern": "/bonemachine/",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/bonemachine/"
+  },
+  {
+   "pattern": "/bonemachine/frames.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/bonemachine/frames.php"
+  },
+  {
+   "pattern": "/bonemachineN/",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/bonemachine2/"
+  },
+  {
+   "pattern": "/bonemachineN/frames.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/bonemachine2/frames.php"
+  },
+  {
+   "pattern": "/bonemachineN/index.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/bonemachine2/index.php"
+  },
+  {
+   "pattern": "/bonemachine/?errorcode",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/bonemachine/?errorcode=3"
+  },
+  {
+   "pattern": "/books_lemon.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/books_lemon.html"
+  },
+  {
+   "pattern": "/bowie_aladdin.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/bowie_aladdin.html"
+  },
+  {
+   "pattern": "/bowie_diamond.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/bowie_diamond.html"
+  },
+  {
+   "pattern": "/bowie_hunky.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/bowie_hunky.html"
+  },
+  {
+   "pattern": "/bowie_manwho.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/bowie_manwho.html"
+  },
+  {
+   "pattern": "/bowie_outside.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/bowie_outside.html"
+  },
+  {
+   "pattern": "/bowie_ziggy.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/bowie_ziggy.html"
+  },
+  {
+   "pattern": "/bracha_chaplin.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/bracha_chaplin.html"
+  },
+  {
+   "pattern": "/brand_acid.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/brand_acid.html"
+  },
+  {
+   "pattern": "/bread_bread.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/bread_bread.html"
+  },
+  {
+   "pattern": "/breeders_title.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/breeders_title.html"
+  },
+  {
+   "pattern": "/brmc_take.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/brmc_take.html"
+  },
+  {
+   "pattern": "/broadway_vessel.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/broadway_vessel.html"
+  },
+  {
+   "pattern": "/brown_crazy.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/brown_crazy.html"
+  },
+  {
+   "pattern": "/brown_live.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/brown_live.html"
+  },
+  {
+   "pattern": "/buckley_happy.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/buckley_happy.html"
+  },
+  {
+   "pattern": "/bungle_california.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/bungle_california.html"
+  },
+  {
+   "pattern": "/calla_televise.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/calla_televise.html"
+  },
+  {
+   "pattern": "/camel_goose.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/camel_goose.html"
+  },
+  {
+   "pattern": "/camel_nod.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/camel_nod.html"
+  },
+  {
+   "pattern": "/caravan_if.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/caravan_if.html"
+  },
+  {
+   "pattern": "/carmela_perach.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/carmela_perach.html"
+  },
+  {
+   "pattern": "/cassandra_moon.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/cassandra_moon.html"
+  },
+  {
+   "pattern": "/cat_moon.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/cat_moon.html"
+  },
+  {
+   "pattern": "/cave_nocturama.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/cave_nocturama.html"
+  },
+  {
+   "pattern": "/chicks_ninety.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/chicks_ninety.html"
+  },
+  {
+   "pattern": "/cinematic_every.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/cinematic_every.html"
+  },
+  {
+   "pattern": "/cinematic_motion.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/cinematic_motion.html"
+  },
+  {
+   "pattern": "/circulatory_circulatory.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/circulatory_circulatory.html"
+  },
+  {
+   "pattern": "/clash_clash.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/clash_clash.html"
+  },
+  {
+   "pattern": "/clash_from.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/clash_from.html"
+  },
+  {
+   "pattern": "/clearlake_cedars.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/clearlake_cedars.html"
+  },
+  {
+   "pattern": "/clinic_walking.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/clinic_walking.html"
+  },
+  {
+   "pattern": "/cocteau_bbc.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/cocteau_bbc.html"
+  },
+  {
+   "pattern": "/cohen_mabat.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/cohen_mabat.html"
+  },
+  {
+   "pattern": "/coil_moon.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/coil_moon.html"
+  },
+  {
+   "pattern": "/coldcut_let.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/coldcut_let.html"
+  },
+  {
+   "pattern": "/coltrane_love.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/coltrane_love.html"
+  },
+  {
+   "pattern": "/coma_asuan.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/coma_asuan.html"
+  },
+  {
+   "pattern": "/coma_poem.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/coma_poem.html"
+  },
+  {
+   "pattern": "/coral_magic.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/coral_magic.html"
+  },
+  {
+   "pattern": "/coupon.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/coupon.html"
+  },
+  {
+   "pattern": "/cranes_wings.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/cranes_wings.html"
+  },
+  {
+   "pattern": "/cream_disraeli.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/cream_disraeli.html"
+  },
+  {
+   "pattern": "/crosby_four.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/crosby_four.html"
+  },
+  {
+   "pattern": "/cure_bloodflowers.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/cure_bloodflowers.html"
+  },
+  {
+   "pattern": "/cure_mixed.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/cure_mixed.html"
+  },
+  {
+   "pattern": "/dandy_N.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/dandy_13.html"
+  },
+  {
+   "pattern": "/dandy_welcome.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/dandy_welcome.html"
+  },
+  {
+   "pattern": "/danny_hantarish.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/danny_hantarish.html"
+  },
+  {
+   "pattern": "/deadly_deep.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/deadly_deep.html"
+  },
+  {
+   "pattern": "/decemberists_castaways.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/decemberists_castaways.html"
+  },
+  {
+   "pattern": "/deltron_N.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/deltron_3030.html"
+  },
+  {
+   "pattern": "/demo/",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/demo/"
+  },
+  {
+   "pattern": "/demo/html/category.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/demo/html/category.php"
+  },
+  {
+   "pattern": "/demo/html/faq.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/demo/html/faq.php"
+  },
+  {
+   "pattern": "/demo/html/index.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/demo/html/index.php"
+  },
+  {
+   "pattern": "/demo/html/labels.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/demo/html/labels.php"
+  },
+  {
+   "pattern": "/demo/html/linkspage.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/demo/html/linksPage.php"
+  },
+  {
+   "pattern": "/demo/html/liveindex.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/demo/html/liveindex.php"
+  },
+  {
+   "pattern": "/demo/html/login.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/demo/html/login.php"
+  },
+  {
+   "pattern": "/demo/html/magazine.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/demo/html/magazine.php"
+  },
+  {
+   "pattern": "/demo/html/mlist_index.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/demo/html/mlist_index.php"
+  },
+  {
+   "pattern": "/demo/html/news.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/demo/html/news.php"
+  },
+  {
+   "pattern": "/demo/html/newsarchiveN.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/demo/html/newsarchive1203.php"
+  },
+  {
+   "pattern": "/demo/html/polls.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/demo/html/polls.php"
+  },
+  {
+   "pattern": "/demo/html/searchall.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/demo/html/searchall.php"
+  },
+  {
+   "pattern": "/demo/html/specials.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/demo/html/specials.php"
+  },
+  {
+   "pattern": "/demo/html/writers.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/demo/html/writers.php"
+  },
+  {
+   "pattern": "/demo/images/",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/demo/images/"
+  },
+  {
+   "pattern": "/denali_denali.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/denali_denali.html"
+  },
+  {
+   "pattern": "/depths_false.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/depths_false.html"
+  },
+  {
+   "pattern": "/deus_worst.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/deus_worst.html"
+  },
+  {
+   "pattern": "/diewelt_diewelt.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/diewelt_diewelt.html"
+  },
+  {
+   "pattern": "/dillinger_irony.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/dillinger_irony.html"
+  },
+  {
+   "pattern": "/dire_love.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/dire_love.html"
+  },
+  {
+   "pattern": "/doiron_julie.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/doiron_julie.html"
+  },
+  {
+   "pattern": "/drake_pink.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/drake_pink.html"
+  },
+  {
+   "pattern": "/dream_scenes.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/dream_scenes.html"
+  },
+  {
+   "pattern": "/dream_when.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/dream_when.html"
+  },
+  {
+   "pattern": "/duralex_nosferatu.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/duralex_nosferatu.html"
+  },
+  {
+   "pattern": "/dylan_live.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/dylan_live.html"
+  },
+  {
+   "pattern": "/efrat_zolelet.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/efrat_zolelet.html"
+  },
+  {
+   "pattern": "/ein_silence.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/ein_silence.html"
+  },
+  {
+   "pattern": "/einstein_shablool.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/einstein_shablool.html"
+  },
+  {
+   "pattern": "/electric_electric.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/electric_electric.html"
+  },
+  {
+   "pattern": "/elliott_mess.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/elliott_mess.html"
+  },
+  {
+   "pattern": "/eminem_eminem.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/eminem_eminem.html"
+  },
+  {
+   "pattern": "/engine/poll_res.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/engine/poll_res.php?"
+  },
+  {
+   "pattern": "/eno_another.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/eno_another.html"
+  },
+  {
+   "pattern": "/eno_here.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/eno_here.html"
+  },
+  {
+   "pattern": "/erez_tonight.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/erez_tonight.html"
+  },
+  {
+   "pattern": "/eviatar_eviatar.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/eviatar_eviatar.html"
+  },
+  {
+   "pattern": "/faith_angel.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/faith_angel.html"
+  },
+  {
+   "pattern": "/fantomas_millennium.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/fantomas_millennium.html"
+  },
+  {
+   "pattern": "/fast_music.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/fast_music.html"
+  },
+  {
+   "pattern": "/faust_wumme.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/faust_wumme.html"
+  },
+  {
+   "pattern": "/femi_fight.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/femi_fight.html"
+  },
+  {
+   "pattern": "/flaming_clouds.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/flaming_clouds.html"
+  },
+  {
+   "pattern": "/flaming_yoshimi.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/flaming_yoshimi.html"
+  },
+  {
+   "pattern": "/fleetwood_rumours.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/fleetwood_rumours.html"
+  },
+  {
+   "pattern": "/flower_power.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/flower_power.html"
+  },
+  {
+   "pattern": "/flower_stardust.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/flower_stardust.html"
+  },
+  {
+   "pattern": "/foo_one.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/foo_one.html"
+  },
+  {
+   "pattern": "/fortis_half.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/fortis_half.html"
+  },
+  {
+   "pattern": "/fortis_plonter.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/fortis_plonter.html"
+  },
+  {
+   "pattern": "/frente_marvin.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/frente_marvin.html"
+  },
+  {
+   "pattern": "/frusciante_record.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/frusciante_record.html"
+  },
+  {
+   "pattern": "/futureshock_phantom.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/futureshock_phantom.html"
+  },
+  {
+   "pattern": "/gad_slave.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/gad_slave.html"
+  },
+  {
+   "pattern": "/gad_sof.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/gad_sof.html"
+  },
+  {
+   "pattern": "/gaye_whats.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/gaye_whats.html"
+  },
+  {
+   "pattern": "/genesis_lamb.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/genesis_lamb.html"
+  },
+  {
+   "pattern": "/genesis_selling.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/genesis_selling.html"
+  },
+  {
+   "pattern": "/gentle_power.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/gentle_power.html"
+  },
+  {
+   "pattern": "/gibbons_out.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/gibbons_out.html"
+  },
+  {
+   "pattern": "/glass_kundun.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/glass_kundun.html"
+  },
+  {
+   "pattern": "/goldfrapp_black.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/goldfrapp_black.html"
+  },
+  {
+   "pattern": "/gong_magick.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/gong_magick.html"
+  },
+  {
+   "pattern": "/googleNceaNcNeNf.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/google65cea17c657e225f.html"
+  },
+  {
+   "pattern": "/gov_N.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/gov_40.html"
+  },
+  {
+   "pattern": "/grateful_live_dead.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/grateful_live_dead.html"
+  },
+  {
+   "pattern": "/gronich_lama.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/gronich_lama.html"
+  },
+  {
+   "pattern": "/grundik_polise.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/grundik_polise.html"
+  },
+  {
+   "pattern": "/grundik_split.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/grundik_split.html"
+  },
+  {
+   "pattern": "/gumya_winds.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/gumya_winds.html"
+  },
+  {
+   "pattern": "/guns_appetite.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/guns_appetite.html"
+  },
+  {
+   "pattern": "/habiluim_habiluim.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/habiluim_habiluim.html"
+  },
+  {
+   "pattern": "/hadara_king.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/hadara_king.html"
+  },
+  {
+   "pattern": "/hammill_in.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/hammill_in.html"
+  },
+  {
+   "pattern": "/hammill_what.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/hammill_what.html"
+  },
+  {
+   "pattern": "/hana_hot.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/hana_hot.html"
+  },
+  {
+   "pattern": "/hanoch_mashiach.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/hanoch_mashiach.html"
+  },
+  {
+   "pattern": "/hape_jerusalem.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/hape_jerusalem.html"
+  },
+  {
+   "pattern": "/hasharat.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/hasharat.html"
+  },
+  {
+   "pattern": "/hatfield_rotters.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/hatfield_rotters.html"
+  },
+  {
+   "pattern": "/hebrew.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/hebrew.html"
+  },
+  {
+   "pattern": "/hendrix_experience.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/hendrix_experience.html"
+  },
+  {
+   "pattern": "/hex_digital.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/hex_digital.html"
+  },
+  {
+   "pattern": "/hitek_hiteknology.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/hitek_hiteknology.html"
+  },
+  {
+   "pattern": "/hives_new.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/hives_new.html"
+  },
+  {
+   "pattern": "/homepage.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/homepage.html"
+  },
+  {
+   "pattern": "/honda_memories.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/honda_memories.html"
+  },
+  {
+   "pattern": "/hope_bavarian.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/hope_bavarian.html"
+  },
+  {
+   "pattern": "/html/",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/"
+  },
+  {
+   "pattern": "/html/Ninch_amir_lev.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il/html/12inch_amir_lev.php"
+  },
+  {
+   "pattern": "/html/Ninch_beck.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/html/12inch_beck.php"
+  },
+  {
+   "pattern": "/html/Nbday.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il/html/4bday.html"
+  },
+  {
+   "pattern": "/html/allNuneed.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il/html/all10uneed.php"
+  },
+  {
+   "pattern": "/html/article_N.php?id",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/article_2705.php?id="
+  },
+  {
+   "pattern": "/html/articleindex.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/articleindex.php"
+  },
+  {
+   "pattern": "/html/articlek.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/html/articleK.php?"
+  },
+  {
+   "pattern": "/html/artist.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/artist.php?"
+  },
+  {
+   "pattern": "//html/artist.php?id",
+   "urls": 1,
+   "example": "http://hasharat.co.il//html/artist.php?id=2775"
+  },
+  {
+   "pattern": "/html/category.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/html/category.php?"
+  },
+  {
+   "pattern": "/html/category.php?cat2",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/category.php?cat2"
+  },
+  {
+   "pattern": "/html/contacts.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/contacts.php"
+  },
+  {
+   "pattern": "/html/faq.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/faq.php"
+  },
+  {
+   "pattern": "/html/forumindex.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/forumindex.php"
+  },
+  {
+   "pattern": "/html/forumkick.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/forumkick.php?"
+  },
+  {
+   "pattern": "/html/forumnewpost.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/forumnewpost.php?"
+  },
+  {
+   "pattern": "/html/forumnewpost.php?forum&parent11",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/html/forumnewpost.php?parent11&forum=7"
+  },
+  {
+   "pattern": "/html/forumnewpost.php?forum&parent13",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/html/forumnewpost.php?parent13&forum=7"
+  },
+  {
+   "pattern": "/html/forumnewpost.php?forum&parent20",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/html/forumnewpost.php?parent20&forum=7"
+  },
+  {
+   "pattern": "/html/forumonepost.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/forumonepost.php?"
+  },
+  {
+   "pattern": "/html/forumonepost.php?id&idp&post10",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/html/forumonepost.php?id=7&idp=2607&post10"
+  },
+  {
+   "pattern": "/html/forumonepost.php?id&idp&post11",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/html/forumonepost.php?id=7&idp=2607&post11"
+  },
+  {
+   "pattern": "/html/hadaraflash.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il/html/hadaraflash.html"
+  },
+  {
+   "pattern": "/html/helpme.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/helpme.php"
+  },
+  {
+   "pattern": "/html/index.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/html/index.php"
+  },
+  {
+   "pattern": "/html/label.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/label.php?"
+  },
+  {
+   "pattern": "//html/label.php?labelid",
+   "urls": 1,
+   "example": "http://hasharat.co.il//html/label.php?labelid=2327"
+  },
+  {
+   "pattern": "/html/labels.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/labels.php"
+  },
+  {
+   "pattern": "/html/letter.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/letter.php?"
+  },
+  {
+   "pattern": "/html/linkspage.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/linksPage.php"
+  },
+  {
+   "pattern": "/html/liveindex.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/liveindex.php"
+  },
+  {
+   "pattern": "/html/liveshows.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/LiveShows.php"
+  },
+  {
+   "pattern": "/html/login.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/login.php?"
+  },
+  {
+   "pattern": "/html/magN/",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/mag16/"
+  },
+  {
+   "pattern": "/html/magazine.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/magazine.php"
+  },
+  {
+   "pattern": "/html/mlist_index.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/mlist_index.php"
+  },
+  {
+   "pattern": "/html/news.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/news.php"
+  },
+  {
+   "pattern": "/html/passme.php?pl",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il/html/passme.php?pl=index"
+  },
+  {
+   "pattern": "/html/policies.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/policies.php"
+  },
+  {
+   "pattern": "/html/polls.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il/html/polls.php"
+  },
+  {
+   "pattern": "/html/recent_comments.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il/html/recent_comments.php"
+  },
+  {
+   "pattern": "/html/register.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/register.php?"
+  },
+  {
+   "pattern": "/html/ruthflash.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il/html/ruthflash.html"
+  },
+  {
+   "pattern": "/html/search.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/search.php"
+  },
+  {
+   "pattern": "/html/searchall.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/searchall.php"
+  },
+  {
+   "pattern": "/html/specials.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/specials.php"
+  },
+  {
+   "pattern": "/html/style.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/style.php"
+  },
+  {
+   "pattern": "/html/stylefrm.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il/html/styleFrm.php"
+  },
+  {
+   "pattern": "/html/unseen_comments.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il/html/unseen_comments.php"
+  },
+  {
+   "pattern": "/html/unsung.php",
+   "urls": 1,
+   "example": "http://hasharat.co.il/html/unsung.php"
+  },
+  {
+   "pattern": "/html/writer.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/writer.php?"
+  },
+  {
+   "pattern": "/html/writers.php",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/html/writers.php"
+  },
+  {
+   "pattern": "/husker_zen.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/husker_zen.html"
+  },
+  {
+   "pattern": "/hybrid_morning.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/hybrid_morning.html"
+  },
+  {
+   "pattern": "/images/",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il/images/"
+  },
+  {
+   "pattern": "/images/articles/",
+   "urls": 1,
+   "example": "http://hasharat.co.il/images/articles/"
+  },
+  {
+   "pattern": "/images/artist_N_N-uu/",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/artist_2870_5-uu/"
+  },
+  {
+   "pattern": "/images/artist_N_N-uu/?M",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/artist_2870_5-uu/?M=A"
+  },
+  {
+   "pattern": "/images/artist_N_N-uu/?S",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/artist_2870_5-uu/?S=A"
+  },
+  {
+   "pattern": "/images/artist_N_fiveuu/",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/artist_2870_fiveuu/"
+  },
+  {
+   "pattern": "/images/artist_N_fiveuu/?D",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/artist_2870_fiveuu/?D=A"
+  },
+  {
+   "pattern": "/images/artist_N_fiveuu/?M",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/artist_2870_fiveuu/?M=A"
+  },
+  {
+   "pattern": "/images/artist_N_fiveuu/?N",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/artist_2870_fiveuu/?N=D"
+  },
+  {
+   "pattern": "/images/artist_N_jim%No/",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/artist_3068_jim%20o/"
+  },
+  {
+   "pattern": "/images/artist_N_jim%No/?D",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/artist_3068_jim%20o/?D=A"
+  },
+  {
+   "pattern": "/images/artist_N_jim%No/?N",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/artist_3068_jim%20o/?N=D"
+  },
+  {
+   "pattern": "/images/artist_N_jim%No/?S",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/artist_3068_jim%20o/?S=A"
+  },
+  {
+   "pattern": "/images/artist_N_s/",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/artist_3430_S/"
+  },
+  {
+   "pattern": "/images/artist_N_s/?D",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/artist_3430_S/?D=A"
+  },
+  {
+   "pattern": "/images/artist_N_s/?M",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/artist_3430_S/?M=A"
+  },
+  {
+   "pattern": "/images/banners/",
+   "urls": 1,
+   "example": "http://hasharat.co.il/images/banners/"
+  },
+  {
+   "pattern": "/images/banners/?M",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/banners/?M=A"
+  },
+  {
+   "pattern": "/images/banners/?N",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/banners/?N=D"
+  },
+  {
+   "pattern": "/images/banners/?S",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/banners/?S=A"
+  },
+  {
+   "pattern": "/images/emotions/",
+   "urls": 1,
+   "example": "http://hasharat.co.il/images/emotions/"
+  },
+  {
+   "pattern": "/images/emotions/?D",
+   "urls": 1,
+   "example": "http://hasharat.co.il/images/emotions/?D=A"
+  },
+  {
+   "pattern": "/images/emotions/?M",
+   "urls": 1,
+   "example": "http://hasharat.co.il/images/emotions/?M=A"
+  },
+  {
+   "pattern": "/images/emotions/?N",
+   "urls": 1,
+   "example": "http://hasharat.co.il/images/emotions/?N=D"
+  },
+  {
+   "pattern": "/images/emotions/?S",
+   "urls": 1,
+   "example": "http://hasharat.co.il/images/emotions/?S=A"
+  },
+  {
+   "pattern": "/images/forum/",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/forum/"
+  },
+  {
+   "pattern": "/images/forum/?D",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/forum/?D=A"
+  },
+  {
+   "pattern": "/images/forum/?M",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/forum/?M=A"
+  },
+  {
+   "pattern": "/images/forum/?N",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/forum/?N=D"
+  },
+  {
+   "pattern": "/images/forum/?S",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/forum/?S=A"
+  },
+  {
+   "pattern": "/images/site/",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/site/"
+  },
+  {
+   "pattern": "/images/site/?M",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/site/?M=A"
+  },
+  {
+   "pattern": "/images/stylenanotree/",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il/images/styleNanoTree/"
+  },
+  {
+   "pattern": "/images/stylenanotree/?M",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/styleNanoTree/?M=A"
+  },
+  {
+   "pattern": "/images/stylenanotree/?N",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/styleNanoTree/?N=D"
+  },
+  {
+   "pattern": "/images/stylenanotree/?S",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/styleNanoTree/?S=A"
+  },
+  {
+   "pattern": "/images/uneed_N_satan/",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/uneed_24_satan/"
+  },
+  {
+   "pattern": "/images/uneed_N_satan/?D",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/uneed_24_satan/?D=A"
+  },
+  {
+   "pattern": "/images/uneed_N_satan/?S",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/uneed_24_satan/?S=A"
+  },
+  {
+   "pattern": "/images/?D",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/images/?D=A"
+  },
+  {
+   "pattern": "/inbal_oolay.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/inbal_oolay.html"
+  },
+  {
+   "pattern": "/incubus_make.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/incubus_make.html"
+  },
+  {
+   "pattern": "/infected_birthday.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/infected_birthday.html"
+  },
+  {
+   "pattern": "/infected_dont.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/infected_dont.html"
+  },
+  {
+   "pattern": "/interpol_turn.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/interpol_turn.html"
+  },
+  {
+   "pattern": "/israel_luv.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/israel_luv.html"
+  },
+  {
+   "pattern": "/jackson_thriller.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/jackson_thriller.html"
+  },
+  {
+   "pattern": "/james_blues.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/james_blues.html"
+  },
+  {
+   "pattern": "/jamus_put.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/jamus_put.html"
+  },
+  {
+   "pattern": "/janmag/N/articles/taaN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/janmag/1/articles/taa3.html"
+  },
+  {
+   "pattern": "/janmag/N/main.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/janmag/1/main.html"
+  },
+  {
+   "pattern": "/jay-walk_save.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/jay-walk_save.html"
+  },
+  {
+   "pattern": "/jefferson_surrealistic.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/jefferson_surrealistic.html"
+  },
+  {
+   "pattern": "/jesus_darklands.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/jesus_darklands.html"
+  },
+  {
+   "pattern": "/jethro_minstrel.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/jethro_minstrel.html"
+  },
+  {
+   "pattern": "/joy_unknown.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/joy_unknown.html"
+  },
+  {
+   "pattern": "/jrbye.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/jrbye.html"
+  },
+  {
+   "pattern": "/kahan_baby.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/kahan_baby.html"
+  },
+  {
+   "pattern": "/kahan_kahan.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/kahan_kahan.html"
+  },
+  {
+   "pattern": "/kahana_forgot.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/kahana_forgot.html"
+  },
+  {
+   "pattern": "/karni_karni.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/karni_karni.html"
+  },
+  {
+   "pattern": "/kaze_kaze.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/kaze_kaze.html"
+  },
+  {
+   "pattern": "/keita_moffou.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/keita_moffou.html"
+  },
+  {
+   "pattern": "/keren_luka.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/keren_luka.html"
+  },
+  {
+   "pattern": "/key_ghost.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/key_ghost.html"
+  },
+  {
+   "pattern": "/kid_nufonia.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/kid_nufonia.html"
+  },
+  {
+   "pattern": "/king_discipline.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/king_discipline.html"
+  },
+  {
+   "pattern": "/king_larks.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/king_larks.html"
+  },
+  {
+   "pattern": "/king_red.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/king_red.html"
+  },
+  {
+   "pattern": "/kismit_fall_prose.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/kismit_fall_prose.html"
+  },
+  {
+   "pattern": "/kleiner_kleiner.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/kleiner_kleiner.html"
+  },
+  {
+   "pattern": "/kleiner_when.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/kleiner_when.html"
+  },
+  {
+   "pattern": "/knesiyat_kach.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/knesiyat_kach.html"
+  },
+  {
+   "pattern": "/label_hiphopslam.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/label_hiphopslam.html"
+  },
+  {
+   "pattern": "/labels.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/labels.html"
+  },
+  {
+   "pattern": "/ladytron_N.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/ladytron_604.html"
+  },
+  {
+   "pattern": "/lali_scary.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/lali_scary.html"
+  },
+  {
+   "pattern": "/led_N.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/led_1.html"
+  },
+  {
+   "pattern": "/led_how.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/led_how.html"
+  },
+  {
+   "pattern": "/led_presence.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/led_presence.html"
+  },
+  {
+   "pattern": "/legendary_asylum.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/legendary_asylum.html"
+  },
+  {
+   "pattern": "/legendary_lovers.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/legendary_lovers.html"
+  },
+  {
+   "pattern": "/legendary_maria.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/legendary_maria.html"
+  },
+  {
+   "pattern": "/lenses_short.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/lenses_short.html"
+  },
+  {
+   "pattern": "/letterall.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/letterall.html"
+  },
+  {
+   "pattern": "/lettercN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/letterc01.html"
+  },
+  {
+   "pattern": "/letterdN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/letterd01.html"
+  },
+  {
+   "pattern": "/lettergN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/letterg01.html"
+  },
+  {
+   "pattern": "/letterhN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/letterh01.html"
+  },
+  {
+   "pattern": "/letteriN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/letteri01.html"
+  },
+  {
+   "pattern": "/letterjN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/letterj01.html"
+  },
+  {
+   "pattern": "/letterkN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/letterk01.html"
+  },
+  {
+   "pattern": "/letternN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/lettern01.html"
+  },
+  {
+   "pattern": "/letterqN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/letterq01.html"
+  },
+  {
+   "pattern": "/lettersN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/letters01.html"
+  },
+  {
+   "pattern": "/lettertN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/lettert01.html"
+  },
+  {
+   "pattern": "/letteruN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/letteru01.html"
+  },
+  {
+   "pattern": "/lettervN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/letterv01.html"
+  },
+  {
+   "pattern": "/letterwN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/letterw01.html"
+  },
+  {
+   "pattern": "/letterxN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/letterx01.html"
+  },
+  {
+   "pattern": "/letteryN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/lettery01.html"
+  },
+  {
+   "pattern": "/letterzN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/letterz01.html"
+  },
+  {
+   "pattern": "/lincoln_mettle.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/lincoln_mettle.html"
+  },
+  {
+   "pattern": "/links.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/links.html"
+  },
+  {
+   "pattern": "/liquid_liquid.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/liquid_liquid.html"
+  },
+  {
+   "pattern": "/live_berry.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/live_berry.html"
+  },
+  {
+   "pattern": "/live_brussels.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/live_brussels.html"
+  },
+  {
+   "pattern": "/live_coil.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/live_coil.html"
+  },
+  {
+   "pattern": "/live_dreamt.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/live_dreamt.html"
+  },
+  {
+   "pattern": "/live_feiler.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/live_feiler.html"
+  },
+  {
+   "pattern": "/live_index.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/live_index.html"
+  },
+  {
+   "pattern": "/live_izabo.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/live_izabo.html"
+  },
+  {
+   "pattern": "/live_londonN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/live_london702.html"
+  },
+  {
+   "pattern": "/live_love.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/live_love.html"
+  },
+  {
+   "pattern": "/live_reading.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/live_reading.html"
+  },
+  {
+   "pattern": "/live_readingN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/live_reading2.html"
+  },
+  {
+   "pattern": "/live_shy.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/live_shy.html"
+  },
+  {
+   "pattern": "/live_stripes.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/live_stripes.html"
+  },
+  {
+   "pattern": "/lovage_music.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/lovage_music.html"
+  },
+  {
+   "pattern": "/love_forever.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/love_forever.html"
+  },
+  {
+   "pattern": "/mad_above.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/mad_above.html"
+  },
+  {
+   "pattern": "/mad_karen.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mad_karen.html"
+  },
+  {
+   "pattern": "/madness_N.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/madness_7.html"
+  },
+  {
+   "pattern": "/mag/",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/mag/"
+  },
+  {
+   "pattern": "/mag/basement/",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/basement/"
+  },
+  {
+   "pattern": "/mag/cactus/",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/cactus/"
+  },
+  {
+   "pattern": "/mag/factbyfact/",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/factbyfact/"
+  },
+  {
+   "pattern": "/mag/magN/keren/",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/mag17/keren/"
+  },
+  {
+   "pattern": "/mag/magN/mpN/",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/mag17/MP3/"
+  },
+  {
+   "pattern": "/mag/magN/sjday/",
+   "urls": 1,
+   "example": "http://hasharat.co.il/mag/mag17/sjDay/"
+  },
+  {
+   "pattern": "/mag/magN/charma/",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/mag18/CharMa/"
+  },
+  {
+   "pattern": "/mag/magN/where_is_the_hummus_-_songs___Nfmj/",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/mag18/Where_is_the_Hummus_-_Songs___106fmj/"
+  },
+  {
+   "pattern": "/mag/magN/where_is_the_hummus_-_songs___Nfmj/where%Nis%Nthe%Nhummus%N-%Nsongs%N@%Nfmj/",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/mag18/Where_is_the_Hummus_-_Songs___106fmj/Where%20is%20the%20Hummus%20-%20Songs%20@%20106fmj/"
+  },
+  {
+   "pattern": "/mag/magN/where_is_the_hummus_-_songs___Nfmj/where%Nis%Nthe%Nhummus%N-%Nsongs%N@%Nfmj/?D",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/mag18/Where_is_the_Hummus_-_Songs___106fmj/Where%20is%20the%20Hummus%20-%20Songs%20@%20106fmj/?D=A"
+  },
+  {
+   "pattern": "/mag/magN/where_is_the_hummus_-_songs___Nfmj/where%Nis%Nthe%Nhummus%N-%Nsongs%N@%Nfmj/?M",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/mag18/Where_is_the_Hummus_-_Songs___106fmj/Where%20is%20the%20Hummus%20-%20Songs%20@%20106fmj/?M=A"
+  },
+  {
+   "pattern": "/mag/magN/where_is_the_hummus_-_songs___Nfmj/where%Nis%Nthe%Nhummus%N-%Nsongs%N@%Nfmj/?N",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/mag18/Where_is_the_Hummus_-_Songs___106fmj/Where%20is%20the%20Hummus%20-%20Songs%20@%20106fmj/?N=D"
+  },
+  {
+   "pattern": "/mag/magN/where_is_the_hummus_-_songs___Nfmj/where%Nis%Nthe%Nhummus%N-%Nsongs%N@%Nfmj/?S",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/mag18/Where_is_the_Hummus_-_Songs___106fmj/Where%20is%20the%20Hummus%20-%20Songs%20@%20106fmj/?S=A"
+  },
+  {
+   "pattern": "/mag/magN/where_is_the_hummus_-_songs___Nfmj/?D",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/mag18/Where_is_the_Hummus_-_Songs___106fmj/?D=A"
+  },
+  {
+   "pattern": "/mag/magN/where_is_the_hummus_-_songs___Nfmj/?M",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/mag18/Where_is_the_Hummus_-_Songs___106fmj/?M=A"
+  },
+  {
+   "pattern": "/mag/magN/where_is_the_hummus_-_songs___Nfmj/?N",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/mag18/Where_is_the_Hummus_-_Songs___106fmj/?N=D"
+  },
+  {
+   "pattern": "/mag/magN/where_is_the_hummus_-_songs___Nfmj/?S",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/mag18/Where_is_the_Hummus_-_Songs___106fmj/?S=A"
+  },
+  {
+   "pattern": "/mag/magN/?D",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/mag18/?D=A"
+  },
+  {
+   "pattern": "/mag/magN/?M",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/mag18/?M=A"
+  },
+  {
+   "pattern": "/mag/magN/?N",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/mag18/?N=D"
+  },
+  {
+   "pattern": "/mag/magN/?S",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/mag18/?S=A"
+  },
+  {
+   "pattern": "/mag/magN/comics/",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/mag/mag19/Comics/"
+  },
+  {
+   "pattern": "/mag/magN/md/",
+   "urls": 1,
+   "example": "http://hasharat.co.il/mag/mag19/md/"
+  },
+  {
+   "pattern": "/mag/masa/",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/masa/"
+  },
+  {
+   "pattern": "/mag/mavet/",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/mavet/"
+  },
+  {
+   "pattern": "/mag/polaroidN/?M",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/polaroid01/?M=A"
+  },
+  {
+   "pattern": "/mag/polaroidN/?D",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/mag/polaroid02/?D=A"
+  },
+  {
+   "pattern": "/mag/polaroidN/?S",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/mag/polaroid02/?S=A"
+  },
+  {
+   "pattern": "/mag/punch/",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/punch/"
+  },
+  {
+   "pattern": "/mag/rotem/",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/rotem/"
+  },
+  {
+   "pattern": "/mag/ruth_c_flash.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/ruth_c_flash.html"
+  },
+  {
+   "pattern": "/mag/tcam/",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/tcam/"
+  },
+  {
+   "pattern": "/mag/yaelflash/",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mag/yaelflash/"
+  },
+  {
+   "pattern": "/magazine_real.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/magazine_real.html"
+  },
+  {
+   "pattern": "/magma_mdk.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/magma_mdk.html"
+  },
+  {
+   "pattern": "/mailinglist.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mailinglist.html"
+  },
+  {
+   "pattern": "/mailinglist/blind_postman_N_N_N.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/mailinglist/blind_postman_24_5_02.html"
+  },
+  {
+   "pattern": "/mansell_requiem.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mansell_requiem.html"
+  },
+  {
+   "pattern": "/mansun_six.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mansun_six.html"
+  },
+  {
+   "pattern": "/massive_Nth.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/massive_100th.html"
+  },
+  {
+   "pattern": "/mcN_jams.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mc5_jams.html"
+  },
+  {
+   "pattern": "/mean_beatles_prose.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mean_beatles_prose.html"
+  },
+  {
+   "pattern": "/meat_ii.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/meat_II.html"
+  },
+  {
+   "pattern": "/meat_up.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/meat_up.html"
+  },
+  {
+   "pattern": "/megira_auto.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/megira_auto.html"
+  },
+  {
+   "pattern": "/menny/",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/Menny/"
+  },
+  {
+   "pattern": "/mercury_all.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mercury_all.html"
+  },
+  {
+   "pattern": "/meyutarim_meyutarim.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/meyutarim_meyutarim.html"
+  },
+  {
+   "pattern": "/miss_first.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/miss_first.html"
+  },
+  {
+   "pattern": "/mission_vs.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mission_vs.html"
+  },
+  {
+   "pattern": "/mitchel_ladies.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mitchel_ladies.html"
+  },
+  {
+   "pattern": "/molasses_slow.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/molasses_slow.html"
+  },
+  {
+   "pattern": "/moldy_moldy.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/moldy_moldy.html"
+  },
+  {
+   "pattern": "/monosight_ring.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/monosight_ring.html"
+  },
+  {
+   "pattern": "/mother_apple.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/mother_apple.html"
+  },
+  {
+   "pattern": "/music_the.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/music_the.html"
+  },
+  {
+   "pattern": "/neokoln_neokoln.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/neokoln_neokoln.html"
+  },
+  {
+   "pattern": "/news.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/news.html"
+  },
+  {
+   "pattern": "/newsNa.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/news2003a.html"
+  },
+  {
+   "pattern": "/nice_emerlist.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/nice_emerlist.html"
+  },
+  {
+   "pattern": "/nirvana_bleach.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/nirvana_bleach.html"
+  },
+  {
+   "pattern": "/nirvana_in.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/nirvana_in.html"
+  },
+  {
+   "pattern": "/nirvana_incesticide.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/nirvana_incesticide.html"
+  },
+  {
+   "pattern": "/nirvana_nevermind.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/nirvana_nevermind.html"
+  },
+  {
+   "pattern": "/nobleman_how.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/nobleman_how.html"
+  },
+  {
+   "pattern": "/nordenstam_this.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/nordenstam_this.html"
+  },
+  {
+   "pattern": "/oconnor_lion.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/oconnor_lion.html"
+  },
+  {
+   "pattern": "/ohgr_welt.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/ohgr_welt.html"
+  },
+  {
+   "pattern": "/otis_inspiration.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/otis_inspiration.html"
+  },
+  {
+   "pattern": "/oye_unrest.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/oye_unrest.html"
+  },
+  {
+   "pattern": "/ozric_pungent.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/ozric_pungent.html"
+  },
+  {
+   "pattern": "/pain_one.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/pain_one.html"
+  },
+  {
+   "pattern": "/pain_remedy.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/pain_remedy.html"
+  },
+  {
+   "pattern": "/pancake_chalooshes.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/pancake_chalooshes.html"
+  },
+  {
+   "pattern": "/pearl_riot.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/pearl_riot.html"
+  },
+  {
+   "pattern": "/pearl_ten.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/pearl_ten.html"
+  },
+  {
+   "pattern": "/perry_soft.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/perry_soft.html"
+  },
+  {
+   "pattern": "/piklz_show.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/piklz_show.html"
+  },
+  {
+   "pattern": "/pink_atom.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/pink_atom.html"
+  },
+  {
+   "pattern": "/pink_more.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/pink_more.html"
+  },
+  {
+   "pattern": "/pink_ummagumma.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/pink_ummagumma.html"
+  },
+  {
+   "pattern": "/piris_spirit.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/piris_spirit.html"
+  },
+  {
+   "pattern": "/pixies_bsides.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/pixies_bsides.html"
+  },
+  {
+   "pattern": "/pixies_surfer.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/pixies_surfer.html"
+  },
+  {
+   "pattern": "/pixies_trompe.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/pixies_trompe.html"
+  },
+  {
+   "pattern": "/plastic_plastic.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/plastic_plastic.html"
+  },
+  {
+   "pattern": "/plastic_radio.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/plastic_radio.html"
+  },
+  {
+   "pattern": "/polar_cresh.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/polar_cresh.html"
+  },
+  {
+   "pattern": "/polaroid/",
+   "urls": 1,
+   "example": "http://hasharat.co.il/polaroid/"
+  },
+  {
+   "pattern": "/polaroid/index.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/polaroid/index.html"
+  },
+  {
+   "pattern": "/poliker_ashes.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/poliker_ashes.html"
+  },
+  {
+   "pattern": "/porcupine_recordings.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/porcupine_recordings.html"
+  },
+  {
+   "pattern": "/porno_children.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/porno_children.html"
+  },
+  {
+   "pattern": "/premiere_premiere.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/premiere_premiere.html"
+  },
+  {
+   "pattern": "/procol_salty.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/procol_salty.html"
+  },
+  {
+   "pattern": "/prose_N.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/prose_2002.html"
+  },
+  {
+   "pattern": "/pulp_his.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/pulp_his.html"
+  },
+  {
+   "pattern": "/punch_dana.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/punch_dana.html"
+  },
+  {
+   "pattern": "/punkache_delicious.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/punkache_delicious.html"
+  },
+  {
+   "pattern": "/puritans_puritans.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/puritans_puritans.html"
+  },
+  {
+   "pattern": "/purple_two.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/purple_two.html"
+  },
+  {
+   "pattern": "/queen_day.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/queen_day.html"
+  },
+  {
+   "pattern": "/queen_night.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/queen_night.html"
+  },
+  {
+   "pattern": "/queen_queen.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/queen_queen.html"
+  },
+  {
+   "pattern": "/queensryche_operation.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/queensryche_operation.html"
+  },
+  {
+   "pattern": "/queensryche_rage.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/queensryche_rage.html"
+  },
+  {
+   "pattern": "/r.e.m._reveal.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/r.e.m._reveal.html"
+  },
+  {
+   "pattern": "/radiohead_amnesiac.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/radiohead_amnesiac.html"
+  },
+  {
+   "pattern": "/radiohead_bends.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/radiohead_bends.html"
+  },
+  {
+   "pattern": "/radiohead_hail.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/radiohead_hail.html"
+  },
+  {
+   "pattern": "/radiohead_ok.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/radiohead_ok.html"
+  },
+  {
+   "pattern": "/recther_od.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/recther_od.html"
+  },
+  {
+   "pattern": "/red_blood.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/red_blood.html"
+  },
+  {
+   "pattern": "/red_ocean.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/red_ocean.html"
+  },
+  {
+   "pattern": "/reichel_project.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/reichel_project.html"
+  },
+  {
+   "pattern": "/rem_automatic.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/rem_automatic.html"
+  },
+  {
+   "pattern": "/rem_new.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/rem_new.html"
+  },
+  {
+   "pattern": "/rem_singles.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/rem_singles.html"
+  },
+  {
+   "pattern": "/rem_up.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/rem_up.html"
+  },
+  {
+   "pattern": "/renaissance_scheherazade.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/renaissance_scheherazade.html"
+  },
+  {
+   "pattern": "/rilo_execution.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/rilo_execution.html"
+  },
+  {
+   "pattern": "/rockfour_one.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/rockfour_one.html"
+  },
+  {
+   "pattern": "/rockfour_supermarket.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/rockfour_supermarket.html"
+  },
+  {
+   "pattern": "/rockstar_slay.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/rockstar_slay.html"
+  },
+  {
+   "pattern": "/rolling_exile.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/rolling_exile.html"
+  },
+  {
+   "pattern": "/rolling_let.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/rolling_let.html"
+  },
+  {
+   "pattern": "/rona_N.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/rona_4.html"
+  },
+  {
+   "pattern": "/roots.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/roots.html"
+  },
+  {
+   "pattern": "/roots_phrenology.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/roots_phrenology.html"
+  },
+  {
+   "pattern": "/roots_things.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/roots_things.html"
+  },
+  {
+   "pattern": "/rush_N.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/rush_2112.html"
+  },
+  {
+   "pattern": "/rush_caress.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/rush_caress.html"
+  },
+  {
+   "pattern": "/rush_moving.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/rush_moving.html"
+  },
+  {
+   "pattern": "/sacharof_haacher.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/sacharof_haacher.html"
+  },
+  {
+   "pattern": "/salad_motorbike.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/salad_motorbike.html"
+  },
+  {
+   "pattern": "/sedaye_frashogard.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/sedaye_frashogard.html"
+  },
+  {
+   "pattern": "/seeger_we.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/seeger_we.html"
+  },
+  {
+   "pattern": "/shabak_candy.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/shabak_candy.html"
+  },
+  {
+   "pattern": "/shamir_shamir.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/shamir_shamir.html"
+  },
+  {
+   "pattern": "/shila_behave.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/shila_behave.html"
+  },
+  {
+   "pattern": "/sigur_empty.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/sigur_empty.html"
+  },
+  {
+   "pattern": "/simon_concert.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/simon_concert.html"
+  },
+  {
+   "pattern": "/simon_paul.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/simon_paul.html"
+  },
+  {
+   "pattern": "/slichot_slichot.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/slichot_slichot.html"
+  },
+  {
+   "pattern": "/slowdive_just.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/slowdive_just.html"
+  },
+  {
+   "pattern": "/sly_theres.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/sly_theres.html"
+  },
+  {
+   "pattern": "/smashing_judas.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/smashing_judas.html"
+  },
+  {
+   "pattern": "/smashing_siamese.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/smashing_siamese.html"
+  },
+  {
+   "pattern": "/smith_american.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/smith_american.html"
+  },
+  {
+   "pattern": "/smith_either.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/smith_either.html"
+  },
+  {
+   "pattern": "/smith_figure.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/smith_figure.html"
+  },
+  {
+   "pattern": "/sodastream_looks.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/sodastream_looks.html"
+  },
+  {
+   "pattern": "/soft_third.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/soft_third.html"
+  },
+  {
+   "pattern": "/soft_volumes.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/soft_volumes.html"
+  },
+  {
+   "pattern": "/solid_now.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/solid_now.html"
+  },
+  {
+   "pattern": "/specials.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/specials.html"
+  },
+  {
+   "pattern": "/spirit_floating.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/spirit_floating.html"
+  },
+  {
+   "pattern": "/spiritualized_let.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/spiritualized_let.html"
+  },
+  {
+   "pattern": "/spocks_beware.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/spocks_beware.html"
+  },
+  {
+   "pattern": "/spocks_snow.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/spocks_snow.html"
+  },
+  {
+   "pattern": "/spread.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/spread.html"
+  },
+  {
+   "pattern": "/stars_heart.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/stars_heart.html"
+  },
+  {
+   "pattern": "/stooges_stooges.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/stooges_stooges.html"
+  },
+  {
+   "pattern": "/strawbs_grave.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/strawbs_grave.html"
+  },
+  {
+   "pattern": "/streets_original.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/streets_original.html"
+  },
+  {
+   "pattern": "/strokes_is.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/strokes_is.html"
+  },
+  {
+   "pattern": "/subsoniq_subsoniq.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/subsoniq_subsoniq.html"
+  },
+  {
+   "pattern": "/superdrag_last.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/superdrag_last.html"
+  },
+  {
+   "pattern": "/swans_soundtracks.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/swans_soundtracks.html"
+  },
+  {
+   "pattern": "/swans_white.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/swans_white.html"
+  },
+  {
+   "pattern": "/switched_subject.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/switched_subject.html"
+  },
+  {
+   "pattern": "/sylk_re.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/sylk_re.html"
+  },
+  {
+   "pattern": "/symphony_divine.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/symphony_divine.html"
+  },
+  {
+   "pattern": "/symphony_odyssey.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/symphony_odyssey.html"
+  },
+  {
+   "pattern": "/taapet_sounds.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/taapet_sounds.html"
+  },
+  {
+   "pattern": "/tahiti_puzzle.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/tahiti_puzzle.html"
+  },
+  {
+   "pattern": "/tatoo_chatoch.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/tatoo_chatoch.html"
+  },
+  {
+   "pattern": "/tear_eyes.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/tear_eyes.html"
+  },
+  {
+   "pattern": "/tene_chatul.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/tene_chatul.html"
+  },
+  {
+   "pattern": "/thinking_in.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/thinking_in.html"
+  },
+  {
+   "pattern": "/thomas_only.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/thomas_only.html"
+  },
+  {
+   "pattern": "/thrills_so.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/thrills_so.html"
+  },
+  {
+   "pattern": "/throwing_throwing.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/throwing_throwing.html"
+  },
+  {
+   "pattern": "/thunderball_scorpio.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/thunderball_scorpio.html"
+  },
+  {
+   "pattern": "/tool_lateralus.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/tool_lateralus.html"
+  },
+  {
+   "pattern": "/top_osef.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/top_osef.html"
+  },
+  {
+   "pattern": "/tortoise_standards.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/tortoise_standards.html"
+  },
+  {
+   "pattern": "/transatlantic_bridge.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/transatlantic_bridge.html"
+  },
+  {
+   "pattern": "/transatlantic_smpte.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/transatlantic_smpte.html"
+  },
+  {
+   "pattern": "/troy_story.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/troy_story.html"
+  },
+  {
+   "pattern": "/tsuky_pending.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/tsuky_pending.html"
+  },
+  {
+   "pattern": "/tsuky_random.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/tsuky_random.html"
+  },
+  {
+   "pattern": "/tsuky_wooden.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/tsuky_wooden.html"
+  },
+  {
+   "pattern": "/turbonegro_scandinavian.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/turbonegro_scandinavian.html"
+  },
+  {
+   "pattern": "/twilight_blackberry.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/twilight_blackberry.html"
+  },
+  {
+   "pattern": "/unsunghero.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/unsunghero.html"
+  },
+  {
+   "pattern": "/van_pawn.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/van_pawn.html"
+  },
+  {
+   "pattern": "/various_broadside.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/various_broadside.html"
+  },
+  {
+   "pattern": "/various_estuary.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/various_estuary.html"
+  },
+  {
+   "pattern": "/various_ethiopiques.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/various_ethiopiques.html"
+  },
+  {
+   "pattern": "/various_jimmie.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/various_jimmie.html"
+  },
+  {
+   "pattern": "/various_mali.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/various_mali.html"
+  },
+  {
+   "pattern": "/various_nana.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/various_nana.html"
+  },
+  {
+   "pattern": "/various_planet.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/various_planet.html"
+  },
+  {
+   "pattern": "/various_tibetan.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/various_tibetan.html"
+  },
+  {
+   "pattern": "/vega_solitude.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/vega_solitude.html"
+  },
+  {
+   "pattern": "/velvet_velvet.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/velvet_velvet.html"
+  },
+  {
+   "pattern": "/vines_highly.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/vines_highly.html"
+  },
+  {
+   "pattern": "/violet_first.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/violet_first.html"
+  },
+  {
+   "pattern": "/waffer_fagen_prose.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/waffer_fagen_prose.html"
+  },
+  {
+   "pattern": "/waits_closing.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/waits_closing.html"
+  },
+  {
+   "pattern": "/waterboys_rock.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/waterboys_rock.html"
+  },
+  {
+   "pattern": "/waters_amused.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/waters_amused.html"
+  },
+  {
+   "pattern": "/white_elephant.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/white_elephant.html"
+  },
+  {
+   "pattern": "/white_white.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/white_white.html"
+  },
+  {
+   "pattern": "/who_sell.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/who_sell.html"
+  },
+  {
+   "pattern": "/who_tommy.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/who_tommy.html"
+  },
+  {
+   "pattern": "/who_who.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/who_who.html"
+  },
+  {
+   "pattern": "/whois_airbag.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_airbag.html"
+  },
+  {
+   "pattern": "/whois_ami.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_ami.html"
+  },
+  {
+   "pattern": "/whois_arthemis.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_arthemis.html"
+  },
+  {
+   "pattern": "/whois_asafnevo.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_asafnevo.html"
+  },
+  {
+   "pattern": "/whois_azirpal.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_azirpal.html"
+  },
+  {
+   "pattern": "/whois_big.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_big.html"
+  },
+  {
+   "pattern": "/whois_blind_janitor.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_blind_janitor.html"
+  },
+  {
+   "pattern": "/whois_bone.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_bone.html"
+  },
+  {
+   "pattern": "/whois_breitman.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_breitman.html"
+  },
+  {
+   "pattern": "/whois_bret.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_bret.html"
+  },
+  {
+   "pattern": "/whois_cake.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_cake.html"
+  },
+  {
+   "pattern": "/whois_chillout.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_chillout.html"
+  },
+  {
+   "pattern": "/whois_clown.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_clown.html"
+  },
+  {
+   "pattern": "/whois_daisa.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_daisa.html"
+  },
+  {
+   "pattern": "/whois_dankner.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_dankner.html"
+  },
+  {
+   "pattern": "/whois_david.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_david.html"
+  },
+  {
+   "pattern": "/whois_deadtone.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/whois_deadtone.html"
+  },
+  {
+   "pattern": "/whois_dexterx.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_dexterx.html"
+  },
+  {
+   "pattern": "/whois_diamond_dog.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_diamond_dog.html"
+  },
+  {
+   "pattern": "/whois_dragonfly.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_dragonfly.html"
+  },
+  {
+   "pattern": "/whois_drumpy.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/whois_drumpy.html"
+  },
+  {
+   "pattern": "/whois_dudi.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_dudi.html"
+  },
+  {
+   "pattern": "/whois_ehud.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_ehud.html"
+  },
+  {
+   "pattern": "/whois_eran.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_eran.html"
+  },
+  {
+   "pattern": "/whois_eyal_levy.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_eyal_levy.html"
+  },
+  {
+   "pattern": "/whois_felicity.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_felicity.html"
+  },
+  {
+   "pattern": "/whois_gadyb.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_gadyb.html"
+  },
+  {
+   "pattern": "/whois_gemesh.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_gemesh.html"
+  },
+  {
+   "pattern": "/whois_guy.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_guy.html"
+  },
+  {
+   "pattern": "/whois_hNs.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_h2s.html"
+  },
+  {
+   "pattern": "/whois_hedonist.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_hedonist.html"
+  },
+  {
+   "pattern": "/whois_holler.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_holler.html"
+  },
+  {
+   "pattern": "/whois_ido.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_ido.html"
+  },
+  {
+   "pattern": "/whois_janelame.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_janelame.html"
+  },
+  {
+   "pattern": "/whois_joel.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_joel.html"
+  },
+  {
+   "pattern": "/whois_kaya.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_kaya.html"
+  },
+  {
+   "pattern": "/whois_lizard.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_lizard.html"
+  },
+  {
+   "pattern": "/whois_lucifer.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/whois_lucifer.html"
+  },
+  {
+   "pattern": "/whois_memphis.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_memphis.html"
+  },
+  {
+   "pattern": "/whois_merd.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_merd.html"
+  },
+  {
+   "pattern": "/whois_meshy.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_meshy.html"
+  },
+  {
+   "pattern": "/whois_naama.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_naama.html"
+  },
+  {
+   "pattern": "/whois_nemoi.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_nemoi.html"
+  },
+  {
+   "pattern": "/whois_neta.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_neta.html"
+  },
+  {
+   "pattern": "/whois_noam_yatziv.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_noam_yatziv.html"
+  },
+  {
+   "pattern": "/whois_noga.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_noga.html"
+  },
+  {
+   "pattern": "/whois_offer.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_offer.html"
+  },
+  {
+   "pattern": "/whois_peacher.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_peacher.html"
+  },
+  {
+   "pattern": "/whois_pixie.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_pixie.html"
+  },
+  {
+   "pattern": "/whois_pudding.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_pudding.html"
+  },
+  {
+   "pattern": "/whois_raymond.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_raymond.html"
+  },
+  {
+   "pattern": "/whois_roais.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_roais.html"
+  },
+  {
+   "pattern": "/whois_robert.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_robert.html"
+  },
+  {
+   "pattern": "/whois_shany.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_shany.html"
+  },
+  {
+   "pattern": "/whois_shira.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_shira.html"
+  },
+  {
+   "pattern": "/whois_shooky.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/whois_shooky.html"
+  },
+  {
+   "pattern": "/whois_shookyN.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_shooky1.html"
+  },
+  {
+   "pattern": "/whois_sisi.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_sisi.html"
+  },
+  {
+   "pattern": "/whois_sybil.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_sybil.html"
+  },
+  {
+   "pattern": "/whois_tamare.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_tamare.html"
+  },
+  {
+   "pattern": "/whois_tomas.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_tomas.html"
+  },
+  {
+   "pattern": "/whois_trash.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_trash.html"
+  },
+  {
+   "pattern": "/whois_under.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_under.html"
+  },
+  {
+   "pattern": "/whois_undertow.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_undertow.html"
+  },
+  {
+   "pattern": "/whois_waffer.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_waffer.html"
+  },
+  {
+   "pattern": "/whois_whatfor.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_whatfor.html"
+  },
+  {
+   "pattern": "/whois_wreck.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_wreck.html"
+  },
+  {
+   "pattern": "/whois_yaddo.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_yaddo.html"
+  },
+  {
+   "pattern": "/whois_yogev.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_yogev.html"
+  },
+  {
+   "pattern": "/whois_yona.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_yona.html"
+  },
+  {
+   "pattern": "/whois_yoram.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_yoram.html"
+  },
+  {
+   "pattern": "/whois_zooly.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_zooly.html"
+  },
+  {
+   "pattern": "/whois_zwei.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/whois_zwei.html"
+  },
+  {
+   "pattern": "/wishville_wishville.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/wishville_wishville.html"
+  },
+  {
+   "pattern": "/writer_index.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/writer_index.html"
+  },
+  {
+   "pattern": "/wu-tang_enter.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/wu-tang_enter.html"
+  },
+  {
+   "pattern": "/wyatt_rock.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/wyatt_rock.html"
+  },
+  {
+   "pattern": "/xiu_knife.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/xiu_knife.html"
+  },
+  {
+   "pattern": "/xpq-N_chi.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/xpq-21_chi.html"
+  },
+  {
+   "pattern": "/yarkoni_the.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/yarkoni_the.html"
+  },
+  {
+   "pattern": "/yeah_fever.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/yeah_fever.html"
+  },
+  {
+   "pattern": "/yes_magnification.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/yes_magnification.html"
+  },
+  {
+   "pattern": "/yes_relayer.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/yes_relayer.html"
+  },
+  {
+   "pattern": "/young_are.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/young_are.html"
+  },
+  {
+   "pattern": "/young_trans.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/young_trans.html"
+  },
+  {
+   "pattern": "/yuppies_in.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/yuppies_in.html"
+  },
+  {
+   "pattern": "/zappa_joe.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/zappa_joe.html"
+  },
+  {
+   "pattern": "/zappa_money.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/zappa_money.html"
+  },
+  {
+   "pattern": "/zappa_weasels.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/zappa_weasels.html"
+  },
+  {
+   "pattern": "/zaroots.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/zaroots.html"
+  },
+  {
+   "pattern": "/zarootst.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/zarootst.html"
+  },
+  {
+   "pattern": "/zero_simple.html",
+   "urls": 1,
+   "example": "http://www.hasharat.co.il:80/zero_simple.html"
+  },
+  {
+   "pattern": "/zoot_living.html",
+   "urls": 1,
+   "example": "http://hasharat.co.il:80/zoot_living.html"
+  },
+  {
+   "pattern": "/wp-login.php",
+   "urls": 1,
+   "example": "http://hitbox.hasharat.co.il:80/wp-login.php?"
+  },
+  {
+   "pattern": "/%dN%N%dN%Nc%dN%N-%dN%aN%dN%Nc%dN%N%dN%aN%dN%N%dN%N%dN%Nf-%dN%N%dN%N%dN%aN%dN%N%dN%aN%dN%N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/%d7%91%d7%9c%d7%99-%d7%a7%d7%9c%d7%99%d7%a0%d7%98%d7%95%d7%9f-%d7%98%d7%91%d7%a2%d7%95%d7%a0%d7%99"
+  },
+  {
+   "pattern": "/%dN%N%dN%Nc%dN%N-%dN%aN%dN%Nc%dN%N%dN%aN%dN%N%dN%N%dN%Nf-%dN%N%dN%N%dN%aN%dN%N%dN%aN%dN%N/comment-page-N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/%d7%91%d7%9c%d7%99-%d7%a7%d7%9c%d7%99%d7%a0%d7%98%d7%95%d7%9f-%d7%98%d7%91%d7%a2%d7%95%d7%a0%d7%99/comment-page-1"
+  },
+  {
+   "pattern": "/%dN%N%dN%Nd-%dN%aN%dN%N%dN%aN%dN%N%dN%N%dN%Nd-%dN%Nc%dN%N-%dN%N%dN%N%dN%N%dN%aN%dN%N%dN%Nd-%dN%Ne%dN%N-%dN%Nc%dN%N%dN%Nb%dN%N%dN%Nc",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/%d7%92%d7%9d-%d7%a8%d7%95%d7%a4%d7%90%d7%99%d7%9d-%d7%9c%d7%90-%d7%99%d7%95%d7%93%d7%a2%d7%99%d7%9d-%d7%9e%d7%94-%d7%9c%d7%90%d7%9b%d7%95%d7%9c"
+  },
+  {
+   "pattern": "/%dN%N%dN%Ne%dN%N%dN%N%dN%aN%dN%N%dN%aa-%dN%N%dN%N%dN%aN%dN%N%dN%N%dN%N%dN%aa-%dN%N%dN%N%dN%N%dN%aa%dN%aN-%dN%N%dN%aN%dN%N%dN%Nc%dN%Nd-%dN%Nc%dN%aN%dN%N-%dN%N%dN%Nc%dN%N%dN%Ne%dN%N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/%d7%94%d7%9e%d7%93%d7%99%d7%a0%d7%95%d7%aa-%d7%94%d7%91%d7%a8%d7%99%d7%90%d7%95%d7%aa-%d7%91%d7%99%d7%95%d7%aa%d7%a8-%d7%91%d7%a2%d7%95%d7%9c%d7%9d-%d7%9c%d7%a4%d7%99-%d7%91%d7%9c%d7%95%d7%9e%d7%91"
+  },
+  {
+   "pattern": "/%dN%N%dN%aN%dN%N%dN%aN%dN%N-%dN%aN%dN%Ne%dN%N%dN%N%dN%Nc",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/%d7%94%d7%a8%d7%91%d7%a8%d7%98-%d7%a1%d7%9e%d7%95%d7%90%d7%9c"
+  },
+  {
+   "pattern": "/%dN%N%dN%aN%dN%aN%dN%N%dN%N-%dN%N%dN%N%dN%aN%dN%N%dN%aa-%dN%N%dN%N%dN%aN%dN%Nf-%dN%aN%dN%Nc-%dN%N%dN%N%dN%N-%dN%aN%dN%Ne%dN%N%dN%aN%dN%N%dN%N-%dN%N%dN%aa-%dN%N%dN%aN%dN%N-%dN%Ne",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/%d7%94%d7%a8%d7%a6%d7%90%d7%94-%d7%99%d7%95%d7%a6%d7%90%d7%aa-%d7%93%d7%95%d7%a4%d7%9f-%d7%a9%d7%9c-%d7%90%d7%91%d7%90-%d7%a9%d7%9e%d7%91%d7%a8%d7%99%d7%90-%d7%90%d7%aa-%d7%91%d7%a0%d7%95-%d7%9e"
+  },
+  {
+   "pattern": "/%dN%N%dN%aa%dN%aN%dN%N%dN%aN%dN%N%dN%aa-%dN%aN%dN%N%dN%aN%dN%N-%dN%Nc%dN%N%dN%aN%dN%N%dN%N%dN%Nd",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/%d7%94%d7%aa%d7%a8%d7%95%d7%a4%d7%95%d7%aa-%d7%a9%d7%90%d7%a0%d7%95-%d7%9c%d7%95%d7%a7%d7%97%d7%99%d7%9d"
+  },
+  {
+   "pattern": "/%dN%N%dN%N%dN%aN%dN%N%dN%aN%dN%N%dN%Nd-%dN%N%dN%aN%dN%N%dN%N%dN%N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/%d7%97%d7%99%d7%a1%d7%95%d7%a0%d7%99%d7%9d-%d7%91%d7%a8%d7%97%d7%95%d7%91"
+  },
+  {
+   "pattern": "/%dN%Nc%dN%Ne%dN%N-%dN%N%dN%aN%dN%N-%dN%N%dN%N%dN%Nc%dN%N-N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il:80/%D7%9C%D7%9E%D7%94-%D7%90%D7%A0%D7%99-%D7%97%D7%95%D7%9C%D7%94-2"
+  },
+  {
+   "pattern": "/%dN%aN%dN%N%dN%Nb%dN%aN-%dN%Ne%dN%N%dN%N%dN%aN%dN%aN-%dN%N%dN%N%dN%N%dN%aN%dN%aa-%dN%Ne%dN%aN%dN%aN%dN%N-%dN%N%dN%N%dN%aN%dN%N%dN%N%dN%N%dN%aa",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/%d7%a1%d7%95%d7%9b%d7%a8-%d7%9e%d7%96%d7%95%d7%a7%d7%a7-%d7%90%d7%96%d7%94%d7%a8%d7%aa-%d7%9e%d7%a9%d7%a8%d7%93-%d7%94%d7%91%d7%a8%d7%99%d7%90%d7%95%d7%aa"
+  },
+  {
+   "pattern": "/%dN%aN%dN%aN%dN%N%dN%Nf-%dN%N%dN%N%dN%aN%dN%N-%dN%N%dN%Nc%dN%N%dN%N%dN%Nd-%dN%Ne%dN%N%dN%aN%dN%aN%dN%N-%dN%N%dN%Nc%dN%N-%dN%Ne%dN%aN%dN%aN%dN%N%dN%aN%dN%N%dN%Nd",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/%d7%a1%d7%a8%d7%98%d7%9f-%d7%94%d7%95%d7%a8%d7%92-%d7%99%d7%9c%d7%93%d7%99%d7%9d-%d7%9e%d7%95%d7%a6%d7%a8%d7%99-%d7%97%d7%9c%d7%91-%d7%9e%d7%a1%d7%a8%d7%98%d7%a0%d7%99%d7%9d"
+  },
+  {
+   "pattern": "/%dN%aN%dN%aN%dN%N%dN%Nf-%dN%N%dN%N%dN%aN%dN%N-%dN%N%dN%Nc%dN%N%dN%N%dN%Nd-%dN%Ne%dN%N%dN%aN%dN%aN%dN%N-%dN%N%dN%Nc%dN%N-%dN%Ne%dN%aN%dN%aN%dN%N%dN%aN%dN%N%dN%Nd/comment-page-N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/%d7%a1%d7%a8%d7%98%d7%9f-%d7%94%d7%95%d7%a8%d7%92-%d7%99%d7%9c%d7%93%d7%99%d7%9d-%d7%9e%d7%95%d7%a6%d7%a8%d7%99-%d7%97%d7%9c%d7%91-%d7%9e%d7%a1%d7%a8%d7%98%d7%a0%d7%99%d7%9d/comment-page-1"
+  },
+  {
+   "pattern": "/%dN%aN%dN%aN%dN%aN-%dN%N%dN%aN%dN%Nc%dN%N-%dN%N%dN%N%dN%N%dN%Nd",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/%d7%a6%d7%a2%d7%a8-%d7%91%d7%a2%d7%9c%d7%99-%d7%97%d7%99%d7%99%d7%9d"
+  },
+  {
+   "pattern": "/%dN%aN%dN%N%dN%aN%dN%N-%dN%N%dN%N%dN%Nb%dN%Nc-%dN%aN%dN%N%dN%aN%dN%N%dN%aa-%dN%N%dN%N%dN%aN%dN%aN%dN%N%dN%aa",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il:80/%D7%A9%D7%90%D7%A0%D7%99-%D7%90%D7%95%D7%9B%D7%9C-%D7%A4%D7%99%D7%A8%D7%95%D7%AA-%D7%95%D7%99%D7%A8%D7%A7%D7%95%D7%AA"
+  },
+  {
+   "pattern": "/%dN%aa%dN%N%dN%N%dN%Nc%dN%aa-%dN%N%dN%N%dN%N%dN%N%dN%Nd-%dN%aN%dN%N%dN%Nc%dN%N-%dN%N%dN%N%dN%Nc-%dN%N%dN%aN%dN%N%dN%aN%dN%N-%dN%N%dN%N%dN%aN%dN%Nb%dN%N%dN%Nd-%dN%Nc%dN%N%dN%N%dN%Nc",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/%d7%aa%d7%95%d7%97%d7%9c%d7%aa-%d7%94%d7%97%d7%99%d7%99%d7%9d-%d7%a2%d7%95%d7%9c%d7%94-%d7%90%d7%91%d7%9c-%d7%90%d7%a0%d7%97%d7%a0%d7%95-%d7%94%d7%95%d7%a4%d7%9b%d7%99%d7%9d-%d7%9c%d7%97%d7%95%d7%9c"
+  },
+  {
+   "pattern": "/%dN%aa%dN%N%dN%N%dN%Nc%dN%aa-%dN%N%dN%N%dN%N%dN%Nd",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/%d7%aa%d7%95%d7%97%d7%9c%d7%aa-%d7%97%d7%99%d7%99%d7%9d"
+  },
+  {
+   "pattern": "/about",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il:80/about"
+  },
+  {
+   "pattern": "/author/admin",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il:80/author/admin"
+  },
+  {
+   "pattern": "/author/admin/page/N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/author/admin/page/2"
+  },
+  {
+   "pattern": "/books",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il:80/books"
+  },
+  {
+   "pattern": "/category/%dN%N%dN%N%dN%aN%dN%N-%dN%N%dN%N%dN%N%dN%Nd",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/category/%d7%90%d7%95%d7%a8%d7%97-%d7%97%d7%99%d7%99%d7%9d"
+  },
+  {
+   "pattern": "/category/%dN%Nb%dN%Nc%dN%Nc%dN%N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il:80/category/%D7%9B%D7%9C%D7%9C%D7%99"
+  },
+  {
+   "pattern": "/category/%dN%aa%dN%N%dN%N%dN%aN%dN%N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il:80/category/%D7%AA%D7%96%D7%95%D7%A0%D7%94"
+  },
+  {
+   "pattern": "/evolution-and-nutrition",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/evolution-and-nutrition"
+  },
+  {
+   "pattern": "/evolution-and-nutrition/comment-page-N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/evolution-and-nutrition/comment-page-1"
+  },
+  {
+   "pattern": "/page/N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/page/2"
+  },
+  {
+   "pattern": "/tag/%dN%N%dN%N%dN%N%dN%Nc%dN%N%dN%aN%dN%N%dN%N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%90%d7%91%d7%95%d7%9c%d7%95%d7%a6%d7%99%d7%94"
+  },
+  {
+   "pattern": "/tag/%dN%N%dN%N%dN%Ne%dN%aN%dN%N%dN%N%dN%N%dN%aN%dN%N%dN%Nd",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%90%d7%95%d7%9e%d7%a0%d7%99%d7%91%d7%95%d7%a8%d7%99%d7%9d"
+  },
+  {
+   "pattern": "/tag/%dN%N%dN%N%dN%aN%dN%N-%dN%N%dN%N%dN%N%dN%Nd",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%90%d7%95%d7%a8%d7%97-%d7%97%d7%99%d7%99%d7%9d"
+  },
+  {
+   "pattern": "/tag/%dN%N%dN%N%dN%aN%dN%N%dN%N%dN%N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%91%d7%95%d7%a0%d7%95%d7%91%d7%95"
+  },
+  {
+   "pattern": "/tag/%dN%N%dN%N%dN%Nc-%dN%aN%dN%Nc%dN%N%dN%aN%dN%N%dN%N%dN%Nf",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%91%d7%99%d7%9c-%d7%a7%d7%9c%d7%99%d7%a0%d7%98%d7%95%d7%9f"
+  },
+  {
+   "pattern": "/tag/%dN%N%dN%aN%dN%Nc%dN%N-%dN%N%dN%N%dN%N%dN%Nd",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%91%d7%a2%d7%9c%d7%99-%d7%97%d7%99%d7%99%d7%9d"
+  },
+  {
+   "pattern": "/tag/%dN%N%dN%aN%dN%N%dN%N%dN%N%dN%aa",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il:80/tag/%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA"
+  },
+  {
+   "pattern": "/tag/%dN%N%dN%N%dN%aN%dN%N%dN%Nc%dN%N%dN%aa",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%92%d7%95%d7%a8%d7%99%d7%9c%d7%95%d7%aa"
+  },
+  {
+   "pattern": "/tag/%dN%N%dN%N%dN%N%dN%Nd",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%93%d7%92%d7%99%d7%9d"
+  },
+  {
+   "pattern": "/tag/%dN%N%dN%N%dN%N%dN%N%dN%aN%dN%N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il:80/tag/%D7%94%D7%92%D7%99%D7%99%D7%A0%D7%94"
+  },
+  {
+   "pattern": "/tag/%dN%N%dN%N%dN%aN%dN%aN%dN%N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%96%d7%99%d7%a7%d7%a0%d7%94"
+  },
+  {
+   "pattern": "/tag/%dN%N%dN%N%dN%aN",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%97%d7%95%d7%a7"
+  },
+  {
+   "pattern": "/tag/%dN%N%dN%N%dN%aN%dN%N%dN%aN%dN%N%dN%Nd",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%97%d7%99%d7%a1%d7%95%d7%a0%d7%99%d7%9d"
+  },
+  {
+   "pattern": "/tag/%dN%N%dN%Nc%dN%N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%97%d7%9c%d7%91"
+  },
+  {
+   "pattern": "/tag/%dN%N%dN%N%dN%aN%dN%N%dN%aN%dN%N%dN%aa",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%98%d7%91%d7%a2%d7%95%d7%a0%d7%95%d7%aa"
+  },
+  {
+   "pattern": "/tag/%dN%N%dN%N%dN%aN%dN%N-%dN%Nb%dN%N%dN%N%dN%Nc%dN%aa-%dN%aN%dN%aN%dN%aN%dN%N%dN%aN",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%98%d7%95%d7%a0%d7%94-%d7%9b%d7%97%d7%95%d7%9c%d7%aa-%d7%a1%d7%a0%d7%a4%d7%99%d7%a8"
+  },
+  {
+   "pattern": "/tag/%dN%N%dN%N%dN%N%dN%N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%99%d7%95%d7%92%d7%94"
+  },
+  {
+   "pattern": "/tag/%dN%N%dN%aN%dN%aN%dN%N%dN%Nc",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%99%d7%a9%d7%a8%d7%90%d7%9c"
+  },
+  {
+   "pattern": "/tag/%dN%Nc%dN%N%dN%aN%dN%N%dN%aN",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%9c%d7%95%d7%a7%d7%95%d7%a1"
+  },
+  {
+   "pattern": "/tag/%dN%Nc%dN%N%dN%Ne%dN%N%dN%N%dN%N%dN%Nd",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%9c%d7%99%d7%9e%d7%95%d7%93%d7%99%d7%9d"
+  },
+  {
+   "pattern": "/tag/%dN%Ne%dN%N%dN%aN%dN%aN%dN%N-%dN%N%dN%Nc%dN%N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%9e%d7%95%d7%a6%d7%a8%d7%99-%d7%97%d7%9c%d7%91"
+  },
+  {
+   "pattern": "/tag/%dN%Ne%dN%N%dN%Nc%dN%N%dN%aa",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il:80/tag/%D7%9E%D7%97%D7%9C%D7%95%D7%AA"
+  },
+  {
+   "pattern": "/tag/%dN%Ne%dN%N%dN%aN%dN%aN-%dN%aN%dN%N%dN%Nf",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%9e%d7%97%d7%a7%d7%a8-%d7%a1%d7%99%d7%9f"
+  },
+  {
+   "pattern": "/tag/%dN%Ne%dN%aN%dN%aN%dN%N%dN%N%dN%aa-%dN%aN%dN%aN",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%9e%d7%a1%d7%a2%d7%93%d7%95%d7%aa-%d7%a9%d7%a3"
+  },
+  {
+   "pattern": "/tag/%dN%Ne%dN%aN%dN%N%dN%aN%dN%aN%dN%Ne%dN%N%dN%Nd",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%9e%d7%a4%d7%95%d7%a8%d7%a1%d7%9e%d7%99%d7%9d"
+  },
+  {
+   "pattern": "/tag/%dN%Ne%dN%aN%dN%aN%dN%N-%dN%N%dN%N%dN%aN%dN%N%dN%N%dN%N%dN%aa",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%9e%d7%a9%d7%a8%d7%93-%d7%94%d7%91%d7%a8%d7%99%d7%90%d7%95%d7%aa"
+  },
+  {
+   "pattern": "/tag/%dN%aN%dN%N%dN%Nb%dN%aN-%dN%Ne%dN%N%dN%N%dN%aN%dN%aN",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%a1%d7%95%d7%9b%d7%a8-%d7%9e%d7%96%d7%95%d7%a7%d7%a7"
+  },
+  {
+   "pattern": "/tag/%dN%aN%dN%Nb%dN%aN%dN%aa-%dN%N%dN%Nb%dN%N%dN%N%dN%N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%a1%d7%9b%d7%a0%d7%aa-%d7%94%d7%9b%d7%97%d7%93%d7%94"
+  },
+  {
+   "pattern": "/tag/%dN%aN%dN%aN%dN%N%dN%Nf",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%a1%d7%a8%d7%98%d7%9f"
+  },
+  {
+   "pattern": "/tag/%dN%aN%dN%N%dN%aa%dN%N%dN%aN%dN%N%dN%aa",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%a2%d7%99%d7%aa%d7%95%d7%a0%d7%95%d7%aa"
+  },
+  {
+   "pattern": "/tag/%dN%aN%dN%aN%dN%N%dN%N%dN%N%dN%N%dN%N%dN%aN%dN%N%dN%Nd",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%a4%d7%a8%d7%95%d7%92%d7%99%d7%91%d7%95%d7%a8%d7%99%d7%9d"
+  },
+  {
+   "pattern": "/tag/%dN%aN%dN%N%dN%Nd",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%a6%d7%95%d7%9d"
+  },
+  {
+   "pattern": "/tag/%dN%aN%dN%N%dN%N%dN%N%dN%N%dN%Nd-%dN%Nc%dN%aN%dN%N%dN%N%dN%Nd",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%a6%d7%99%d7%99%d7%93%d7%99%d7%9d-%d7%9c%d7%a7%d7%98%d7%99%d7%9d"
+  },
+  {
+   "pattern": "/tag/%dN%aN%dN%aN%dN%aN-%dN%N%dN%aN%dN%Nc%dN%N-%dN%N%dN%N%dN%N%dN%Nd",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%a6%d7%a2%d7%a8-%d7%91%d7%a2%d7%9c%d7%99-%d7%97%d7%99%d7%99%d7%9d"
+  },
+  {
+   "pattern": "/tag/%dN%aN%dN%aN%dN%aN%dN%N%dN%N%dN%N%dN%aN%dN%N%dN%Nd",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%a7%d7%a8%d7%a0%d7%99%d7%91%d7%95%d7%a8%d7%99%d7%9d"
+  },
+  {
+   "pattern": "/tag/%dN%aN%dN%N%dN%N%dN%N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%D7%A8%D7%97%D7%95%D7%91"
+  },
+  {
+   "pattern": "/tag/%dN%aN%dN%aN%dN%N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%a8%d7%a2%d7%91"
+  },
+  {
+   "pattern": "/tag/%dN%aN%dN%aN%dN%N%dN%N%dN%N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il:80/tag/%D7%A8%D7%A4%D7%95%D7%90%D7%94"
+  },
+  {
+   "pattern": "/tag/%dN%aN%dN%N%dN%N%dN%N-%dN%N%dN%N%dN%N%dN%N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%a9%d7%99%d7%91%d7%94-%d7%98%d7%95%d7%91%d7%94"
+  },
+  {
+   "pattern": "/tag/%dN%aN%dN%N%dN%Ne%dN%aN%dN%aN%dN%N%dN%N%dN%Nd",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%a9%d7%99%d7%9e%d7%a4%d7%a0%d7%96%d7%99%d7%9d"
+  },
+  {
+   "pattern": "/tag/%dN%aN%dN%aN",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%a9%d7%a3"
+  },
+  {
+   "pattern": "/tag/%dN%aa%dN%N%dN%N%dN%aN%dN%N%dN%N%dN%aa-%dN%N%dN%N%dN%N%dN%N%dN%N%dN%aN%dN%N%dN%Nd",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il:80/tag/%D7%AA%D7%90%D7%95%D7%A8%D7%99%D7%99%D7%AA-%D7%94%D7%97%D7%99%D7%99%D7%93%D7%A7%D7%99%D7%9D"
+  },
+  {
+   "pattern": "/tag/%dN%aa%dN%N%dN%N%dN%Nc%dN%aa-%dN%N%dN%N%dN%N%dN%Nd",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%aa%d7%95%d7%97%d7%9c%d7%aa-%d7%97%d7%99%d7%99%d7%9d"
+  },
+  {
+   "pattern": "/tag/%dN%aa%dN%N%dN%N%dN%aN%dN%N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il:80/tag/%D7%AA%D7%96%D7%95%D7%A0%D7%94"
+  },
+  {
+   "pattern": "/tag/%dN%aa%dN%N%dN%N%dN%aN%dN%aa-%dN%aa%dN%N%dN%aN%dN%N%dN%aN%dN%N%dN%aa",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%aa%d7%96%d7%95%d7%a0%d7%aa-%d7%aa%d7%99%d7%a0%d7%95%d7%a7%d7%95%d7%aa"
+  },
+  {
+   "pattern": "/tag/%dN%aa%dN%Ne%dN%N%dN%aN%dN%N%dN%aa-%dN%aN%dN%N%dN%N%dN%N",
+   "urls": 1,
+   "example": "http://www.natural-hygiene.hasharat.co.il/tag/%d7%aa%d7%9e%d7%95%d7%a0%d7%95%d7%aa-%d7%a8%d7%97%d7%95%d7%91"
+  },
+  {
+   "pattern": "/?author",
+   "urls": 1,
+   "example": "http://sikumim.hasharat.co.il:80/?author=1"
+  },
+  {
+   "pattern": "/?cat",
+   "urls": 1,
+   "example": "http://sikumim.hasharat.co.il/?cat=1359"
+  },
+  {
+   "pattern": "/?category_name",
+   "urls": 1,
+   "example": "http://sikumim.hasharat.co.il:80/?category_name=videos"
+  },
+  {
+   "pattern": "/grids/grids_responsive.html",
+   "urls": 1,
+   "example": "http://sikumim.hasharat.co.il/grids/grids_responsive.html"
+  },
+  {
+   "pattern": "/wp-admin/admin-ajax.php",
+   "urls": 1,
+   "example": "http://sikumim.hasharat.co.il/wp-admin/admin-ajax.php"
+  },
+  {
+   "pattern": "/src/login.php",
+   "urls": 1,
+   "example": "http://webmail.hasharat.co.il/src/login.php"
+  },
+  {
+   "pattern": "/src/login.php?SQMSESSID",
+   "urls": 1,
+   "example": "http://webmail.hasharat.co.il:80/src/login.php?SQMSESSID=8ad305eb2606b518f3e22237d3572bd9"
+  },
+  {
+   "pattern": "/src/webmail.php",
+   "urls": 1,
+   "example": "http://webmail.hasharat.co.il:80/src/webmail.php"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+<div id="loading" style="position: absolute; top: 0px; left: -60px; width: 200px; filter: alpha(opacity=50); -moz-opacity: 0; opacity: 50;"><img src="../images/site/loading.gif"></div><html>
+<head>
+<title>Blind Janitor - Style details</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=Windows-1255">
+	<link rel="stylesheet" type="text/css" href="../include/css/category_page.css"/>
+</head>
+<script language="JavaScript">
+function blendimage(divid, imageid, linkid, num, millisec) {
+    if (arrThumb[num] )
+	{
+		var speed = Math.round(millisec / 100); 
+		var timer = 0; 
+		 
+		//set the current image as background 
+		document.getElementById(divid).style.backgroundImage = "url(" + document.getElementById(imageid).src + ")"; 
+		 
+		//make image transparent 
+		changeOpac(0, imageid); 
+		 
+		//make new image 
+		document.getElementById(imageid).src = arrThumb[num];
+		document.getElementById(imageid).alt = arrAlbumName[num] + "::" + arrArtistName[num]; 
+		document.getElementById(linkid).href = "article_" + arrItemId[num] + ".php"; 
+	
+		//fade in image 
+		for(i = 0; i <= 100; i++) { 
+			setTimeout("changeOpac(" + i + ",'" + imageid + "')",(timer * speed)); 
+			timer++; 
+		} 
+	}
+} 
+
+function changeOpac(opacity, id) { 
+    var object = document.getElementById(id).style; 
+    object.opacity = (opacity / 100); 
+    object.MozOpacity = (opacity / 100); 
+    object.KhtmlOpacity = (opacity / 100); 
+    object.filter = "alpha(opacity=" + opacity + ")"; 
+} 
+</script>
+<style>
+.treeScroll {
+	scrollbar-face-color:#efefef;
+	scrollbar-arrow-color:#FFFFFF;
+	scrollbar-track-color:#e2e2e2;
+}
+</style>
+<body class="treeScroll">
+<table align="right" class="catTextNormal">
+	<tr align="right" dir="rtl">
+		<td>
+			<span class="catTextNormal">בחר סיגנון</span><script language="JavaScript">document.getElementById("loading").style.display = 'none';</script>

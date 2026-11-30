@@ -1,0 +1,588 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<html dir="rtl">
+<head>
+  <title>Blind Janitor - display one forum thread</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1255">
+  <link rel="stylesheet" type="text/css" href="../include/css/common.css"/>
+  <link rel="stylesheet" type="text/css" href="../include/css/forum_page.css"/>
+</head>
+
+<table width="100%" align="center" border="0" cellspacing="0">
+  <tr> 
+    <td style="padding:10px;" class="headerbg"><a href="index.php"><img  src="../images/logo.gif" border="0" alt="הביתה, הביתה"></a></td>
+	<td class="headerbg"> <script language="JavaScript">
+<!--
+var banners = new Array();
+var linx = new Array();
+banners[1] = "../images/banners/banner_2_tve_banner.gif";
+linx[1] = "http://www.tve.co.il";
+banners[2] = "../images/banners/banner_5_fish1.gif";
+linx[2] = "http://www.fisheye.co.il";
+banners[3] = "../images/banners/banner_6_fish5.gif";
+linx[3] = "http://www.fisheye.co.il";
+banners[4] = "../images/banners/banner_8_banner.gif";
+linx[4] = "http://hasharat.co.il";
+banners[5] = "../images/banners/banner_18_bracha_banner.jpg";
+linx[5] = "http://www.goleshet.com";
+banners[6] = "../images/banners/banner_23_The Banner [Pinned] Middle Quality.gif";
+linx[6] = "http://hasharat.co.il";
+banners[7] = "../images/banners/banner_29_freecds.gif";
+linx[7] = "http://hasharat.co.il/html/forumkick.php?id=7";
+banners[8] = "../images/banners/banner_30_mag13banner.gif";
+linx[8] = "http://hasharat.co.il/html/mag_13.php";
+banners[9] = "../images/banners/banner_28_Indie-Banner(1).gif";
+linx[9] = "http://www.indie.co.il";
+var rn1 = Math.floor(Math.random() * banners.length);
+if (rn1==0) {rn1=1;}
+//-->
+</script>
+<table align="right" class="headerbg">
+	<Tr valign="middle" class="headerbg">
+	<td style=" padding-top:15px;" valign="middle" class="headerbg">
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+		<script>
+			document.write("<a href='"+linx[rn1]+"' target='_blank'><img src='"+banners[rn1]+"' border=0 align=center width=380 height=60></a>");
+		</script>
+	</td>
+	</tr>
+</table> </td>
+	<td align="right" valign="bottom" style="padding:10px; padding-top:5px; " class="headerbg" width="40%">
+			</td>
+  </tr>
+  <tr> 
+    <td colspan="3" class="white_bold_small" style="padding:4px; padding-right:15px;  background:url('../bonemachine/menubg.gif');"> 
+      <a class="white_bold_small" href="news.php">חדשות</a> | <a class="white_bold_small" href="liveindex.php">Live</a> 
+	  | <a class="white_bold_small" href="specials.php">ספיישלים</a> | <a class="white_bold_small" href="magazine.php">מגזין</a>  
+      | <a class="white_bold_small" href="mlist_index.php">רשימת דיוור</a> | <a class="white_bold_small" href="writers.php">כותבים</a> 
+      | <a class="white_bold_small" href="style.php">ז'אנרים</a> | <a class="white_bold_small" href="labels.php">לייבלים</a> 
+	  | <a class="white_bold_small" href="linksPage.php">קישורים</a> | <a class="white_bold_small" href="faq.php">FAQ</a> 
+	  | <a class="white_bold_small" href="searchall.php">חיפוש מתקדם</a> | <a class="white_bold_small" href="forumindex.php">פורומים</a>
+	</td>
+  </tr>
+  <tr valign="top"><form method="post" action="search.php" name="search">
+      <td colspan="3" background="letterbg.gif"><nobr>
+			&nbsp;&nbsp;<input type="text" style="font-size:11px ; font-weight: bold; margin-bottom: 11px;" name="search_this">
+	  		<SELECT style="font-size:10px; margin-bottom: 11px;" height="2" width="2" DIR="rtl" NAME="searchby">
+			<OPTION VALUE="0" SELECTED="yes">אלבום</OPTION>
+			<OPTION VALUE="1">אמן</OPTION>
+			<OPTION VALUE="2">לייבל</OPTION>
+			</SELECT>&nbsp;<input type="submit" value="סע!" style="margin-bottom: 11px; background-color: white; color: #b60000; border: 1px solid #b60000; font-size:11px; font-weight: bold">&nbsp;&nbsp;&nbsp;
+      <object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,29,0" width="550" height="28">
+        <param name="movie" value="letters.swf">
+        <param name="quality" value="high">
+        <embed src="letters.swf" quality="high" pluginspage="http://www.macromedia.com/go/getflashplayer" type="application/x-shockwave-flash" width="550" height="28"></embed></object>	
+		</nobr>
+	</td></form>
+  </tr>
+</table>
+<br />
+<b>Warning</b>:  main(emotionsTmp2.php): failed to open stream: No such file or directory in <b>/user/newhome/achiraz/web/html/forumonepost.php</b> on line <b>12</b><br />
+<br />
+<b>Warning</b>:  main(): Failed opening 'emotionsTmp2.php' for inclusion (include_path='./:/www/php:/www/vLib:./include') in <b>/user/newhome/achiraz/web/html/forumonepost.php</b> on line <b>12</b><br />
+<body>
+<script language="JavaScript">
+function togMsg(msg, len)
+{
+	if (document.getElementById("msg" + msg).style.display == 'none')
+	{
+		document.getElementById("msg" + msg).style.display = 'block';
+		document.getElementById("kuku").height = parseInt(document.getElementById("kuku").height) + parseInt(len);
+	}
+	else
+	{
+		document.getElementById("msg" + msg).style.display = 'none';
+		document.getElementById("kuku").height = parseInt(document.getElementById("kuku").height) -parseInt(len);
+	}
+}
+
+</script>
+<table width="100%" align="center" cellspacing="0" border="0" >
+	<tr>
+		<td style="padding:15px;">
+			<table style="background-color: white" width="100%" cellspacing="4" border="0">
+				<tr>
+					<td class="right" rowspan="2"><img src="../images/corner.gif" align="left">
+						<span style="padding-right:15px" class="redtitle"> 
+							תצוגת הודעה
+						</span>
+						<table width="100%" style="padding:0px; margin-top:10px" border="0">
+							                                                                                      <tr>
+								<td colspan="2" class="barsection"><nobr>חדשים על השרת</nobr></td>
+							</tr>							<tr>
+								<td class="right_td"><a href="article_13527.php" ><img src="../images/albumThumb_3304_quiz_cover_front.jpg" border="0" width="55" height="55"/></a></td>
+								<td class="right_td" style="padding-right: 4px"><a href="article_13527.php" class="redtitle">yehuda<br>ledgley</a>
+									<br><a href="article_13527.php"  class="grey_italic">the quiz</a>
+								</td>
+							</tr>							<tr>
+								<td class="right_td"><a href="article_13526.php" ><img src="../images/albumThumb_3303_secretlove.jpg" border="0" width="55" height="55"/></a></td>
+								<td class="right_td" style="padding-right: 4px"><a href="article_13526.php" class="redtitle">various<br>artists</a>
+									<br><a href="article_13526.php"  class="grey_italic">secret love</a>
+								</td>
+							</tr>							<tr>
+								<td class="right_td"><a href="article_13522.php" ><img src="../images/albumThumb_3302_liveatstubbs.jpg" border="0" width="55" height="55"/></a></td>
+								<td class="right_td" style="padding-right: 4px"><a href="article_13522.php" class="redtitle">matisyahu</a>
+									<br><a href="article_13522.php"  class="grey_italic">live at<br>stubb\'s</a>
+								</td>
+							</tr>							<tr>
+								<td class="right_td"><a href="article_13520.php" ><img src="../images/albumThumb_3301_papercuts.jpg" border="0" width="55" height="55"/></a></td>
+								<td class="right_td" style="padding-right: 4px"><a href="article_13520.php" class="redtitle">solstice coil</a>
+									<br><a href="article_13520.php"  class="grey_italic">a<br>prescription<br>for paper<br>cuts</a>
+								</td>
+							</tr>							<tr>
+								<td class="right_td"><a href="article_13517.php" ><img src="../images/albumThumb_3300_colescorner.jpg" border="0" width="55" height="55"/></a></td>
+								<td class="right_td" style="padding-right: 4px"><a href="article_13517.php" class="redtitle">richard<br>hawley</a>
+									<br><a href="article_13517.php"  class="grey_italic">cole\'s<br>corner</a>
+								</td>
+							</tr>							<tr>
+								<td class="right_td"><a href="article_13516.php" ><img src="../images/albumThumb_3299_alimut.jpg" border="0" width="55" height="55"/></a></td>
+								<td class="right_td" style="padding-right: 4px"><a href="article_13516.php" class="redtitle">סמרטוט<br>כחול-לבן</a>
+									<br><a href="article_13516.php"  class="grey_italic">אלימות<br>ספונטנית</a>
+								</td>
+							</tr>						</table>
+					</td>
+					<td align="center" class="header">
+						תצוגת הודעה
+					</td>
+				</tr>
+				<tr>
+					<td align="right" style="padding-right:25px" valign="top" >
+					<!-- start forum -->
+					  <table width="100%">
+					  <tr><td>
+							<table width="90%" align="right" bgcolor="white" cellpadding="0" cellspacing="0">
+								<tr>
+									<Td colspan="100%" align="right">
+										<span class="grayrow">כללי</span>&nbsp;&gt;&gt;&nbsp;
+										<a href="forumkick.php?id=4 " class="linkToForum">הופדעות</a>
+									</Td>
+								</tr>
+								<Tr>
+									<Td style="background-color: #e2e2e2;">
+										<a href="forumnewpost.php?parent=3289&forum=4 " class="onePostUpLink">תגובה להודעה</a>
+									</Td>
+									<td align="left" style="background-color: #e2e2e2;" colspan="2">
+										<a href="forumkick.php?id=4 " class="onePostUpLink">ל-הופדעות</a>
+									</td>
+								</Tr>
+																<tr>
+									<td colspan="100%"  style="padding-top:10px">
+									<span class="postHeaderInside">נושא:מיכה שיטרית עם מיקי הררי > רביעי, Mitch - ראשון לציון</span><Br><span dir="rtl"><span class="postHeaderInsideSmall" dir="rtl">מאת: lali puna&nbsp;&nbsp;&nbsp;</span><span style="font-size:12px; font-weight:normal;" dir="rtl">(15:28 19/12/2005)</span></span><br><Br><span class="forumtagline">רביעי ב- 22:00,  Mitch - ראשון לציון <br />
+לזרוב 33, א.ת. ראשל"צ<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3336&forum=4">שלח תגובה</a>&nbsp;</td></tr></table><br><br>									</td>
+								</tr>
+								<tr>
+									<td class="postsUpHeader">
+										<a href="forumnewpost.php?parent=0&forum=4" class="forumRed"></a><img src="../images/forum/NM.jpg" border="0"></a>
+									</td>
+									<td></td>
+									<td class="postsUpHeader" align="left">
+										<a href="forumindex.php" class="forumRed"><img src="../images/forum/forumlist.jpg" border="0"></a>
+									</td>
+								</tr>
+								<!-- start forum posts -->
+								<tr>
+									<td colspan="100%"  height="1000px" id="kuku">
+									<div>
+										<table width="100%">
+											<tr>
+												<td style="background-color: #661626;" width="60%" align="center">
+													<strong><font size="2" color="#FFFFFF" face="Verdana, Arial, Helvetica, sans-serif">נושא</font></strong>
+													
+												</td>
+												<td style="background-color: #661626;" width="20%" align="center">
+													<strong><font size="2" color="#FFFFFF" face="Verdana, Arial, Helvetica, sans-serif">מחבר</font></strong>
+													
+												</td>
+												<td style="background-color: #661626;" width="20%" align="center">
+													<strong><font size="2" color="#FFFFFF" face="Verdana, Arial, Helvetica, sans-serif">תאריך</font></strong>
+									
+												</td>						
+											</tr>
+										<tr><td style="background-color: #f4f4f4; padding-right:1px">&nbsp;&nbsp;<img src="../images/forum/errow1.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3289" class="postheader"><FONT color=darkblue>18-24/12</FONT></a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:jko" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">13:55 15/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3289 style="display:none; padding-right:15px;"><br>הופעות בתאריכים הנ"ל<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3289&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:24px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3290" class="postheader"><FONT color=blue>יום ראשון 18/12 ~עצור~</FONT></a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:  l" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">13:57 15/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3290 style="display:none; padding-right:15px;"><br>הופעות בתאריך הנ"ל.<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3290&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3302" class="postheader">הקוסקים בהופעה > ראשון ב- 21:00 , סינדרום - ירושלים</a></td><td class="postuserManager" align="center" style="background-color: #f4f4f4;">lali puna</td><td class="postdate" align="center" style="background-color: #f4f4f4;">12:04 16/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3302 style="display:none; padding-right:15px;"><br>הקוסקים הם למעשה יוצאי קרח 9 ,ללא נעם רותם ואת  עמדת הסולן מאייש אוהד קוסקי. 
+ראשון, סינדרום - ירושלים 
+הלל 18, ירושלים<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3302&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3303" class="postheader">ישראלים - פעולה - סקס > יום א' ב- 23:00 , אברקסס ת"א</a></td><td class="postuserManager" align="center" style="background-color: #f4f4f4;">lali puna</td><td class="postdate" align="center" style="background-color: #f4f4f4;">12:07 16/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3303 style="display:none; padding-right:15px;"><br>מאור כהן, תום מוכיח, יובל קיינר, תמיר שקולניק
+על במה אחת הערב באברקסס. הכניסה חופשית!!!
+
+
+ראשון ב- 23:00,   אברקסס - ת"א 
+לילנבלום 40, ת"א
+03-5104435<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3303&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3304" class="postheader">AMALEK & SIX APPEAL  > יום א' ב- 22:00,  הפטיפון</a></td><td class="postuserManager" align="center" style="background-color: #f4f4f4;">lali puna</td><td class="postdate" align="center" style="background-color: #f4f4f4;">12:08 16/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3304 style="display:none; padding-right:15px;"><br>ערב פאנק רוק 
+ראשון, פטיפון - ת"א 
+יצחק שדה 32, ת"א
+054-4646881<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3304&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:24px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3291" class="postheader"><FONT color=blue>יום שני  19/12 ~עצור~</FONT></a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:לך" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">13:59 15/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3291 style="display:none; padding-right:15px;"><br>הופעות בתאריך הנ"ל.<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3291&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3298" class="postheader">יהודה לדג'לי ואלי בריקמן בסינדרום - ירושלים</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:ledgley@gmail.com" class="postuserEmail">smokingcat</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">18:06 15/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3298 style="display:none; padding-right:15px;"><br>יהודה לדג'לי ואלי בריקמן יופיעו ביום שני, 19/12/05 בשעה 22:00
+בסינדרום, הילל 18, ירושלים
+פרטים נוספים ושירים להורדה באתר:
+http://ledgley.com<br><br><span class="postextra">קישורים נוספים</span><br><a href="http://ledgley.com" class="postlinks">יהודה לדג'לי<a><br><a href="" class="postlinks"><a><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3298&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3307" class="postheader">מאור כהן  & THE SANDS  - שני ב- 22:00 , גולד סטאר זאפה</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">12:38 17/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3307 style="display:none; padding-right:15px;"><br>שירים משנות ה- 40, ה- 50 וה- 60 בסגנון הג'אז, הסווינג והצ'ה צ'ה . 
+ביניהם שירים של פרנק סינטרה , דין מרטין , בינג קרוסבי ועוד.
+בין הלהיטים שיבוצעו בהופעה: 
+,ALL THE WAY, SWAY,I GOT A WOMAN,AMOURE,LADY IS A TRAMP THE 
+FLY ME TO THE MOON,CHEEK TO CHEEK ועוד. 
+
+גולדסטאר זאפה - מגדלי זיו, רמת החייל.<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3307&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3308" class="postheader">ערב מחווה ללאונרד כהן  > שני ב- 20:30 , מרתף 10 - חיפה</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">12:39 17/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3308 style="display:none; padding-right:15px;"><br>הערב במרתף יכלול הרצאה בשילוב קטעי וידאו והשמעה של שיריו ויוגש ע"י יוסי מרקוביץ'.
+
+שני, מרתף 10 - ירושלים 23, הדר, חיפה
+04-8240762<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3308&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3309" class="postheader">המהפכה בהופעה! שני ב- 21:30 , קולטורה ת"א</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">12:41 17/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3309 style="display:none; padding-right:15px;"><br>אורחת - אורלי פרל
+
+
+שני, קולטורה - הרצל 154, ת"א<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3309&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3310" class="postheader">גיא סבג בהופעה! שני ב- 22:00 , בארבי ת"א</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">12:43 17/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3310 style="display:none; padding-right:15px;"><br>גיא סבג יוצא במופע עם שירי אלבום הבכורה שייצא בקרוב
+
+שירה: גיא סבג
+גיטרות ומפוחית : נתן סלומון(אח של...)
+בס: שי חלמיש
+גיטרה אקוסטית, חצוצרה ושירות : אוריה גזית
+קלידים: דוד עדה
+גיטרה אקוסטית ושירה : לי טריפון
+
+שני ב- 22:00 , בארבי ת"א - קיבוץ גלויות 52 ת"א<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3310&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:24px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3292" class="postheader"><FONT color=blue>יום  שלישי  20/12 ~עצור~</FONT></a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:ל" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">14:00 15/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3292 style="display:none; padding-right:15px;"><br>הופעות בתאריך הנ"ל.<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3292&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3306" class="postheader">יסמין אבן בהופעה  > שלישי ב- 22:00 , לימה לימה</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">10:43 17/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3306 style="display:none; padding-right:15px;"><br>מארחת את סיון שביט 
+יום שלישי 20/12 ב- 22:00 
+כניסה:10 ש"ח
+
+לימה לימה - לילינבלום 40 ת"א<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3306&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3311" class="postheader">סדנת אומן  של אבי בללי > שלישי ב- 20:00 , MUZIK ת"א</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">12:46 17/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3311 style="display:none; padding-right:15px;"><br>הכניסה חופשית אך מספר המקומות מוגבל מאוד – יש להזמין מקומות מראש בטלפון: 03-6961011
+
+שלישי, MUZIK - ת"א 
+בן שמן 4, ת"א
+03-6961011<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3311&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3315" class="postheader">אסף ארליך - הופעה  בארבי ת"א 22:00 &nbsp;[[ל"ת]]</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;">alibaba2</td><td class="postdate" align="center" style="background-color: #f4f4f4;">22:04 17/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3315 style="display:none; padding-right:15px;"><br><br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3315&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3316" class="postheader">THE FLYING BABY  > שלישי ב- 21:00 , סינדרום י-ם</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">01:40 18/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3316 style="display:none; padding-right:15px;"><br>שלישי, סינדרום - הלל 18, ירושלים<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3316&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3317" class="postheader">לאה שבת בהופעה!  שלישי, דאג & טוני - נתניה</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">01:41 18/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3317 style="display:none; padding-right:15px;"><br>שלישי ב- 22:00.
+דאג & טוני - גד מכנס 19, נתניה
+054-7486464<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3317&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3318" class="postheader">LIVE RADIO  - ישראלים - פעולה - סקס > שלישי ב- 22:00 , קולטורה</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">01:45 18/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3318 style="display:none; padding-right:15px;"><br>שדרני תחנת הרדיו 88fm רוני ורטהיימר ואבנר גורלי פוצחים בליין מוזיקלי המאפיין את הקו  המוזיקלי הייחודי להם.
+
+בהלך הערב יתקלטו רוני ואבנר ויארחו בכל ערב את ההרכבים האיכותיים והבולטים היום בתעשיית המוזיקה.
+
+
+
+את אות הפתיחה לליין תיתן להקת ישראלים - פעולה - סקס:
+תום מוכיח, מאור כהן
+תמיר שקולניק, יובל קיינר
+
+שלישי, קולטורה - ת"א 
+הרצל 154, ת"א<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3318&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3319" class="postheader">זאב טנא בהופעה!   שלישי, תיאטרון תמונע</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">01:47 18/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3319 style="display:none; padding-right:15px;"><br>הופעה חגיגית לרגל צאת האלבום החדש "הרוב חיי" שחלקים ממנו הוקלטו בהופעות בתיאטרון תמונע.
+
+בהשתתפות הרכב המקור: ישראל נחום - תופים, אמיר זוסקוביץ - גיטרות, ערן זילברברג - בס, יותם שכטר - קלידים, ואורחים נוספים
+
+שלישי ב- 22:00,  תיאטרון תמונע 
+רח' שונצינו 8 תל אביב
+03-5629462<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3319&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3335" class="postheader">סיגל והמולאקולות במופע סול, פאנק ורוק > שלישי בהייניקן הבימה</a></td><td class="postuserManager" align="center" style="background-color: #f4f4f4;">lali puna</td><td class="postdate" align="center" style="background-color: #f4f4f4;">15:27 19/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3335 style="display:none; padding-right:15px;"><br>משתתפים:
+סיגל לייבוביץ', יוני ישראל, רמית סולימנוב
+וגיא דגן - שירה
+עדי הלל - גיטרה חשמלית
+תומר מאש - גיטרה בס
+עידן גרין - קלידים
+ישראל חדד - תופים 
+שלישי ב- 22:00  הייניקן הבימה קלאב - ת"א 
+תרס"ט 2, ת"א
+03-5282174<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3335&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:24px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3293" class="postheader"><FONT color=blue>יום רביעי  21/12 ~עצור~</FONT></a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:ץ." class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">14:01 15/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3293 style="display:none; padding-right:15px;"><br>הופעות בתאריך הנ"ל<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3293&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3300" class="postheader">גוטל VS פנאן - סקס סביח וDVD  בבארבי ת"א~עשב~</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;">קבוצת גוטל בוטל</td><td class="postdate" align="center" style="background-color: #f4f4f4;">01:00 16/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3300 style="display:none; padding-right:15px;"><br>~עשב~
+בארבי ת"א יום ד' 21:00
+
+מה זה מה זה מה זה מה זה?!
+
+זה אופרות רוק!!!
+
+כמו אופרה אבל ברוק!
+
+כן!
+
+
+~עצור~שני המופעים בערב אחד שעולה כמו קופסת מלבורו ומצית פושט~עצור~
+
+הנחות באתר (שברנו את המונופול, שברנו את האגן)
+נשמח אם תבואו
+יש ים כוסיות
+וריח של סקס, סביח ורוק'נרול באויר!
+
+וכן,
+משתפים את הקהל,
+למה?
+ככה.
+
+נשיקות לתנוכי אוזניכם
+
+הקבוצה~שטןסטלן~<br><br><span class="postextra">קישורים נוספים</span><br><a href="http://www.gotelbotel.com" class="postlinks">אתר הקבוצה<a><br><a href="http://gotelbotel.com/Download/GTB_0510_barbi.wmv" class="postlinks">טריילר <a><br><a href="" class="postlinks"><a><br><span class="postextra">קובץ מצורף</span><br><a href="../forum_user_files/1134687640dvdweb.jpg" class="postlinks" target="_blank">1134687640dvdweb.jpg<a><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3300&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:48px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3331" class="postheader">הגרלת כרטיסים ליום ד' גוטלVSפנאן בבארבי</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;">קבוצת גוטל בוטל</td><td class="postdate" align="center" style="background-color: #f4f4f4;">22:53 18/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3331 style="display:none; padding-right:15px;"><br>ההגרלה מתקיימת בפורום שלנו בקישור למטה<br><br><span class="postextra">קישורים נוספים</span><br><a href="http://www.tapuz.co.il/Communa/ViewmsgCommuna.asp?Communaid=13520&msgid=7671844" class="postlinks">הגרלה כאן<a><br><a href="" class="postlinks"><a><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3331&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3322" class="postheader">שי נובלמן בהופעה!  רביעי ב- 22:00  קיוג'ה - כפר ויתקין</a></td><td class="postuserManager" align="center" style="background-color: #f4f4f4;">lali puna</td><td class="postdate" align="center" style="background-color: #f4f4f4;">16:13 18/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3322 style="display:none; padding-right:15px;"><br>רביעי ב- 22:00  קיוג'ה - כפר ויתקין 
+כפר ויתקין
+09-8988808<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3322&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3323" class="postheader">קובי רכט במופע חדש >  רביעי ב- 22:00 מבצר שוני בנימינה</a></td><td class="postuserManager" align="center" style="background-color: #f4f4f4;">lali puna</td><td class="postdate" align="center" style="background-color: #f4f4f4;">16:14 18/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3323 style="display:none; padding-right:15px;"><br>קובי רכט בהופעה חדשה ”כמו שזה בא” עם שירים מכל התקופות ומאלבומו האחרון ה ”רגע הנכון” .
+
+יהל דורון : גיטרה חשמלית
+גולן אלון : תופים
+יהונתן דורון : גיטרה אקוסטית
+כפיר רייכמן : גיטרה בס
+
+רביעי, מבצר שוני בנימינה 
+פארק קק"ל ע"ש ז'בוטינסקי, בין בנימינה לזכרון יעקב 
+04-6388760<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3323&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3324" class="postheader">BED TIME  STORY    ברוק פסיכדלי >   רביעי, הייניקן הבימה קלאב -</a></td><td class="postuserManager" align="center" style="background-color: #f4f4f4;">lali puna</td><td class="postdate" align="center" style="background-color: #f4f4f4;">16:16 18/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3324 style="display:none; padding-right:15px;"><br>רביעי ב- 22:30  הייניקן הבימה קלאב - ת"א 
+תרס"ט 2, ת"א
+03-5282174<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3324&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3325" class="postheader">מאיר בנאי בהופעה >  רביעי, אלפנט פאב - קריית חיים</a></td><td class="postuserManager" align="center" style="background-color: #f4f4f4;">lali puna</td><td class="postdate" align="center" style="background-color: #f4f4f4;">16:18 18/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3325 style="display:none; padding-right:15px;"><br>על הבמה: מאיר בנאי - שירה וגיטרה, אסי איילון - גיטרה חשמלית, אור ברקת - גיטרה בס, אלון יופה- תופים, דוד עדה - קלידים.
+
+רביעי ב- 21:00,  אלפנט פאב - קריית חיים 
+האיצטדיון 4 קרית חיים 
+04-8492542<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3325&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3326" class="postheader">נקמת הטרקטור  >  רביעי ב- 22:00 צ'יקה - באר שבע</a></td><td class="postuserManager" align="center" style="background-color: #f4f4f4;">lali puna</td><td class="postdate" align="center" style="background-color: #f4f4f4;">16:19 18/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3326 style="display:none; padding-right:15px;"><br>רביעי, צ'יקה - באר שבע 
+הסדנא 4, באר שבע<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3326&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3327" class="postheader">אהוד בנאי בהופעה!  רביעי ב- 22:00  תיאטרון תמונע</a></td><td class="postuserManager" align="center" style="background-color: #f4f4f4;">lali puna</td><td class="postdate" align="center" style="background-color: #f4f4f4;">16:21 18/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3327 style="display:none; padding-right:15px;"><br>מופע פותח: ערן רייס 
+
+אהוד בנאי  מבצע מבחר שירים מכל אלבומיו עם גיטרה ומפוחית. 
+רביעי, תיאטרון תמונע 
+רח' שונצינו 8 תל<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3327&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3336" class="postheaderSelect">מיכה שיטרית עם מיקי הררי > רביעי, Mitch - ראשון לציון</a></td><td class="postuserManager" align="center" style="background-color: #f4f4f4;">lali puna</td><td class="postdate" align="center" style="background-color: #f4f4f4;">15:28 19/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3336 style="display:none; padding-right:15px;"><br>רביעי ב- 22:00,  Mitch - ראשון לציון 
+לזרוב 33, א.ת. ראשל"צ<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3336&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3337" class="postheader">שפעק בהופעה >  רביעי, ב- 22:00 , בלום בר - ת"א</a></td><td class="postuserManager" align="center" style="background-color: #f4f4f4;">lali puna</td><td class="postdate" align="center" style="background-color: #f4f4f4;">15:30 19/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3337 style="display:none; padding-right:15px;"><br>pאנק רוק 
+
+רביעי, בלום בר - ת"א 
+קינג ג'ורג' 2, תל אביב<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3337&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3353" class="postheader">ענת דמון ואנשי פרויקט Indie.il בקול הקמפוס. רביעי 18:00 ~גיטרה~</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:orly@106fm.co.il" class="postuserEmail">אור לגויים</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">00:36 21/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3353 style="display:none; padding-right:15px;"><br>השבוע באור לגויים, תוכנית המוקדשת למוזיקה ישראלית באנגלית, נארח באולפן את אנשי פרוייקט `אינדי IL` ואת היוצרת ענת דמון, שתתן סשן Live באולפן, לכבוד צאת אלבום האוסף Stereotip. 
+
+``אינדי IL`` הוא מיזם חדש שקם במטרה לחשוף ולמכור מוזיקה של יוצרים עצמאיים, בצורה ישירה מהאמן לצרכן, ללא התערבות חברות התקליטים. במהלך חודש דצמבר יצא אלבום האוסף הראשון מבית אינדי – Stereotip. השירים באוסף זה נבחרו מהאלבומים אשר הופצו במסגרת שלושת הליינים הראשונים של אינדי. האוסף מציג פסיפס עדכני של היצירתיות אשר ניתן למצוא במוזיקה העצמאית בישראל. 
+
+
+אור לגויים: יום רביעי בשעה 18:00 ב<a href="http://www.106fm.co.il" class="postlinks">קול הקמפוס<a>: 106fm בת"א / ערוץ 71 בלווין / דרך הרשת.
+
+כולכם מוזמנים להאזין.<br><br><span class="postextra">קישורים נוספים</span><br><a href="" class="postlinks"><a><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3353&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:24px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3294" class="postheader"><FONT color=blue>יום חמישי  22/12 ~עצור~</FONT></a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:ת" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">14:02 15/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3294 style="display:none; padding-right:15px;"><br>הופעות בתאריך הנ"ל.<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3294&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3312" class="postheader">טרנטינה, אינדי רוק> חמישי ב-21:00, דילה י-ם</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:reddress000@yahoo.com" class="postuserEmail">עדי סברן</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">13:26 17/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3312 style="display:none; padding-right:15px;"><br>'טרנטינה', להקה בת שנה שסוף סוף פורצת לבמה עם רוק ישראלי עצמאי ומשובח, תופיע בדילה (רח' שלומציון המלכה 4) שבירושלים ביום חמישי, 22.12
+21:00
+10 ש"ח<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3312&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3321" class="postheader">אבסטרקט live</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:idan@abstract-band.co.il" class="postuserEmail">idan26</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">08:53 18/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3321 style="display:none; padding-right:15px;"><br>יום חמישי ה22/12/05 בשעה 23:00 אבסטרקט חוזרים לעין גב 
+לתת בראש במופע רוק בועט ולא מתפשר לצד מלודיות רוק נוגות.
+נשמח לראותכם
+הכניסה חופשית
+
+ היום
+http://music.abstract-band.co.il/<br><br><span class="postextra">קישורים נוספים</span><br><a href="http://abstract-band.co.il  " class="postlinks">אתר הלהקה<a><br><a href="" class="postlinks"><a><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3321&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:48px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3361" class="postheader">ההופעה נדחתה איתכם הסליחה &nbsp;[[ל"ת]]</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:idan@abstract-band.co.il" class="postuserEmail">idan26</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">15:15 22/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3361 style="display:none; padding-right:15px;"><br><br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3361&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3328" class="postheader">מוקי  "עוקף מלמעלה"  >  חמישי, זאפה - ת"א</a></td><td class="postuserManager" align="center" style="background-color: #f4f4f4;">lali puna</td><td class="postdate" align="center" style="background-color: #f4f4f4;">16:22 18/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3328 style="display:none; padding-right:15px;"><br>מוקי - שירה
+פילוני – גיטרות, תכנותים והפקה מוזיקלית
+תמיר ברזילאי – תופים
+פלומפי – גיטרה
+פרוסט – בס
+פרסון - קלידים
+מרי – קולות
+
+
+
+חמישי ב- 22:00  זאפה - ת"א 
+ראול וולנברג 24, מגדלי זיו, רמת החייל ת"א
+03-6499550<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3328&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3329" class="postheader">לוס כפרוס & Hood Ska Explosive  > חמישי ב- 22:00 ג'ה-פן - ת"א</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">22:34 18/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3329 style="display:none; padding-right:15px;"><br>ערב שכולו על טהרת הצליל הג'מאייקני הראשוני המקורי, צליל ששורשיו מגיעים לקינגסטון של שנות ה-50.
+
+קרבות מוסיקליים של:
+
+לוס כפרוס 
+סקא-גל שלישי, סגנון משולב של סקא, ראגא ודאב הופעה חיה עתירת וייבים שתעיף את הטוסיק במהירות האור ותרקיד את הרגליים ללא שליטה!
+
+וכן Hood-Ska Explosive!
+חברים בהרכב:
+TOBAK – פרברים רפיוג'יז/SxFxTxC - באס
+עידו בלאושטיין – חלווה סייטן וייבז/מידנייט פיקוקס - תופים
+גבי ארליך – שירה
+אייל לזרוביץ' - קלידים
+אייל דיין - חשמלית
+אלון גדול האמיתי – סקסופון
+יואס אלקיים – פרקשן
+יותם טרוים - חצוצרה
+
+חמישי, ג'ה-פן - ת"א 
+רח' קומפורט 13-15, פלורנטין , תל אביב<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3329&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3330" class="postheader">בית המוסיקה חוגג 5 שנים ! חמישי החל מ- 20:30</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">22:36 18/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3330 style="display:none; padding-right:15px;"><br>הופעות שבועיות חופשיות. לרגל האירוע, יתקיים מרתון לילי
+רב-משתתפים החל מהשעה 20:30.
+ משתתפי האירוע כוללים את אמני
+ "Music Mouse Records", ואמנים אחרים, שלכולם יש רקורד של הופעות מרגשות בבית המוזיקה. במרתון יטלו חלק: 
+
+דויד פרץ,
+תמר אייזנמן, 
+יהודה לדג'לי ואלי בריקמן (The Smoking Cat),
+Visiting Hours - נדב זילברשטיין ושלי מהרי
+The Pit That Became A Tower
+עמרי לוי ואורָן זילברשטיין
+שלי שפר ויניב כהן
+רועי חן
+אריאל גל
+תני קלפסדל (Weird Chicken) 
+שבא דגו
+(Geffen Bee (Rasta Woman
+שני קדר עם דויד בלאו (אד)
+
+עורכי, מפיקי ומגישי המרתון, אנשי הלייבל, בנימין אסתרליס (Morphlexis) ויעד ון-לייבן.
+
+כמו תמיד, גם הפעם, הכניסה חופשית לגמרי.
+
+
+
+חמישי, בית המוסיקה - ירושלים 
+קרן היסוד 25, ירושלים<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3330&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:48px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3332" class="postheader">והפלאייר המופלא של שני קדר</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;">בנימין א</td><td class="postdate" align="center" style="background-color: #f4f4f4;">23:25 18/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3332 style="display:none; padding-right:15px;"><br><br><br><span class="postextra">קובץ מצורף</span><br><a href="../forum_user_files/1134941104netflyer_new.jpg" class="postlinks" target="_blank">1134941104netflyer_new.jpg<a><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3332&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3339" class="postheader">דיגיטל מי LIVE  > חמישי ב- 22:00 , אוגנדה, י-ם</a></td><td class="postuserManager" align="center" style="background-color: #f4f4f4;">lali puna</td><td class="postdate" align="center" style="background-color: #f4f4f4;">15:35 19/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3339 style="display:none; padding-right:15px;"><br>יום חמישי ה 22.12   - דיגיטל_מי  המשוגע בלייב - 
+החל מ 22:00
+אוגנדה - אריסטובולוס 4,  י-ם<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3339&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:48px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3356" class="postheader">גע גע</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;">h2s</td><td class="postdate" align="center" style="background-color: #f4f4f4;">11:48 21/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3356 style="display:none; padding-right:15px;"><br><br><br><span class="postextra">קובץ מצורף</span><br><a href="../forum_user_files/1135158516051222 cop.JPG" class="postlinks" target="_blank">1135158516051222 cop.JPG<a><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3356&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3347" class="postheader">3 קרנות ופנדל, מוזה > חמישי ב- 22:00 פטיפון</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">00:05 21/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3347 style="display:none; padding-right:15px;"><br>רוק 
+חמישי, פטיפון - ת"א 
+יצחק שדה 32, ת"א
+054-4646881<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3347&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3348" class="postheader">16 POLY  > חמישי, בלום בר - ת"א</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">00:07 21/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3348 style="display:none; padding-right:15px;"><br>פאוור פופ באנגלית
+הופעה אקוסטית
+
+
+
+
+
+חמישי ב- 22:00,  בלום בר - ת"א 
+קינג ג'ורג' 2, תל אביב<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3348&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3349" class="postheader">אריק ברמן בהופעה! חמישי ב- 22:00, תמונע</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">00:08 21/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3349 style="display:none; padding-right:15px;"><br>הופעה חגיגית לרגל צאת אלבום הבכורה בהפקתו המוסיקלית של משה לוי.
+אודי קראוס- תופים, אייל הלר- גיטרה ופסנתר, דקל טוביה- באס, אבנר קלמר- כינור, מאיה בליזצמן- צ'לו
+
+חמישי, תיאטרון תמונע 
+רח' שונצינו 8 תל אביב
+03-5629462<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3349&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:24px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3295" class="postheader"><FONT color=blue>יום שישי  23/12 ~עצור~</FONT></a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:ל" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">14:03 15/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3295 style="display:none; padding-right:15px;"><br>הופעות בתאריך הנ"ל.<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3295&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3313" class="postheader">יונתן אבישי (TWL )  >  שישי ב- 22:00,  מבצר שוני בנימינה</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">19:48 17/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3313 style="display:none; padding-right:15px;"><br>יונתן אבישי מנגן יצירות מקוריות וג’אז בעיבודים מגוונים המושפעים מסגנונות רבים מרחבי העולם.
+
+יונתן אבישי - פסנתר ושירה
+
+
+שישי ב- 22:00,  מבצר שוני בנימינה 
+פארק קק"ל ע"ש ז'בוטינסקי, בין בנימינה לזכרון יעקב 
+04-6388760<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3313&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3314" class="postheader">visiting hours live</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;">nadavz1</td><td class="postdate" align="center" style="background-color: #f4f4f4;">20:37 17/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3314 style="display:none; padding-right:15px;"><br>הלו הלו
+
+בשעה טובה (15:00) אנחנו חוזרים להופיע בתל אביב..
+הפעם בבית קפה "מרסנד", בן יהודה פינת פרישמן.
+
+יהיה כיף
+
+נדב ושלי :)<br><br><span class="postextra">קישורים נוספים</span><br><a href="http://www.visiting-hours.com" class="postlinks">visiting hours<a><br><a href="" class="postlinks"><a><br><span class="postextra">קובץ מצורף</span><br><a href="../forum_user_files/1134844634mersand2.jpg" class="postlinks" target="_blank">1134844634mersand2.jpg<a><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3314&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3320" class="postheader">שי נובלמן מארח את רם אוריון  > שישי, הייניקן הבימה קלאב - ת"א</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">01:49 18/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3320 style="display:none; padding-right:15px;"><br>שישי ב- 22:30 
+הייניקן הבימה קלאב - ת"א 
+תרס"ט 2, ת"א
+03-5282174<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3320&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3338" class="postheader">זבוב עם גרוב > שישי ב- 15:00 , בלום בר</a></td><td class="postuserManager" align="center" style="background-color: #f4f4f4;">lali puna</td><td class="postdate" align="center" style="background-color: #f4f4f4;">15:32 19/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3338 style="display:none; padding-right:15px;"><br>שישי, בלום בר - ת"א 
+קינג ג'ורג' 2, תל אביב<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3338&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3340" class="postheader">יום שישי בצהריים החל מ 13:00 - צלפי ציון בהופעה > אוגנדה, י-ם</a></td><td class="postuserManager" align="center" style="background-color: #f4f4f4;">lali puna</td><td class="postdate" align="center" style="background-color: #f4f4f4;">15:37 19/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3340 style="display:none; padding-right:15px;"><br>יום שישי בצהריים ה 23.12 החל מ 13:00 - צלפי ציון בהופעה , אחכ תקלוט של בלונדי.
+אוגנדה - אריסטובולוס 4 י-ם<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3340&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3350" class="postheader">חמי רודנר בהופעה! שישי ב- 22:00 , מופה פאב - חצבה</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">00:10 21/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3350 style="display:none; padding-right:15px;"><br>שישי, מופה פאב - חצבה 
+מושב חצבה
+0546362718<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3350&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3359" class="postheader">יהודית רביץ בהופעה על שפת הכנרת...</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">01:15 22/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3359 style="display:none; padding-right:15px;"><br>עיבודים חדשים למיטב השירים
+
+על הבמה: אלון פרימן-קלידים, פיטר רוט-בס, עמית יצחק-גיטרות, רן שימעוני-תופים
+
+שישי ב-22:00, בית גבריאל 
+על שפת הכנרת<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3359&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3360" class="postheader">FUNK N'  STEIN  > שישי בצוללת הצהובה</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">01:17 22/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3360 style="display:none; padding-right:15px;"><br>במופע לקראת צאת אלבום הבכורה!
+מארחים את : שאנן סטרייט (הדג נחש) ותמר אייזנמן
+
+שישי ב- 22:00, הצוללת הצהובה - ירושלים 
+הרכבים 13, ירושלים
+02-5704646<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3360&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3363" class="postheader">אוהד חיטמן בהופעה! שישי ב- 22:00, תיאטרון תמונע</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">03:54 23/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3363 style="display:none; padding-right:15px;"><br>במופע אקוסטי ואינטימי משיריו.
+אוהד חיטמן-שירה וקלידים, אייל הלר- גיטרות וקולות, סלעית להב- כלי נשיפה, אקורדיון וקולות
+אמיר פינטו- כלי הקשה וקולות
+
+שישי, תיאטרון תמונע 
+רח' שונצינו 8 תל אביב
+03-5629462<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3363&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3364" class="postheader">רביעיית דן כהן > שישי ב- 22:00, מרתף 10 חיפה</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">03:57 23/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3364 style="display:none; padding-right:15px;"><br>בהופעה ינתן דגש לחומר מקורי של חברי ההרכב:
+קטעים מהדיסק שלהם "Figments" וקטעים חדשים. כמו כן, יבוצעו סטנדארטים בעיבודים של ההרכב.
+
+דן כהן – פסנתר
+אודי קז'מרסקי – קונטרבס
+דרור בר ישראל – סקסופונים
+דני בנדיקט – תופים
+
+שישי, מרתף 10 - חיפה 
+ירושלים 23, הדר, חיפה
+04-8240762<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3364&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:24px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3296" class="postheader"><FONT color=blue>יום שבת  24/12 ~עצור~</FONT></a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:ל" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">14:05 15/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3296 style="display:none; padding-right:15px;"><br>הופעות בתאריך הנ"ל.<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3296&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3297" class="postheader">Noise Mass 2005</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;">roughage</td><td class="postdate" align="center" style="background-color: #f4f4f4;">16:11 15/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3297 style="display:none; padding-right:15px;"><br>Topheth Prophet & The Eastern Front present: 
+
+NoiseMass 2005 
+
+Roughage 
+Seventeen Migs Of Spring 
+Wreck & Drool VS. Drone Lebanon 
+Crossfishes 
+
+Roughage הוא הפרויקט של Zev Asher, קולנוען ויוצר מוזיקה, יליד מונטריאול. 
+הפרויקטים המוזיקליים של אשר נעים בין drone-אמביינטי מינימליסטי לבין נויז אלים ורועש - אלקטרוני ואנלוגי כאחד. הוא הופיע עם השמות הגדולים ביותר בתחום הנויז והמוזיקה האקספרימנטלית והקליט מספר אלבומים עם פרויקטים והרכבים מגוונים. 
+הוא שיתף פעולה עם מארק ספייביי מהרכב האמביינט התעשייתי החלוצי zoviet france ועם ענקי הנויז היפנים merzbow ו-masonna בהרכב משותף הנושא את השם האלגנטי Flying Testicle ובנוסף הקליט אלבום תחת השם The Sleazy Listeners יחד עם לאסה מרהאוג מ Jazzkammer . 
+תחת הפרויקט הנוכחי שלו Roughage הוא שיתף פעולה עם אגדות בתחום כמו K.K Null ,יאממוטו סאיצ'י מה-Bordomes, נאקאג'ימה אקיפומי מ- Aube ומאיוקו הינו, כוכבת הפורנו הפטישיסטי וחברת ההרכב C.C.C.C. 
+
+Vortex, בן אביגדור 4, ת"א 
+24.12.05 
+20:30 
+30 ש"ח<br><br><span class="postextra">קובץ מצורף</span><br><a href="../forum_user_files/11346558841134471699front.jpg" class="postlinks" target="_blank">11346558841134471699front.jpg<a><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3297&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3333" class="postheader">אורן זילברשטיין מארח ב Roooots</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;">F1ReMaN</td><td class="postdate" align="center" style="background-color: #f4f4f4;">23:43 18/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3333 style="display:none; padding-right:15px;"><br>יום שבת
+רוטס
+תל אביב
+22:30
+אורן זילברשטיין בהופעה אקוסטית
+
+אורחים:
+שרה
+עמרי לוי
+
+תבואו, הכניסה חופשית<br><br><span class="postextra">קישורים נוספים</span><br><a href="http://www.oranzil.com" class="postlinks">דוט קום<a><br><a href="" class="postlinks"><a><br><span class="postextra">קובץ מצורף</span><br><a href="../forum_user_files/1134942215oran1.jpg" class="postlinks" target="_blank">1134942215oran1.jpg<a><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3333&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3346" class="postheader">אסף אמדורסקי, שלומי שבן , נעם רותם, קוואמי ועוד... הערב בבארבי!</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">18:49 20/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3346 style="display:none; padding-right:15px;"><br>מתוך הקומוניקט: 
+
+האמנים אסף אמדוסקי, שלומי שבן, קוואמי והחלבה סייטאן וויבס, יהלי סובול, 
+נועם רותם וקוסקים, נרתמו לטובת מופע חד פעמי שכל הכנסותיו קודש לפעילות החברתית של עמותת "מהפך" ועמותת "אלון", שני ארגונים חברתיים הפועלים למען צמצום פערים חברתיים וקידום זכויות חברתיות.
+
+האמנים יופיעו בערב זה בהתנדבות 
+כל אמן ישיר כ- 4 שירים מהרפרטואר האישי שלו ובנוסף, האמנים יתאחדו להרכב משותף: אסף אמדורסקי על התופים, שלומי שבן על הקלידים, נועם רותם ויהלי סובול על גיטרות ורועי הדס (מקוסקים) על גיטרה בס, ויבצעו יחדיו ארבעה שירים : אחד של אמדורסקי, אחד של יהלי, אחד של קרח 9 ואחד של שבן.
+
+המופע ייערך במועדון הבארבי בתל-אביב אשר התנדב להעמיד לרשות הארגונים את המקום.
+הארגונים "מהפך" ו"עמותת אלון":
+שני הארגונים הוקמו בשנת 1997 על ידי סטודנטים שהחליטו לקחת אחריות ולפעול למען צמצום הפערים החברתיים בישראל. 
+
+מחיר כרטיס: 60 ₪ במכירה מוקדמת 75 ₪ בערב המופע
+לרכישת כרטיסים מראש יש להתקשר ל- 09-7658408 
+או "סלון מזל" (רוסנה) בימים ראשון-חמישי, בין השעות 13:00-20:00, 03 -6297734
+
+שבת, בארבי תל-אביב 
+קיבוץ גלויות 52
+03-5188123<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3346&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3351" class="postheader">טבת סלע בהופעה!  שבת, אגנס פאב - הוד השרון</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">00:11 21/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3351 style="display:none; padding-right:15px;"><br>הסקסופוניסט טבת סלע מבצע חומר פרי עטו המשלב ג`אז ובלוז עם השפעות אפריקאיות, אתניות ועוד. 
+
+טבת סלע- סקסופון, שי מעוז - פסנתר, שי חמני - בס, מיכאל אבגיל - תופים
+ 
+שבת ב- 22:00  אגנס פאב - הוד השרון 
+בני ברית 4, הוד השרון
+09-7457317<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3351&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3352" class="postheader">רז - יה בהצגת יחיד בפטיפון > שבת ב- 22:00</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">00:13 21/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3352 style="display:none; padding-right:15px;"><br>שבת, פטיפון - ת"א 
+יצחק שדה 32, ת"א
+054-4646881<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3352&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3357" class="postheader">Ho! Ho! Ho! Hear comes Santa!</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">01:07 22/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3357 style="display:none; padding-right:15px;"><br>Ho! Ho! Ho! Hear comes Santa! 
+
+אלישב הפקות בע"מ בשיתוף הפרויקט של אייל רייכל
+גאים להציג: חומר מקורי - ג'אז אוריגינל. אייל וילנר -
+סקסופון אלט, ירון "גרין" אלישיב - סקסופון טנור
+ניתאי הרשקוביץ - פסנתר, גיא לוי - קונטרה בס
+יונתן רוזן - תופים ומצילה 
+שבת ב- 21:30, הגדה השמאלית 70 ת"א<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3357&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3358" class="postheader">אהוד בנאי במעבדה י-ם  > שבת ב- 21:00</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">01:13 22/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3358 style="display:none; padding-right:15px;"><br>מופע פותח: ערן רייס 
+יבצע מבחר שירים מכל אלבומיו עם גיטרה ומפוחית. 
+
+שבת, המעבדה - ירושלים 
+דרך חברון 28, ירושלים 
+02-6734116<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3358&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:36px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=4&idp=3289&post=3365" class="postheader">SILENSIO  בבית המוסיקה  > שבת ב- 21:00</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:lalipunail@gmail.com" class="postuserManager">lali puna</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">03:59 23/12/2005</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg3365 style="display:none; padding-right:15px;"><br>הרכב רוק ואלקטרוניקה
+
+נגנים :
+יואב אילן - קלידים, לפ-טופ ומלודיקה
+גיא שרף - באס, כינור פיני, כלי הקשה
+טליה קינן - גיטרה ושירה
+
+הכניסה חופשית !
+
+
+שבת ב- 21:00,  בית המוסיקה - ירושלים 
+קרן היסוד 25, ירושלים<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=3365&forum=4">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr>											
+										</table>
+									</div></td>
+								</tr>
+								<!-- end forum posts -->
+							</table>
+					  </td></tr></table>
+					<!-- end forum -->
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+</table>
+   <style type="text/css">
+ 	.footer { color: #777777 ; font-size: 10px; text-decoration: none; padding: 5px}
+ </style>
+ <table bgcolor="#FFFFFF" width="100%">
+	<tr>
+		<td align="center">
+			<table align="center" width="70%">
+				<tr align="center">
+					<td>
+						<a href="faq.php" class="footer"><span class="footer">מה קורה פה?</span></a>
+						<span class="footer">&nbsp;|&nbsp;</span><a href="javascript:void(0)" onClick="window.open('helpme.php', 'Help_me', 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes, width=400,height=600');" class="footer"><span class="footer">עזרה</span></a>
+						<span class="footer">&nbsp;|&nbsp;</span><a href="javascript:void(0)" onClick="window.open('policies.php', 'Help_me', 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes, width=400,height=600');" class="footer"><span class="footer">מדיניות השרת</span></a>
+						<span class="footer">&nbsp;|&nbsp;</span><a href="mailto:janitor@hasharat.co.il" class="footer"><span class="footer">כתוב לנו</span></a>
+						<span class="footer">&nbsp;|&nbsp;</span><span class="footer">site developed by me&amp;him &nbsp;[במדיניות open source למי שרוצה]</span> 
+					</td>
+				</tr>
+				<tr align="center">
+					<td>
+						<span class="footer">
+							כל הזכויות שמורות <b>hasharat.co.il</b> &copy;
+							<script language="JavaScript">
+								var NowYear
+								NowYear = new Date()
+								if (NowYear.getYear()==2000)
+									document.write("2000");
+								else
+									document.write(NowYear.getYear() + "-2000");
+							</script>
+						</span>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+</table>                                     
+</body>
+</html>
+
+

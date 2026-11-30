@@ -1,0 +1,289 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<html dir="rtl">
+<head>
+  <title>Blind Janitor - display one forum thread</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1255">
+  <link rel="stylesheet" type="text/css" href="../include/css/common.css"/>
+  <link rel="stylesheet" type="text/css" href="../include/css/forum_page.css"/>
+</head>
+<table width="100%" align="center" border="0" cellspacing="0">
+  <tr> 
+    <td style="padding:10px;" class="headerbg"><a href="index.php"><img  src="../images/logo.gif" border="0" alt="הביתה, הביתה"></a></td>
+	<td class="headerbg"> <script language="JavaScript">
+<!--
+var banners = new Array();
+var linx = new Array();
+banners[1] = "../images/banners/banner_2_tve_banner.gif";
+linx[1] = "http://www.tve.co.il";
+banners[2] = "../images/banners/banner_5_fish1.gif";
+linx[2] = "http://www.fisheye.co.il";
+banners[3] = "../images/banners/banner_6_fish5.gif";
+linx[3] = "http://www.fisheye.co.il";
+banners[4] = "../images/banners/banner_8_banner.gif";
+linx[4] = "http://hasharat.co.il";
+banners[5] = "../images/banners/banner_18_bracha_banner.jpg";
+linx[5] = "http://www.goleshet.com";
+banners[6] = "../images/banners/banner_23_The Banner [Pinned] Middle Quality.gif";
+linx[6] = "http://hasharat.co.il";
+banners[7] = "../images/banners/banner_29_freecds.gif";
+linx[7] = "http://hasharat.co.il/html/forumkick.php?id=7";
+banners[8] = "../images/banners/banner_31_mag14banner.gif";
+linx[8] = "http://hasharat.co.il/html/mag_14.php";
+banners[9] = "../images/banners/banner_28_Indie-Banner(1).gif";
+linx[9] = "http://www.indie.co.il";
+var rn1 = Math.floor(Math.random() * banners.length);
+if (rn1==0) {rn1=1;}
+//-->
+</script>
+<table align="right" class="headerbg">
+	<Tr valign="middle" class="headerbg">
+	<td style=" padding-top:15px;" valign="middle" class="headerbg">
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+		<script>
+			document.write("<a href='"+linx[rn1]+"' target='_blank'><img src='"+banners[rn1]+"' border=0 align=center width=380 height=60></a>");
+		</script>
+	</td>
+	</tr>
+</table> </td>
+	<td align="right" valign="bottom" style="padding:10px; padding-top:5px; " class="headerbg" width="40%">
+			</td>
+  </tr>
+  <tr> 
+    <td colspan="3" class="white_bold_small" style="padding:4px; padding-right:15px;  background:url('../bonemachine/menubg.gif');"> 
+      <a class="white_bold_small" href="news.php">חדשות</a> | <a class="white_bold_small" href="liveindex.php">Live</a> 
+	  | <a class="white_bold_small" href="specials.php">ספיישלים</a> | <a class="white_bold_small" href="magazine.php">מגזין</a>  
+      | <a class="white_bold_small" href="mlist_index.php">רשימת דיוור</a> | <a class="white_bold_small" href="writers.php">כותבים</a> 
+      | <a class="white_bold_small" href="style.php">ז'אנרים</a> | <a class="white_bold_small" href="labels.php">לייבלים</a> 
+	  | <a class="white_bold_small" href="linksPage.php">קישורים</a> | <a class="white_bold_small" href="faq.php">FAQ</a> 
+	  | <a class="white_bold_small" href="../polaroid/index.html">פולארויד</a> | <a class="white_bold_small" href="forumindex.php">פורומים</a>
+	</td>
+  </tr>
+  <tr valign="top"><form method="post" action="search.php" name="search">
+      <td colspan="3" background="letterbg.gif"><nobr>
+			&nbsp;&nbsp;<input type="text" style="font-size:11px ; font-weight: bold; margin-bottom: 11px;" name="search_this">
+	  		<select style="font-size:10px; margin-bottom: 11px;" height="2" width="2" dir="rtl" name="searchby">
+			<option value="0" selected="yes">אלבום</option>
+			<option value="1">אמן</option>
+			<option value="2">לייבל</option>
+			</select>&nbsp;<input type="submit" value="סע!" style="margin-bottom: 11px; background-color: white; color: #b60000; border: 1px solid #b60000; font-size:11px; font-weight: bold">&nbsp;&nbsp;&nbsp;
+      <object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,29,0" width="550" height="28">
+        <param name="movie" value="letters.swf">
+        <param name="quality" value="high">
+        <embed src="letters.swf" quality="high" pluginspage="http://www.macromedia.com/go/getflashplayer" type="application/x-shockwave-flash" width="550" height="28"></embed></object>	
+		</nobr>
+	</td></form>
+  </tr>
+</table>
+<body>
+<script language="JavaScript">
+function togMsg(msg, len)
+{
+	if (document.getElementById("msg" + msg).style.display == 'none')
+	{
+		document.getElementById("msg" + msg).style.display = 'block';
+		document.getElementById("kuku").height = parseInt(document.getElementById("kuku").height) + parseInt(len);
+	}
+	else
+	{
+		document.getElementById("msg" + msg).style.display = 'none';
+		document.getElementById("kuku").height = parseInt(document.getElementById("kuku").height) -parseInt(len);
+	}
+}
+
+</script>
+<table width="100%" align="center" cellspacing="0" border="0" >
+	<tr>
+		<td style="padding:15px;">
+			<table style="background-color: white" width="100%" cellspacing="4" border="0">
+				<tr>
+					<td class="right" rowspan="2"><img src="../images/corner.gif" align="left">
+						<span style="padding-right:15px" class="redtitle"> 
+							תצוגת הודעה
+						</span>
+						<table width="100%" style="padding:0px; margin-top:10px" border="0">
+							                                                                                      <tr>
+								<td colspan="2" class="barsection"><nobr>חדשים על השרת</nobr></td>
+							</tr>							<tr>
+								<td class="right_td"><a href="article_14984.php" ><img src="../images/albumThumb_3377_SympozionKundabuffer.jpg" border="0" width="55" height="55"/></a></td>
+								<td class="right_td" style="padding-right: 4px"><a href="article_14984.php" class="redtitle">sympozion</a>
+									<br><a href="article_14984.php"  class="grey_italic">kundabuffer</a>
+								</td>
+							</tr>							<tr>
+								<td class="right_td"><a href="article_14983.php" ><img src="../images/albumThumb_3376_g90627psg7m.jpg" border="0" width="55" height="55"/></a></td>
+								<td class="right_td" style="padding-right: 4px"><a href="article_14983.php" class="redtitle">the young<br>gods</a>
+									<br><a href="article_14983.php"  class="grey_italic">the young<br>gods</a>
+								</td>
+							</tr>							<tr>
+								<td class="right_td"><a href="article_14927.php" ><img src="../images/albumThumb_3375_h05125yby0s.jpg" border="0" width="55" height="55"/></a></td>
+								<td class="right_td" style="padding-right: 4px"><a href="article_14927.php" class="redtitle">Queenadreena</a>
+									<br><a href="article_14927.php"  class="grey_italic">the butcher<br>and the<br>butterfly</a>
+								</td>
+							</tr>							<tr>
+								<td class="right_td"><a href="article_14923.php" ><img src="../images/albumThumb_3374_HaShibolimAlbumCoverb.jpg" border="0" width="55" height="55"/></a></td>
+								<td class="right_td" style="padding-right: 4px"><a href="article_14923.php" class="redtitle">השיבולים</a>
+									<br><a href="article_14923.php"  class="grey_italic">פרוייקט שירי<br>הגבעטרון </a>
+								</td>
+							</tr>							<tr>
+								<td class="right_td"><a href="article_14920.php" ><img src="../images/albumThumb_3373_a.jpg" border="0" width="55" height="55"/></a></td>
+								<td class="right_td" style="padding-right: 4px"><a href="article_14920.php" class="redtitle">wellwater<br>conspiracy</a>
+									<br><a href="article_14920.php"  class="grey_italic">wellwater<br>conspiracy </a>
+								</td>
+							</tr>							<tr>
+								<td class="right_td"><a href="article_14917.php" ><img src="../images/albumThumb_3372_stwa.jpg" border="0" width="55" height="55"/></a></td>
+								<td class="right_td" style="padding-right: 4px"><a href="article_14917.php" class="redtitle">primordial</a>
+									<br><a href="article_14917.php"  class="grey_italic">spirit the<br>earth aflame</a>
+								</td>
+							</tr>						</table>
+					</td>
+					<td align="center" class="header">
+						תצוגת הודעה
+					</td>
+				</tr>
+				<tr>
+					<td align="right" style="padding-right:25px" valign="top" >
+					<!-- start forum -->
+					  <table width="100%">
+					  <tr><td>
+							<table width="90%" align="right" bgcolor="white" cellpadding="0" cellspacing="0">
+								<tr>
+									<td colspan="100%" align="right">
+										<span class="grayrow">כללי</span>&nbsp;&gt;&gt;&nbsp;
+										<a href="forumkick.php?id=1 " class="linkToForum">סופר פורום אנימלז</a>
+									</td>
+								</tr>
+								<tr>
+									<td style="background-color: #e2e2e2;">
+										<a href="forumnewpost.php?parent=10001&forum=1 " class="onePostUpLink">תגובה להודעה</a>
+									</td>
+									<td align="left" style="background-color: #e2e2e2;" colspan="2">
+										<a href="forumkick.php?id=1 " class="onePostUpLink">ל-סופר פורום אנימלז</a>
+									</td>
+								</tr>
+																<tr>
+									<td colspan="100%"  style="padding-top:10px">
+									<span class="postHeaderInside">נושא:<img src="../images/emotions/icon_promo.gif" border="0">אלקטרוניקה משובחת!<img src="../images/emotions/icon_toohappy.gif" border="0"></span><Br><span dir="rtl"><span class="postHeaderInsideSmall" dir="rtl">מאת: <A href="mailto:guy_ha@hasharat.co.il" class="postuserEmail">גיאחה</a>&nbsp;&nbsp;&nbsp;</span><span style="font-size:12px; font-weight:normal;" dir="rtl">(16:00 06/03/2006)</span></span><br><Br><span class="forumtagline">יש לנו חברים חדשים, והם מעניקים לנו פרומואים ממש ממש שווים. <br />
+הנהלים הם כרגיל: לכתוב תוך כחודש; רק כותבים שכבר פירסמו יכולים לקבל פרומואים; אם קיבלתם פרומו לא מזמן נא המתינו בסבלנות; אנחנו מעוניינים בביקורות כנות, לא ב"אבל לא נעים לי, שלחו לי דיסק בחינם אז אכתוב רק דברים טובים";  <br />
+והכי חשוב: <B>אם אין לכם עניין באלקטרוניקה, או שזו לא כוס התה שלכם וסתם מתחשק לכם פרומו מגניב</B> - אנא וותרו. יהיו עוד פרומואים בשלל ז'אנרים אחרים. חשוב לנו שהדיסקים האלה יגיעו לאנשים שיוכלו להעריך אותם (לחיוב או לשלילה) מתוך הכרת הז'אנר.<br />
+<br />
+ועכשיו לדיסקים (בהודעות המשורשרות).<br />
+<br />
+<B>מי שרוצה את הפרומו - נא לשלוח מייל</B> עם שם הכותב בשרת, שם אמיתי, כתובת דואר אמיתית, וכמובן הדיסק בו הוא מעוניין או מעוניינת.<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=10001&forum=1">שלח תגובה</a>&nbsp;</td></tr></table><br><br>									</td>
+								</tr>
+								<tr>
+									<td class="postsUpHeader">
+										<a href="forumnewpost.php?parent=0&forum=1" class="forumRed"></a><img src="../images/forum/NM.jpg" border="0"></a>
+									</td>
+									<td></td>
+									<td class="postsUpHeader" align="left">
+										<a href="forumindex.php" class="forumRed"><img src="../images/forum/forumlist.jpg" border="0"></a>
+									</td>
+								</tr>
+								<!-- start forum posts -->
+								<tr>
+									<td colspan="100%"  height="1000px" id="kuku">
+									<div>
+										<table width="100%">
+											<tr>
+												<td style="background-color: #661626;" width="60%" align="center">
+													<strong><font size="2" color="#FFFFFF" face="Verdana, Arial, Helvetica, sans-serif">נושא</font></strong>
+													
+												</td>
+												<td style="background-color: #661626;" width="20%" align="center">
+													<strong><font size="2" color="#FFFFFF" face="Verdana, Arial, Helvetica, sans-serif">מחבר</font></strong>
+													
+												</td>
+												<td style="background-color: #661626;" width="20%" align="center">
+													<strong><font size="2" color="#FFFFFF" face="Verdana, Arial, Helvetica, sans-serif">תאריך</font></strong>
+									
+												</td>						
+											</tr>
+										<tr><td style="background-color: #f4f4f4; padding-right:1px">&nbsp;&nbsp;<img src="../images/forum/errow1.gif" border=0><a href="forumonepost.php?id=1&idp=10001&post=10001" class="postheaderSelect"><img src="../images/emotions/icon_promo.gif" border="0">אלקטרוניקה משובחת!<img src="../images/emotions/icon_toohappy.gif" border="0"></a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:guy_ha@hasharat.co.il" class="postuserManager">גיאחה</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">16:00 06/03/2006</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg10001 style="display:none; padding-right:15px;"><br>יש לנו חברים חדשים, והם מעניקים לנו פרומואים ממש ממש שווים. 
+הנהלים הם כרגיל: לכתוב תוך כחודש; רק כותבים שכבר פירסמו יכולים לקבל פרומואים; אם קיבלתם פרומו לא מזמן נא המתינו בסבלנות; אנחנו מעוניינים בביקורות כנות, לא ב"אבל לא נעים לי, שלחו לי דיסק בחינם אז אכתוב רק דברים טובים";  
+והכי חשוב: <B>אם אין לכם עניין באלקטרוניקה, או שזו לא כוס התה שלכם וסתם מתחשק לכם פרומו מגניב</B> - אנא וותרו. יהיו עוד פרומואים בשלל ז'אנרים אחרים. חשוב לנו שהדיסקים האלה יגיעו לאנשים שיוכלו להעריך אותם (לחיוב או לשלילה) מתוך הכרת הז'אנר.
+
+ועכשיו לדיסקים (בהודעות המשורשרות).
+
+<B>מי שרוצה את הפרומו - נא לשלוח מייל</B> עם שם הכותב בשרת, שם אמיתי, כתובת דואר אמיתית, וכמובן הדיסק בו הוא מעוניין או מעוניינת.<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=10001&forum=1">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:24px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=1&idp=10001&post=10002" class="postheader"><img src="../images/emotions/icon_yay.gif" border="0">Sofa Surfers - Sofa Surfers</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:guy_ha@hasharat.co.il" class="postuserManager">גיאחה</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">16:05 06/03/2006</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg10002 style="display:none; padding-right:15px;"><br><B>קראו קודם את ההודעה הראשונה, אם לא קראתם!</B>
+
+האלבום החדש (יצא באוקטובר 2005) של סופה סרפרז, שמפתיעים באלבום שכולל הרבה כלים חיים לצד המחשבים והאלקטרוניקה. את האלבום מלווה סולנית יחידה (בניגוד לשלל סולנים, שליוו שלל שירים של ההרכב), מאני אוביה, שמה. 
+<a href="http://distribution.soulseduction.com/common/item_detail.php?ItemID=155437" class="postlinks">אפשר להאזין לקטעים מהאלבום כאן<a>.<br><br><span class="postextra">קישורים נוספים</span><br><a href="" class="postlinks"><a><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=10002&forum=1">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:24px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=1&idp=10001&post=10003" class="postheader"><img src="../images/emotions/icon_yay.gif" border="0">Eric Sumo - My Rocky Mountain</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:guy_ha@hasharat.co.il" class="postuserManager">גיאחה</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">16:11 06/03/2006</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg10003 style="display:none; padding-right:15px;"><br><B>קראו קודם את ההודעה הראשונה, אם לא קראתם!</B>
+
+האלבום החדש של אריק סומו (שבכלל קוראים לו אמברוס טובישאזי! עם שם כזה גם אני הייתי קורא לעצמי אריק סומו) מוגדר ע"י הלייבל שלו כ-nujazz / headz / groove. מה שאומר שיש פה אלקטרוניקה גרובית עם הרבה השפעות ג'זיות, מה שאומר שאני אוהב את זה מראש. <a href="http://distribution.soulseduction.com/common/item_detail.php?ItemID=152966" class="postlinks">האזנה לדגימות<a> רומזת שאם אהבתם את סן ג'רמן, סביר שתאהבו את זה - אבל זה מסתמן כאלבום מגוון ומגניב לאללה.
+
+פה הוא מגובה בלהקה של 7 אנשים! שתי זמרות, פרקשניסט, מתופף, נגני גיטרה ובאס, וסומו עצמו בקלידים.<br><br><span class="postextra">קישורים נוספים</span><br><a href="" class="postlinks"><a><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=10003&forum=1">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:24px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=1&idp=10001&post=10004" class="postheader"><img src="../images/emotions/icon_yay.gif" border="0">Dub Club - Picked from the Floor</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:guy_ha@hasharat.co.il" class="postuserManager">גיאחה</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">16:18 06/03/2006</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg10004 style="display:none; padding-right:15px;"><br><B>קראו קודם את ההודעה הראשונה, אם לא קראתם!</B>
+
+ז'אנרים שזרקו על האלבום הזה: Future Dancehall/ Club Grooves/ nujazz / headz / groove
+אפשר <a href="http://distribution.soulseduction.com/common/item_detail.php?ItemID=154615" class="postlinks">להאזין כאן<a>.
+
+מדובר באוסף שנערך לחגיגות עשור למועדון הדאב קלאב בווינה, והוא כולל בין השאר את רוטס מאנובה, סטריאוטיפ, מקרוס קינזל מסופה סרפרז (ראה לעיל) - ובאופן כללי דאב, דראמ-נ'-בייס וכולי, וכל הטראקים כאן בלעדיים לאוסף הזה בלבד!<br><br><span class="postextra">קישורים נוספים</span><br><a href="" class="postlinks"><a><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=10004&forum=1">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:24px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=1&idp=10001&post=10006" class="postheader"><img src="../images/emotions/icon_yay.gif" border="0">Nikodemuse - Endangered Species</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:guy_ha@hasharat.co.il" class="postuserManager">גיאחה</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">16:25 06/03/2006</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg10006 style="display:none; padding-right:15px;"><br><B>קראו קודם את ההודעה הראשונה, אם לא קראתם!</B>
+
+<a href="http://distribution.soulseduction.com/common/item_detail.php?ItemID=153138" class="postlinks">לינק להאזנה<a>.
+גם האלבום הזה שופע גרוב וכיף, אבל הוא נכלל לא רק תחת הכותרת הרחבה "אלקטרוניקה", אלא גם תחת הכותרת הרחבה "מוזיקת עולם", שזה לא אומר אוליבר שאנטי.
+
+מדובר בדי-ג'יי היפהופ/האוס שעושה את הבכורה שלו כאמן יוצר ומבצע. הוא מארח פה שרשרת ארוכה ומרשימה של אורחים, שכוללת חברים באנטיבאלאס, גרוב קולקשן, קוואנטיק (המלך!), ועוד רבים.
+מסתמן כחתיכת מסיבה!<br><br><span class="postextra">קישורים נוספים</span><br><a href="" class="postlinks"><a><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=10006&forum=1">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:24px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=1&idp=10001&post=10007" class="postheader"><img src="../images/emotions/icon_yay.gif" border="0">Parove Stelar - Seven and Storm</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:guy_ha@hasharat.co.il" class="postuserManager">גיאחה</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">16:30 06/03/2006</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg10007 style="display:none; padding-right:15px;"><br><B>קראו קודם את ההודעה הראשונה, אם לא קראתם!</B>
+
+<a href="http://distribution.soulseduction.com/common/item_detail.php?ItemID=155215" class="postlinks">לינק להאזנה<a>.
+אני כמעט מתעייף, מרוב מוזיקה משובחת! וואו!
+עוד גרוביסט (או שמא גרובאי?) רציני הוא Parov Stelar, אוסטרי צעיר ומבטיח.
+בקומוניקט כותבים עליו יפה:
+There is a wonderful minimal feel to Seven and storm, as if Parov is stripped bare and exposed. There seems to be a sequence of musical drawings telling a story in all the tracks. Emotion runs high, tense, fragile, heartwarming, heartbreaking sometimes.
+אולי זה יצליח להעביר את התחושה או לתת כיוון? עדיף פשוט להקשיב בלינק וזהו. יש תחושה ג'זית וטריפהופית מעניינת לאלבום הזה.
+
+-זהו!-<br><br><span class="postextra">קישורים נוספים</span><br><a href="" class="postlinks"><a><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=10007&forum=1">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr><tr><td style="background-color: #f4f4f4; padding-right:24px">&nbsp;&nbsp;<img src="../images/forum/errow2.gif" border=0><a href="forumonepost.php?id=1&idp=10001&post=10024" class="postheader">ואת כל הדיסקים האלה אפשר לקנות בארץ, בחנויות:</a></td><td class="postuser" align="center" style="background-color: #f4f4f4;"><A href="mailto:guy_ha@hasharat.co.il" class="postuserManager">גיאחה</a></td><td class="postdate" align="center" style="background-color: #f4f4f4;">03:15 07/03/2006</td></tr><tr><td colspan="100%" style="border-bottom:1px solid #eaeaea;"><div id=msg10024 style="display:none; padding-right:15px;"><br>קרמבו, דיסק סנטר, רשת צליל (החנויות המרכזיות יותר), בלאנס (י"ם), האוזן השלישית, פיקולו (נהריה). 
+ 
+"קצת אחרת" (חנות מתמחה ברוק מתקדם ופסיכדליה) לא מחזיקים אלקטרוניקה, אבל אפשר להזמין טלפונית ולבוא לקחת כשמגיע, בד"כ למחרת. טל: 03-5277562, דיזינגוף 93 ת"א.  
+ 
+ יש הבדלי מחירים בין החנויות השונות. אם יודעים מה רוצים כדאי לברר טלפונית זמינות ומחיר לפני שמגיעים.<br><br><table widht="100%"><tr><td><a href="forumnewpost.php?parent=10024&forum=1">שלח תגובה</a>&nbsp;</td><td align=center></td><td align=left></td></tr></table><Br></div></td></tr>											
+										</table>
+									</div></td>
+								</tr>
+								<!-- end forum posts -->
+							</table>
+					  </td></tr></table>
+					<!-- end forum -->
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+</table>
+   <style type="text/css">
+ 	.footer { color: #777777 ; font-size: 10px; text-decoration: none; padding: 5px}
+ </style>
+ <table bgcolor="#FFFFFF" width="100%">
+	<tr>
+		<td align="center">
+			<table align="center" width="70%">
+				<tr align="center">
+					<td>
+						<a href="faq.php" class="footer"><span class="footer">מה קורה פה?</span></a>
+						<span class="footer">&nbsp;|&nbsp;</span><a href="javascript:void(0)" onClick="window.open('helpme.php', 'Help_me', 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes, width=400,height=600');" class="footer"><span class="footer">עזרה</span></a>
+						<span class="footer">&nbsp;|&nbsp;</span><a href="javascript:void(0)" onClick="window.open('policies.php', 'Help_me', 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes, width=400,height=600');" class="footer"><span class="footer">מדיניות השרת</span></a>
+						<span class="footer">&nbsp;|&nbsp;</span><a href="mailto:janitor@hasharat.co.il" class="footer"><span class="footer">כתוב לנו</span></a>
+						<span class="footer">&nbsp;|&nbsp;</span><span class="footer">site developed by me&amp;him &nbsp;[במדיניות open source למי שרוצה]</span> 
+					</td>
+				</tr>
+				<tr align="center">
+					<td>
+						<span class="footer">
+							כל הזכויות שמורות <b>hasharat.co.il</b> &copy;
+							<script language="JavaScript">
+								var NowYear
+								NowYear = new Date()
+								if (NowYear.getYear()==2000)
+									document.write("2000");
+								else
+									document.write(NowYear.getYear() + "-2000");
+							</script>
+						</span>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+</table>                                     
+</body>
+</html>
+
+
