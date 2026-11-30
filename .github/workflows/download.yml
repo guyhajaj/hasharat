@@ -1,0 +1,31 @@
+name: Download the archive
+# Starts only when .github/start-download changes, or by hand. Total minutes are capped in scripts/budget.py.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/start-download]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: download
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 335
+    steps:
+      - uses: actions/checkout@v4
+        timeout-minutes: 3
+      - id: budget
+        timeout-minutes: 2
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I scripts/budget.py
+      - if: steps.budget.outputs.minutes > 2
+        timeout-minutes: ${{ fromJSON(steps.budget.outputs.minutes || '1') }}
+        run: python3 -I scripts/download.py "${{ steps.budget.outputs.minutes }}"
+      - name: Final save
+        if: always()
+        timeout-minutes: 3
+        run: sh scripts/save.sh

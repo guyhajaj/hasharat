@@ -1,8 +1,6 @@
 name: Survey the archive
 on:
   workflow_dispatch:
-  push:
-    paths: [scripts/survey.py, .github/workflows/survey.yml]
 permissions:
   contents: write
 jobs:
