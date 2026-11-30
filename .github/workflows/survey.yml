@@ -1,0 +1,25 @@
+name: Survey the archive
+on:
+  workflow_dispatch:
+  push:
+    paths: [scripts/survey.py, .github/workflows/survey.yml]
+permissions:
+  contents: write
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/survey.py
+      - name: Save results to the repo
+        if: always()
+        run: |
+          [ -d survey ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add survey
+          git diff --cached --quiet && exit 0
+          git commit -m "Add archive survey results"
+          git pull --rebase
+          git push
