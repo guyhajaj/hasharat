@@ -6,11 +6,25 @@
 "timestamp": "20071108192529",
 "warnings": false
 },
+"letters/a1": {
+"file": "archive/pages/letters/a1.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=a1",
+"timestamp": "20071108192044",
+"warnings": false
+},
 "letters/b": {
 "file": "archive/pages/letters/b.html",
 "kind": "letters",
 "original": "http://hasharat.co.il/html/letter.php?le=b",
 "timestamp": "20071108191841",
+"warnings": false
+},
+"letters/b1": {
+"file": "archive/pages/letters/b1.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=b1",
+"timestamp": "20071108192621",
 "warnings": false
 },
 "letters/c": {
@@ -20,11 +34,25 @@
 "timestamp": "20071108192729",
 "warnings": false
 },
+"letters/c1": {
+"file": "archive/pages/letters/c1.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=c1",
+"timestamp": "20071108191936",
+"warnings": false
+},
 "letters/d": {
 "file": "archive/pages/letters/d.html",
 "kind": "letters",
 "original": "http://hasharat.co.il/html/letter.php?le=d",
 "timestamp": "20071108192424",
+"warnings": false
+},
+"letters/d1": {
+"file": "archive/pages/letters/d1.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=d1",
+"timestamp": "20071108191926",
 "warnings": false
 },
 "letters/e": {
@@ -34,11 +62,32 @@
 "timestamp": "20071108191913",
 "warnings": false
 },
+"letters/e1": {
+"file": "archive/pages/letters/e1.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=e1",
+"timestamp": "20071108175206",
+"warnings": false
+},
 "letters/f": {
 "file": "archive/pages/letters/f.html",
 "kind": "letters",
 "original": "http://hasharat.co.il/html/letter.php?le=f",
 "timestamp": "20071108191749",
+"warnings": false
+},
+"letters/f1": {
+"file": "archive/pages/letters/f1.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=f1",
+"timestamp": "20071108192647",
+"warnings": false
+},
+"letters/g1": {
+"file": "archive/pages/letters/g1.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=g1",
+"timestamp": "20071108192713",
 "warnings": false
 },
 "letters/h": {
@@ -48,11 +97,25 @@
 "timestamp": "20071108192252",
 "warnings": false
 },
+"letters/h1": {
+"file": "archive/pages/letters/h1.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=h1",
+"timestamp": "20071108192115",
+"warnings": false
+},
 "letters/i": {
 "file": "archive/pages/letters/i.html",
 "kind": "letters",
 "original": "http://hasharat.co.il/html/letter.php?le=i",
 "timestamp": "20071108192438",
+"warnings": false
+},
+"letters/i1": {
+"file": "archive/pages/letters/i1.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=i1",
+"timestamp": "20071108192239",
 "warnings": false
 },
 "letters/k": {
@@ -88,6 +151,76 @@
 "kind": "letters",
 "original": "http://hasharat.co.il/html/letter.php?le=o",
 "timestamp": "20071108192102",
+"warnings": false
+},
+"letters/p": {
+"file": "archive/pages/letters/p.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=p",
+"timestamp": "20071108192221",
+"warnings": false
+},
+"letters/q": {
+"file": "archive/pages/letters/q.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=q",
+"timestamp": "20071108191857",
+"warnings": false
+},
+"letters/r": {
+"file": "archive/pages/letters/r.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=r",
+"timestamp": "20071108192031",
+"warnings": false
+},
+"letters/s": {
+"file": "archive/pages/letters/s.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=s",
+"timestamp": "20071108192746",
+"warnings": false
+},
+"letters/t": {
+"file": "archive/pages/letters/t.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=t",
+"timestamp": "20071108175249",
+"warnings": false
+},
+"letters/u": {
+"file": "archive/pages/letters/u.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=u",
+"timestamp": "20071108192005",
+"warnings": false
+},
+"letters/v": {
+"file": "archive/pages/letters/v.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=v",
+"timestamp": "20071108192147",
+"warnings": false
+},
+"letters/x": {
+"file": "archive/pages/letters/x.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=x",
+"timestamp": "20071108191816",
+"warnings": false
+},
+"letters/y": {
+"file": "archive/pages/letters/y.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=y",
+"timestamp": "20071108191735",
+"warnings": false
+},
+"letters/z": {
+"file": "archive/pages/letters/z.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=z",
+"timestamp": "20071108192517",
 "warnings": false
 },
 "reviews/0": {
