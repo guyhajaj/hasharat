@@ -136,8 +136,31 @@ def referenced_images(manifest):
                 found.add(key)
         refs.update(found)
     # Anything on more than 20 reviews is part of the page design or a shared sidebar.
-    # Main covers (named *_200) first.
-    return sorted((k for k, n in refs.items() if n <= 20), key=lambda k: ("_200." not in k, k))
+    return sorted(k for k, n in refs.items() if n <= 20)
+
+
+SIZED = re.compile(r"(.*)_(70|100|150|200)(\.\w+)")
+ALBUM = re.compile(r"/images/album_(\d+_.*)")
+
+
+def size_variants(key):
+    """Names the same cover may have, largest first (going by the site's naming)."""
+    m = SIZED.fullmatch(key)
+    if m:
+        return [f"{m[1]}_{size}{m[3]}" for size in (200, 150, 100, 70)]
+    m = ALBUM.fullmatch(key)
+    if m:
+        return [key, f"/images/albumthumb_{m[1]}"]
+    return [key]
+
+
+def image_plan(wanted, available):
+    """One entry per picture: (name, archived versions to try). Covers come first."""
+    plan = {}
+    for key in wanted:
+        variants = size_variants(key)
+        plan.setdefault(variants[0], [v for v in variants if v in available])
+    return sorted(plan.items(), key=lambda kv: (len(size_variants(kv[0])) == 1, kv[0]))
 
 
 def looks_like_image(body):
@@ -202,16 +225,17 @@ class Run:
                     "timestamp": r["timestamp"], "warnings": s == 1}
         return self.step(f"{kind}/{ident}", work)
 
-    def image(self, key, rows):
+    def image(self, key, versions):
+        """versions: the capture rows of each size, largest size first."""
         def work():
-            for r in candidates(rows):
+            for source, r in ((src, r) for src, rows in versions for r in candidates(rows)):
                 body = fetch(raw_url(r))
                 time.sleep(PAUSE / 2)
                 if body and looks_like_image(body):
                     ext = os.path.splitext(key)[1] if re.search(r"\.(jpe?g|gif|png|bmp)$", key) else ".img"
                     path = f"{OUT}/images/{hashlib.sha1(key.encode()).hexdigest()[:16]}{ext}"
                     write(path, body)
-                    return {"kind": "images", "file": path, "source": key, "original": r["original"]}
+                    return {"kind": "images", "file": path, "source": source, "original": r["original"]}
             return {"kind": "images", "source": key}
         return self.step("images" + key, work)
 
@@ -228,11 +252,12 @@ class Run:
                 if host == "hasharat.co.il" and r["mimetype"].startswith("image/"):
                     images[image_key(r["original"])].append(r)
             wanted = referenced_images(self.manifest)
-            self.totals["images"] = len(wanted)
+            plan = image_plan(wanted, images)
+            self.totals["images"] = len(plan)
             write(f"{OUT}/images-not-in-archive.json",
-                  json.dumps([k for k in wanted if k not in images], ensure_ascii=False, indent=0).encode())
-            for key in wanted:
-                if key in images and not self.image(key, images[key]):
+                  json.dumps([k for k, found in plan if not found], ensure_ascii=False, indent=0).encode())
+            for key, found in plan:
+                if found and not self.image(key, [(v, images[v]) for v in found]):
                     return
         finally:
             self.save()
