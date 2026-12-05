@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% set title = "ז'אנרים | השרת" %}
+{% set desc = "ביקורות לפי ז'אנר" %}
+{% set current = "genres" %}
+{% block content %}
+<div class="wrap page-head">
+  <h1 class="h1">ז'אנרים</h1>
+  <p class="lede">כל ביקורת סווגה לז'אנר אחד. הצבע של כל ז'אנר מופיע גם על העטיפות.</p>
+</div>
+<div class="wrap">
+  <ul class="genre-grid">
+    {% for slug, label, _ in genres %}{% if counts[slug] %}
+    <li><a class="genre-card g-{{ slug }}" href="{{ root }}genres/{{ slug }}.html"><span class="gc-name" dir="auto">{{ label }}</span><span class="gc-n">{{ counts[slug] | reviews_word }}</span></a></li>
+    {% endif %}{% endfor %}
+  </ul>
+</div>
+{% endblock %}

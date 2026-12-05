@@ -1,0 +1,58 @@
+{% macro page_head(title, desc='') %}
+<title>{{ title }}</title>
+<meta name="description" content="{{ desc }}">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@400;500;700&family=Secular+One&display=swap">
+<link rel="stylesheet" href="{{ root }}assets/style.css">
+{% endmacro %}
+
+{% macro chrome_top(current='') %}
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="{{ root }}index.html"><span class="brand-he">השרת</span><span class="brand-en">The Blind Janitor</span></a>
+    <nav class="nav" aria-label="ניווט ראשי">
+      {% for href, label, key in [('artists.html','אמנים','artists'),('writers.html','כותבים','writers'),('genres.html',"ז'אנרים",'genres'),('years.html','שנים','years'),('search.html','חיפוש','search')] %}
+      <a href="{{ root }}{{ href }}"{% if current == key %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+      <button type="button" class="linkish" data-random>ביקורת אקראית</button>
+    </nav>
+  </div>
+</header>
+{% endmacro %}
+
+{% macro chrome_bottom() %}
+<footer class="foot">
+  <div class="wrap">
+    <p>ארכיון לקריאה בלבד של אתר השרת (hasharat.co.il), ביקורות מוזיקה בעברית, 2001–2011. הטקסטים והתמונות נבנו מחדש מהעתקים שנשמרו בארכיון האינטרנט.</p>
+    <p><a href="{{ root }}about.html">על הארכיון</a></p>
+  </div>
+</footer>
+<script src="{{ root }}assets/app.js" charset="utf-8" defer></script>
+{% endmacro %}
+
+{% set content_html %}{% block content %}{% endblock %}{% endset %}
+{% if fragment %}
+{{ page_head(title, desc) }}
+<div class="page" dir="rtl" lang="he" data-root="{{ root }}">
+{{ chrome_top(current) }}
+<main id="main">{{ content_html | safe }}</main>
+{{ chrome_bottom() }}
+</div>
+{% else %}
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{{ page_head(title, desc) }}
+</head>
+<body data-root="{{ root }}" class="page">
+{{ chrome_top(current) }}
+<main id="main">{{ content_html | safe }}</main>
+{{ chrome_bottom() }}
+</body>
+</html>
+{% endif %}

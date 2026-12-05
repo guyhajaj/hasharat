@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% set title = "שנים | השרת" %}
+{% set desc = "ביקורות לפי שנת פרסום באתר" %}
+{% set current = "years" %}
+{% block content %}
+<div class="wrap page-head">
+  <h1 class="h1">שנים</h1>
+  <p class="lede">מספר הביקורות שפורסמו בכל שנה.</p>
+</div>
+<div class="wrap">
+  <div class="years tall" role="list">
+    {% for y in years %}
+    <a class="yr" role="listitem" href="{{ root }}years/{{ y }}.html" style="--k: {{ '%.3f' % ((by_year[y] | length) / peak) }}">
+      <span class="yr-n">{{ by_year[y] | length }}</span><span class="yr-bar"></span><span class="yr-l">{{ y }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

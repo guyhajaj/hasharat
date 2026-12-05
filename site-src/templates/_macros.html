@@ -1,0 +1,37 @@
+{% macro sleeve(r, size='') -%}
+<span class="sleeve g-{{ r.gslug }}{{ ' ' ~ size if size }}" aria-hidden="true">
+{% if r.cover_file %}
+  <img src="{{ root }}img/{{ r.cover_file }}" alt="" loading="lazy">
+{% elif size == 'sm' %}
+  <span class="sl-init">{{ r.initial }}</span>
+{% else %}
+  <span class="sl-artist" dir="auto">{{ r.artist.name }}</span>
+  {% if r.album %}<span class="sl-album" dir="auto">{{ r.album }}</span>{% endif %}
+{% endif %}
+</span>
+{%- endmacro %}
+
+{% macro row(r, root, show_artist=True, show_writer=True) -%}
+<li class="row">
+  <a class="row-cover" href="{{ root }}reviews/{{ r.id }}.html" tabindex="-1">{{ sleeve(r, 'sm') }}</a>
+  <div class="row-main">
+    <a class="row-title" href="{{ root }}reviews/{{ r.id }}.html" dir="auto">{{ r.heading }}</a>
+    <div class="row-sub">
+      {% if show_artist %}<bdi>{{ r.artist.name }}</bdi>{% if r.album %} :: <bdi>{{ r.album }}</bdi>{% endif %}{% endif %}
+    </div>
+    <div class="row-sub">
+      {% if show_writer %}מאת <bdi>{{ r.writer_ent.name }}</bdi>{% endif %}{% if r.date %}{{ ', ' if show_writer }}{{ r.date | hdate }}{% endif %}
+    </div>
+  </div>
+  {% if r.rating %}<span class="score" title="דירוג המבקר">{{ '%g' % r.rating }}</span>{% endif %}
+</li>
+{%- endmacro %}
+
+{% macro tile(r, root) -%}
+<a class="tile" href="{{ root }}reviews/{{ r.id }}.html">
+  {{ sleeve(r) }}
+  <span class="tile-title" dir="auto">{{ r.heading }}</span>
+  <span class="tile-by"><bdi>{{ r.writer_ent.name }}</bdi>{% if r.rating %}<span class="tile-score" title="דירוג המבקר">{{ '%g' % r.rating }}</span>{% endif %}</span>
+</a>
+{%- endmacro %}
+

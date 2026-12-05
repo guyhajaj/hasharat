@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% set title = "חיפוש | השרת" %}
+{% set desc = "חיפוש אמן, אלבום או כותב" %}
+{% set current = "search" %}
+{% block content %}
+<div class="wrap page-head">
+  <h1 class="h1">חיפוש</h1>
+  <form class="bigsearch" role="search" data-live-search>
+    <label class="sr" for="q">חיפוש אמן, אלבום או כותב</label>
+    <input id="q" name="q" type="search" placeholder="אמן, אלבום, שם הביקורת או כותב" autocomplete="off" autofocus>
+  </form>
+  <p class="lede" id="search-status" aria-live="polite">מחפש בשמות האמנים, האלבומים, כותרות הביקורות והכותבים. חיפוש בתוך הטקסט המלא עדיין לא זמין.</p>
+</div>
+<div class="wrap">
+  <ul class="rows" id="results" data-root="{{ root }}"></ul>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% set title = "כותבים | השרת" %}
+{% set desc = "כל הכותבים באתר" %}
+{% set current = "writers" %}
+{% block content %}
+<div class="wrap page-head">
+  <h1 class="h1">כותבים</h1>
+  <p class="lede">{{ writers | length | format_num }} כותבים, מהפעיל ביותר לפחות פעיל.</p>
+  <label class="sr" for="filter">סינון לפי שם</label>
+  <input id="filter" class="filter" type="search" placeholder="סינון לפי שם" data-filter="#w-list" autocomplete="off">
+</div>
+<div class="wrap" id="w-list">
+  <ul class="names wide" data-group>
+    {% for w in writers %}
+    <li data-item="{{ w.name | lower }}"><a href="{{ root }}writers/{{ w.id }}.html" dir="auto">{{ w.name }}</a> <span class="muted n">{{ w.reviews | length | reviews_word }}</span></li>
+    {% endfor %}
+  </ul>
+  <p class="empty" hidden data-empty>לא נמצא כותב בשם הזה.</p>
+</div>
+{% endblock %}

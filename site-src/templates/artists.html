@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% set title = "אמנים | השרת" %}
+{% set desc = "כל האמנים שנכתבו עליהם ביקורות" %}
+{% set current = "artists" %}
+{% block content %}
+<div class="wrap page-head">
+  <h1 class="h1">אמנים</h1>
+  <p class="lede">{{ groups | map('last') | map('length') | sum | format_num }} אמנים לפי האות הראשונה של שמם. שמות באנגלית מסודרים בלי &quot;the&quot; בהתחלה.</p>
+  <label class="sr" for="filter">סינון לפי שם</label>
+  <input id="filter" class="filter" type="search" placeholder="סינון לפי שם" data-filter="#az-list" autocomplete="off">
+  {% set latin = "ABCDEFGHIJKLMNOPQRSTUVWXYZ" %}
+  <nav class="az" aria-label="קפיצה לאות">
+    <span class="az-group" dir="ltr">{% for letter, items in groups %}{% if letter in latin %}<a href="#L-{{ loop.index }}">{{ letter }}</a>{% endif %}{% endfor %}</span>
+    <span class="az-group" dir="rtl">{% for letter, items in groups %}{% if letter not in latin %}<a href="#L-{{ loop.index }}">{{ letter }}</a>{% endif %}{% endfor %}</span>
+  </nav>
+</div>
+<div class="wrap" id="az-list">
+  {% for letter, items in groups %}
+  <section class="az-sec" id="L-{{ loop.index }}" data-group>
+    <h2 class="az-h" aria-label="{{ letter }}">{{ letter }}</h2>
+    <ul class="names">
+      {% for a in items %}
+      <li data-item="{{ a.name | lower }}"><a href="{{ root }}artists/{{ a.id }}.html" dir="auto">{{ a.name }}</a> <span class="muted n">{{ a.reviews | length }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+  <p class="empty" hidden data-empty>לא נמצא אמן בשם הזה.</p>
+</div>
+{% endblock %}

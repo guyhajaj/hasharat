@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""Build the read-only archive site (static HTML, UTF-8, right-to-left) from data/reviews.json.
+
+    python3 scripts/build.py                      # full site into site/
+    python3 scripts/build.py --sample 80 --out preview --fragment-home
+"""
+import argparse, collections, json, os, random, re, shutil, unicodedata
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+SRC = os.path.join(ROOT, "site-src")
+
+GENRES = [  # slug, label shown, name as the old site wrote it
+    ("rock", "Rock", "Rock"), ("hebrew", "עברית", "עברית"), ("electronica", "Electronica", "Electronica"),
+    ("hiphop", "Rap / Hip-Hop", "Rap\\Hip-Hop"), ("pop", "Pop", "Pop"), ("jazz", "Jazz", "Jazz"),
+    ("blues", "Blues / R&B", "Blues\\R&B"), ("world", "World", "World"),
+]
+GENRE_SLUG = {old: slug for slug, _, old in GENRES}
+GENRE_LABEL = {slug: label for slug, label, _ in GENRES} | {"other": "ללא ז'אנר"}
+MONTHS = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"]
+FINALS = str.maketrans("ךםןףץ", "כמנפצ")
+
+
+def hdate(iso):
+    if not iso:
+        return ""
+    y, m, d = (int(x) for x in iso[:10].split("-"))
+    return f"{d} ב{MONTHS[m - 1]} {y}"
+
+
+def reviews_word(n):
+    return "ביקורת אחת" if n == 1 else f"{n:,} ביקורות"
+
+
+def norm(s):
+    return re.sub(r"\s+", " ", (s or "").lower()).strip()
+
+
+def sort_key(name):
+    s = unicodedata.normalize("NFKD", norm(name)).translate(FINALS)
+    s = re.sub(r"^(the|a|an)\s+", "", s)
+    s = re.sub(r"^[^\w]+", "", s)
+    return "".join(c for c in s if not unicodedata.combining(c))
+
+
+def letter_of(name):
+    for c in sort_key(name):
+        if "a" <= c <= "z" or "א" <= c <= "ת":
+            return c.upper()
+        if c.isalpha():
+            return "#"
+        if c.isdigit():
+            return "#"
+    return "#"
+
+
+def choose_sample(reviews, n):
+    """A small slice with busy artist and reviewer pages, so the indexes look like the real thing."""
+    rnd = random.Random(7)
+    by_artist = collections.defaultdict(list)
+    for r in reviews:
+        by_artist[norm(r["artists"][0]["name"])].append(r)
+    picked = {}
+    skip = {"", "various artists"}
+    busy = [kv for kv in sorted(by_artist.items(), key=lambda kv: (-len(kv[1]), kv[0])) if kv[0] not in skip][:9]
+    for _, rs in busy:
+        for r in rs[:4]:
+            picked[r["id"]] = r
+    by_writer = collections.Counter(r["writer"]["name"] for r in reviews if r["writer"])
+    for name, _ in by_writer.most_common(5):
+        pool = [r for r in reviews if r["writer"] and r["writer"]["name"] == name and r["id"] not in picked and r["body"]]
+        for r in rnd.sample(pool, min(len(pool), 6)):
+            picked[r["id"]] = r
+    rest = [r for r in reviews if r["id"] not in picked and r["body"] and r.get("rating") and r.get("comments")]
+    while len(picked) < n and rest:
+        r = rest.pop(rnd.randrange(len(rest)))
+        picked[r["id"]] = r
+    return list(picked.values())[:n] if len(picked) > n else list(picked.values())
+
+
+class Site:
+    def __init__(self, reviews, comments=True, covers=None):
+        self.reviews = {}
+        self.artists, self.writers = {}, {}
+        alias_artist, alias_writer = {}, {}
+        for r in sorted(reviews, key=lambda x: x["id"]):
+            a = dict(r["artists"][0])
+            a["name"] = a["name"].strip() or "ללא אמן מוגדר"
+            key = norm(a["name"])
+            ent = self.artists.setdefault(key, {"id": a["id"], "name": a["name"], "reviews": []})
+            ent["id"] = min(ent["id"], a["id"]) if a["id"] else ent["id"]
+            alias_artist[(a["id"], key)] = ent
+            w = dict(r["writer"] or {"id": 0, "name": ""})
+            w["name"] = w["name"].strip() or "כותב לא ידוע"
+            wk = norm(w["name"])
+            went = self.writers.setdefault(wk, {"id": w["id"], "name": w["name"], "reviews": []})
+            went["id"] = min(went["id"], w["id"]) if w["id"] else went["id"]
+            r["artist"], r["writer_ent"] = ent, went
+            r["heading"] = r["title"] or r["album"] or ent["name"]
+            if r["date"] and r["date"][:4] < "2000":
+                r["date"] = None  # the old site stored a placeholder date for a few pages
+            slug = GENRE_SLUG.get(r["genre"], "other")
+            r["gslug"], r["glabel"] = slug, GENRE_LABEL[slug]
+            r["cover_file"] = (covers or {}).get(r["id"])
+            r["initial"] = (sort_key(ent["name"])[:1] or "·").upper()
+            r["has_comments"] = bool(r["comments"]) and comments
+            r["comment_tree"] = self.tree(r["comments"]) if comments else []
+            r["ncomments"] = len(r["comments"]) if comments else 0
+            self.reviews[r["id"]] = r
+            ent["reviews"].append(r)
+            went["reviews"].append(r)
+        for ent in list(self.artists.values()) + list(self.writers.values()):
+            ent["reviews"].sort(key=lambda x: (x["date"] or "", x["id"]), reverse=True)
+        self.by_genre = collections.defaultdict(list)
+        self.by_year = collections.defaultdict(list)
+        for r in sorted(self.reviews.values(), key=lambda x: (x["date"] or "", x["id"]), reverse=True):
+            self.by_genre[r["gslug"]].append(r)
+            self.by_year[(r["date"] or "0000")[:4]].append(r)
+
+    @staticmethod
+    def tree(comments):
+        ids = {c["id"] for c in comments}
+        kids = collections.defaultdict(list)
+        for c in sorted(comments, key=lambda c: (c["date"] or "", c["id"])):
+            kids[c["parent"] if c["parent"] in ids else None].append(c)
+
+        def build(parent, depth):
+            return [{**c, "depth": min(depth, 4), "replies": build(c["id"], depth + 1)} for c in kids[parent]]
+
+        return build(None, 0)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="site")
+    ap.add_argument("--sample", type=int, default=0)
+    ap.add_argument("--fragment-home", action="store_true", help="write index.html without <html>/<head> (for the artifact preview)")
+    ap.add_argument("--no-comments", action="store_true")
+    ap.add_argument("--data", default=os.path.join(ROOT, "data", "reviews.json"))
+    args = ap.parse_args()
+
+    with open(args.data, encoding="utf-8") as f:
+        reviews = [r for r in json.load(f) if r["body"] and r["artists"]]
+    if args.sample:
+        reviews = choose_sample(reviews, args.sample)
+
+    covers = find_covers(reviews, os.path.join(ROOT, "archive"), os.path.join(args.out, "img"))
+    site = Site(reviews, comments=not args.no_comments, covers=covers)
+    out = args.out
+    shutil.rmtree(out, ignore_errors=True)
+    for d in ("reviews", "artists", "writers", "genres", "years", "assets"):
+        os.makedirs(os.path.join(out, d))
+    shutil.copytree(os.path.join(SRC, "static"), os.path.join(out, "assets"), dirs_exist_ok=True)
+    find_covers(reviews, os.path.join(ROOT, "archive"), os.path.join(out, "img"), copy=True)
+
+    env = Environment(loader=FileSystemLoader(os.path.join(SRC, "templates")), autoescape=select_autoescape(["html"]),
+                      trim_blocks=True, lstrip_blocks=True)
+    env.filters.update(hdate=hdate, reviews_word=reviews_word, format_num=lambda n: f"{n:,}")
+    env.globals.update(genre_label=GENRE_LABEL, genres=GENRES, site_stats={
+        "reviews": len(site.reviews), "artists": len(site.artists), "writers": len(site.writers),
+        "comments": sum(r["ncomments"] for r in site.reviews.values())})
+    n_pages = 0
+
+    def render(tpl, path, root="", **ctx):
+        nonlocal n_pages
+        html = env.get_template(tpl).render(root=root, fragment=False, **ctx)
+        with open(os.path.join(out, path), "w", encoding="utf-8") as f:
+            f.write(html)
+        n_pages += 1
+
+    allr = sorted(site.reviews.values(), key=lambda r: (r["date"] or "", r["id"]), reverse=True)
+    top = sorted((r for r in allr if r.get("rating")), key=lambda r: (-r["rating"], -r["ncomments"], r["id"]))[:18]
+    years = sorted(y for y in site.by_year if y != "0000")
+    peak = max((len(site.by_year[y]) for y in years), default=1)
+    writers_sorted = sorted(site.writers.values(), key=lambda w: (-len(w["reviews"]), norm(w["name"])))
+
+    home_ctx = dict(top=top, years=years, by_year=site.by_year, peak=peak, top_writers=writers_sorted[:8],
+                    genre_counts={s: len(site.by_genre.get(s, [])) for s, _, _ in GENRES})
+    env_home = env.get_template("home.html")
+    with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
+        f.write(env_home.render(root="", fragment=args.fragment_home, **home_ctx))
+    n_pages += 1
+
+    for r in site.reviews.values():
+        more_artist = [x for x in r["artist"]["reviews"] if x["id"] != r["id"]][:6]
+        more_writer = [x for x in r["writer_ent"]["reviews"] if x["id"] != r["id"]][:5]
+        render("review.html", f"reviews/{r['id']}.html", "../", r=r, more_artist=more_artist, more_writer=more_writer)
+
+    by_letter = collections.defaultdict(list)
+    for a in site.artists.values():
+        by_letter[letter_of(a["name"])].append(a)
+    letters_he = [chr(c) for c in range(ord("א"), ord("ת") + 1) if chr(c) not in "ךםןףץ"]
+    order = [chr(c) for c in range(ord("A"), ord("Z") + 1)] + letters_he + ["#"]
+    groups = [(l, sorted(by_letter[l], key=lambda a: sort_key(a["name"]))) for l in order if by_letter.get(l)]
+    render("artists.html", "artists.html", "", groups=groups)
+    for a in site.artists.values():
+        render("artist.html", f"artists/{a['id']}.html", "../", a=a)
+
+    render("writers.html", "writers.html", "", writers=writers_sorted)
+    for w in site.writers.values():
+        yrs = sorted((r["date"] or "")[:4] for r in w["reviews"] if r["date"])
+        render("writer.html", f"writers/{w['id']}.html", "../", w=w, span=(yrs[0], yrs[-1]) if yrs else None)
+
+    render("genres.html", "genres.html", "", counts={s: len(site.by_genre.get(s, [])) for s, _, _ in GENRES})
+    for slug, label, _ in GENRES + [("other", GENRE_LABEL["other"], "")]:
+        if site.by_genre.get(slug):
+            render("list.html", f"genres/{slug}.html", "../", heading=label, kind="ז'אנר", items=site.by_genre[slug], gslug=slug)
+    render("years.html", "years.html", "", years=years, by_year=site.by_year, peak=peak)
+    for y in years:
+        render("list.html", f"years/{y}.html", "../", heading=y, kind="שנה", items=site.by_year[y], gslug=None)
+    render("search.html", "search.html", "")
+    render("about.html", "about.html", "")
+
+    records = [[r["id"], r["artist"]["name"], r["album"] or "", r["title"] or "", r["writer_ent"]["name"], r["gslug"],
+                int((r["date"] or "0")[:4]), r.get("rating")] for r in allr]
+    with open(os.path.join(out, "search.json"), "w", encoding="utf-8") as f:
+        json.dump(records, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"{len(site.reviews)} reviews, {len(site.artists)} artists, {len(site.writers)} writers, {n_pages} pages -> {out}/")
+
+
+def find_covers(reviews, archive, imgdir, copy=False):
+    """Map review id -> saved cover file, once images have been downloaded."""
+    mpath = os.path.join(archive, "manifest.json")
+    if not os.path.exists(mpath):
+        return {}
+    with open(mpath, encoding="utf-8") as f:
+        manifest = json.load(f)
+    found = {}
+    for r in reviews:
+        cover = r.get("cover") or ""
+        key = re.sub(r"/+", "/", "/" + re.sub(r"^(\.\./|/)", "", cover)).lower()
+        m = re.fullmatch(r"(.*)_(70|100|150|200)(\.\w+)", key)
+        keys = [f"{m[1]}_{s}{m[3]}" for s in (200, 150, 100, 70)] if m else [key]
+        for k in keys:
+            item = manifest.get("images" + k)
+            if item and item.get("file") and os.path.exists(os.path.join(ROOT, item["file"])):
+                found[r["id"]] = os.path.basename(item["file"])
+                if copy:
+                    os.makedirs(imgdir, exist_ok=True)
+                    shutil.copy(os.path.join(ROOT, item["file"]), imgdir)
+                break
+    return found
+
+
+if __name__ == "__main__":
+    main()

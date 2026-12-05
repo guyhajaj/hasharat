@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% from "_macros.html" import tile, sleeve with context %}
+{% set title = "השרת | The Blind Janitor" %}
+{% set desc = "ארכיון ביקורות המוזיקה של אתר השרת, 2001–2011" %}
+{% set current = "home" %}
+{% block content %}
+<section class="intro">
+  <div class="wrap">
+    <h1 class="intro-title">ביקורות מוזיקה מאנשים שאכפת להם</h1>
+    <p class="intro-text">{{ site_stats.reviews | format_num }} ביקורות על {{ site_stats.artists | format_num }} אמנים, מאת {{ site_stats.writers | format_num }} כותבים, עם {{ site_stats.comments | format_num }} תגובות של הקוראים. האתר פעל בין 2001 ל-2011 וכאן הוא נשמר לקריאה.</p>
+    <form class="bigsearch" role="search" data-search-form>
+      <label class="sr" for="q">חיפוש אמן, אלבום או כותב</label>
+      <input id="q" name="q" type="search" placeholder="חיפוש אמן, אלבום או כותב" autocomplete="off">
+      <button type="submit">חיפוש</button>
+    </form>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2 class="h2">בציון הגבוה ביותר</h2>
+    <div class="shelf">
+      {% for r in top %}{{ tile(r, root) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap split">
+    <div>
+      <h2 class="h2">לפי שנה</h2>
+      <div class="years" role="list">
+        {% for y in years %}
+        <a class="yr" role="listitem" href="{{ root }}years/{{ y }}.html" style="--k: {{ '%.3f' % ((by_year[y] | length) / peak) }}">
+          <span class="yr-n">{{ by_year[y] | length }}</span><span class="yr-bar"></span><span class="yr-l">{{ y }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    <div>
+      <h2 class="h2">לפי ז'אנר</h2>
+      <ul class="chips">
+        {% for slug, label, _ in genres %}{% if genre_counts[slug] %}
+        <li><a class="chip g-{{ slug }}" href="{{ root }}genres/{{ slug }}.html">{{ label }} <span class="chip-n">{{ genre_counts[slug] }}</span></a></li>
+        {% endif %}{% endfor %}
+      </ul>
+      <h2 class="h2 gap-top">הכותבים הפעילים ביותר</h2>
+      <ul class="plain">
+        {% for w in top_writers %}
+        <li><a href="{{ root }}writers/{{ w.id }}.html">{{ w.name }}</a> <span class="muted">{{ w.reviews | length | reviews_word }}</span></li>
+        {% endfor %}
+      </ul>
+      <p><a class="more" href="{{ root }}writers.html">כל הכותבים</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import row with context %}
+{% set title = a.name ~ " | אמנים | השרת" %}
+{% set desc = "ביקורות על " ~ a.name %}
+{% set current = "artists" %}
+{% block content %}
+<div class="wrap page-head">
+  <p class="crumbs"><a href="{{ root }}artists.html">אמנים</a></p>
+  <h1 class="h1" dir="auto">{{ a.name }}</h1>
+  <p class="lede">{{ a.reviews | length | reviews_word }}</p>
+</div>
+<div class="wrap">
+  <ul class="rows">
+    {% for r in a.reviews %}{{ row(r, root, show_artist=False) }}{% endfor %}
+  </ul>
+</div>
+{% endblock %}
