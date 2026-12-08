@@ -16,6 +16,30 @@
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
+  // records: [id, artist, album, editorial title, writer, genre, review year, rating, release year, cover, date]
+  function hdate(iso) {
+    if (!iso) return "";
+    var d = new Date(iso + "T12:00:00Z");
+    try { return d.toLocaleDateString("he-IL", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); } catch (_) { return iso; }
+  }
+  function work(r) { return "<bdi><bdi>" + esc(r[1]) + "</bdi>" + (r[2] ? " \u2013 <bdi>" + esc(r[2]) + "</bdi>" : "") + "</bdi>"; }
+  function sleeve(r, small) {
+    var inner = r[9]
+      ? '<img src="' + root + "img/" + esc(r[9]) + '" alt="" loading="lazy">'
+      : small
+        ? '<span class="sl-init">' + esc((r[1] || "\u00b7").replace(/^the /i, "").charAt(0).toUpperCase()) + "</span>"
+        : '<span class="sl-artist" dir="auto">' + esc(r[1]) + "</span>" + (r[2] ? '<span class="sl-album" dir="auto">' + esc(r[2]) + "</span>" : "");
+    return '<span class="sleeve ' + (small ? "sm " : "") + "g-" + r[5] + '" aria-hidden="true">' + inner + "</span>";
+  }
+  function rowHtml(r, release) {
+    var href = root + "reviews/" + r[0] + ".html";
+    return '<li class="row"><a class="row-cover" tabindex="-1" href="' + href + '">' + sleeve(r, true) + "</a>" +
+      '<div class="row-main"><a class="row-title" href="' + href + '">' + work(r) + "</a>" +
+      '<div class="row-sub">\u05de\u05d0\u05ea <bdi>' + esc(r[4]) + "</bdi>" + (r[10] ? ", " + hdate(r[10]) : r[6] ? ", " + r[6] : "") + "</div>" +
+      (release && r[8] ? '<div class="row-sub">\u05e9\u05e0\u05ea \u05d4\u05d5\u05e6\u05d0\u05d4 ' + r[8] + "</div>" : "") + "</div>" +
+      (r[7] ? '<span class="score" title="\u05d3\u05d9\u05e8\u05d5\u05d2 \u05d4\u05de\u05d1\u05e7\u05e8">' + r[7] + "</span>" : "") + "</li>";
+  }
+
   // random review
   document.querySelectorAll("[data-random]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -56,17 +80,97 @@
         });
         hits.sort(function (a, b) { return b[0] - a[0] || (b[1][7] || 0) - (a[1][7] || 0) || b[1][6] - a[1][6]; });
         status.textContent = hits.length ? (hits.length + " תוצאות" + (hits.length > 60 ? ", מוצגות 60 הראשונות" : "")) : "לא נמצאו ביקורות. כדאי לנסות שם אחר או פחות מילים.";
-        out.innerHTML = hits.slice(0, 60).map(function (h) {
-          var r = h[1];
-          return '<li class="row"><a class="row-cover" tabindex="-1" href="' + root + "reviews/" + r[0] + '.html"><span class="sleeve sm g-' + r[5] + '"><span class="sl-init">' + esc((r[1] || "·").replace(/^the /i, "").charAt(0).toUpperCase()) + "</span></span></a>" +
-            '<div class="row-main"><a class="row-title" href="' + root + "reviews/" + r[0] + '.html"><bdi><bdi>' + esc(r[1]) + "</bdi>" + (r[2] ? " \u2013 <bdi>" + esc(r[2]) + "</bdi>" : "") + "</bdi></a>" +
-            '<div class="row-sub">מאת <bdi>' + esc(r[4]) + "</bdi>" + (r[6] ? ", " + r[6] : "") + "</div></div>" + (r[7] ? '<span class="score">' + r[7] + "</span>" : "") + "</li>";
-        }).join("");
+        out.innerHTML = hits.slice(0, 60).map(function (h) { return rowHtml(h[1], false); }).join("");
       });
     };
     input.addEventListener("input", run);
     form.addEventListener("submit", function (e) { e.preventDefault(); run(); });
     run();
+  }
+
+  // home: review of the day, and the sortable list of every review
+  var card = document.getElementById("today-card");
+  var list = document.getElementById("browse-list");
+  if (card || list) {
+    var ISRAEL_DAY = function () {
+      try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+      catch (_) { return new Date().toISOString().slice(0, 10); }
+    };
+    var dayNumber = function (iso) { var p = iso.split("-"); return Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000); };
+
+    if (card) {
+      fetch(root + "daily.json").then(function (r) { return r.json(); }).then(function (daily) {
+        var today = ISRAEL_DAY();
+        var n = daily.ids.length, idx = ((dayNumber(today) - dayNumber(daily.epoch)) % n + n) % n;
+        var id = daily.ids[idx];
+        var stamp = document.getElementById("today-date");
+        stamp.setAttribute("datetime", today); stamp.textContent = hdate(today);
+        if (String(card.getAttribute("data-id")) === String(id)) return;   // the pre-built page is already today's
+        return load().then(function (d) {
+          var r = d.filter(function (x) { return x[0] === id; })[0];
+          if (!r) return;
+          var href = root + "reviews/" + id + ".html";
+          return fetch(href).then(function (x) { return x.text(); }).then(function (html) {
+            var doc = new DOMParser().parseFromString(html, "text/html");
+            var ed = doc.querySelector(".editorial"), sf = doc.querySelector(".standfirst");
+            card.className = "today-card g-" + r[5];
+            card.setAttribute("data-id", id);
+            card.innerHTML =
+              '<a class="today-cover" href="' + href + '" tabindex="-1">' + sleeve(r, false) + "</a>" +
+              '<div class="today-body"><h3 class="today-title"><a href="' + href + '">' + work(r) + "</a></h3>" +
+              (ed ? '<p class="today-ed" dir="rtl">' + esc(ed.textContent) + "</p>" : "") +
+              (sf ? '<p class="today-teaser" dir="rtl">' + esc(sf.textContent) + "</p>" : "") +
+              '<div class="today-foot"><span class="today-by">\u05de\u05d0\u05ea <bdi>' + esc(r[4]) + "</bdi>" + (r[10] ? ", " + hdate(r[10]) : "") + "</span>" +
+              (r[7] ? '<span class="today-score" title="\u05d3\u05d9\u05e8\u05d5\u05d2 \u05d4\u05de\u05d1\u05e7\u05e8">' + r[7] + "<small>\u05de\u05ea\u05d5\u05da 10</small></span>" : "") +
+              '<a class="today-go" href="' + href + '">\u05dc\u05e7\u05e8\u05d9\u05d0\u05ea \u05d4\u05d1\u05d9\u05e7\u05d5\u05e8\u05ea</a></div></div>';
+          });
+        });
+      }).catch(function () {});
+    }
+
+    if (list) {
+      var btns = [].slice.call(document.querySelectorAll(".sortbtn")), more = document.getElementById("browse-more"), note = document.getElementById("sortnote");
+      var PAGE = 48, shown = PAGE, sorted = [];
+      // field index, first-direction, label pieces
+      var KEYS = {
+        rating: { f: 7, name: "\u05e6\u05d9\u05d5\u05df", hi: "\u05d4\u05e6\u05d9\u05d5\u05df \u05d4\u05d2\u05d1\u05d5\u05d4 \u05d1\u05d9\u05d5\u05ea\u05e8 \u05e8\u05d0\u05e9\u05d5\u05df", lo: "\u05d4\u05e6\u05d9\u05d5\u05df \u05d4\u05e0\u05de\u05d5\u05da \u05d1\u05d9\u05d5\u05ea\u05e8 \u05e8\u05d0\u05e9\u05d5\u05df", none: "\u05d1\u05d9\u05e7\u05d5\u05e8\u05d5\u05ea \u05d1\u05dc\u05d9 \u05e6\u05d9\u05d5\u05df \u05de\u05d5\u05e4\u05d9\u05e2\u05d5\u05ea \u05d1\u05e1\u05d5\u05e3" },
+        release: { f: 8, name: "\u05e9\u05e0\u05ea \u05d4\u05d5\u05e6\u05d0\u05d4", hi: "\u05d4\u05d0\u05dc\u05d1\u05d5\u05de\u05d9\u05dd \u05d4\u05d7\u05d3\u05e9\u05d9\u05dd \u05d1\u05d9\u05d5\u05ea\u05e8 \u05e8\u05d0\u05e9\u05d5\u05e0\u05d9\u05dd", lo: "\u05d4\u05d0\u05dc\u05d1\u05d5\u05de\u05d9\u05dd \u05d4\u05d9\u05e9\u05e0\u05d9\u05dd \u05d1\u05d9\u05d5\u05ea\u05e8 \u05e8\u05d0\u05e9\u05d5\u05e0\u05d9\u05dd", none: "\u05d1\u05d9\u05e7\u05d5\u05e8\u05d5\u05ea \u05d1\u05dc\u05d9 \u05e9\u05e0\u05ea \u05d4\u05d5\u05e6\u05d0\u05d4 \u05de\u05d5\u05e4\u05d9\u05e2\u05d5\u05ea \u05d1\u05e1\u05d5\u05e3" },
+        review: { f: 10, name: "\u05e9\u05e0\u05ea \u05d4\u05d1\u05d9\u05e7\u05d5\u05e8\u05ea", hi: "\u05d4\u05d1\u05d9\u05e7\u05d5\u05e8\u05d5\u05ea \u05d4\u05d7\u05d3\u05e9\u05d5\u05ea \u05e8\u05d0\u05e9\u05d5\u05e0\u05d5\u05ea", lo: "\u05d4\u05d1\u05d9\u05e7\u05d5\u05e8\u05d5\u05ea \u05d4\u05d9\u05e9\u05e0\u05d5\u05ea \u05e8\u05d0\u05e9\u05d5\u05e0\u05d5\u05ea", none: "" }
+      };
+      var state = { key: "review", dir: "desc" };
+      var paint = function () {
+        list.innerHTML = sorted.slice(0, shown).map(function (r) { return rowHtml(r, true); }).join("");
+        more.hidden = shown >= sorted.length;
+      };
+      var apply = function () {
+        var k = KEYS[state.key], sign = state.dir === "desc" ? -1 : 1;
+        sorted = records.slice().sort(function (a, b) {
+          var x = a[k.f], y = b[k.f], mx = !x, my = !y;           // empty values always go last
+          if (mx !== my) return mx ? 1 : -1;
+          if (x !== y) return x < y ? -sign : sign;
+          // ties: the newer review first, whichever way we sort
+          return a[10] < b[10] ? 1 : a[10] > b[10] ? -1 : b[0] - a[0];
+        });
+        shown = PAGE;
+        btns.forEach(function (b) {
+          var on = b.getAttribute("data-sort") === state.key;
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          if (on) b.setAttribute("data-dir", state.dir); else b.removeAttribute("data-dir");
+        });
+        note.textContent = (state.dir === "desc" ? k.hi : k.lo) + (k.none ? ". " + k.none : "") + ". " + sorted.length.toLocaleString("he-IL") + " \u05d1\u05d9\u05e7\u05d5\u05e8\u05d5\u05ea";
+        paint();
+      };
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          var key = b.getAttribute("data-sort");
+          state = { key: key, dir: state.key === key ? (state.dir === "desc" ? "asc" : "desc") : "desc" };
+          if (!records) return;
+          apply();
+        });
+      });
+      more.addEventListener("click", function () { shown += PAGE; paint(); });
+      load().then(function () { apply(); });
+    }
   }
 
   // type-to-filter on the artist and writer indexes

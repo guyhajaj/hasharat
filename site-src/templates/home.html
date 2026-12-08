@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import tile, sleeve with context %}
+{% from "_macros.html" import sleeve, row, work with context %}
 {% set title = "השרת | The Blind Janitor" %}
 {% set desc = "ארכיון ביקורות המוזיקה של אתר השרת, 2001–2011" %}
 {% set current = "home" %}
@@ -16,42 +16,43 @@
   </div>
 </section>
 
-<section class="block">
+<section class="today" aria-labelledby="today-h">
   <div class="wrap">
-    <h2 class="h2">בציון הגבוה ביותר</h2>
-    <div class="shelf">
-      {% for r in top %}{{ tile(r, root) }}{% endfor %}
+    <div class="today-top">
+      <h2 class="h2" id="today-h">ביקורת היום</h2>
+      <time class="today-date" id="today-date" datetime="{{ today }}">{{ today | hdate }}</time>
     </div>
+    <article class="today-card g-{{ featured.gslug }}" id="today-card" data-id="{{ featured.id }}">
+      <a class="today-cover" href="{{ root }}reviews/{{ featured.id }}.html" tabindex="-1">{{ sleeve(featured) }}</a>
+      <div class="today-body">
+        <h3 class="today-title"><a href="{{ root }}reviews/{{ featured.id }}.html">{{ work(featured) }}</a></h3>
+        {% if featured.editorial %}<p class="today-ed" dir="rtl">{{ featured.editorial }}</p>{% endif %}
+        {% if featured.teaser %}<p class="today-teaser" dir="rtl">{{ featured.teaser | striptags }}</p>{% endif %}
+        <div class="today-foot">
+          <span class="today-by">מאת <bdi>{{ featured.writer_ent.name }}</bdi>{% if featured.date %}, {{ featured.date | hdate }}{% endif %}</span>
+          {% if featured.rating %}<span class="today-score" title="דירוג המבקר">{{ '%g' % featured.rating }}<small>מתוך 10</small></span>{% endif %}
+          <a class="today-go" href="{{ root }}reviews/{{ featured.id }}.html">לקריאת הביקורת</a>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
-<section class="block alt">
-  <div class="wrap split">
-    <div>
-      <h2 class="h2">לפי שנה</h2>
-      <div class="years" role="list">
-        {% for y in years %}
-        <a class="yr" role="listitem" href="{{ root }}years/{{ y }}.html" style="--k: {{ '%.3f' % ((by_year[y] | length) / peak) }}">
-          <span class="yr-n">{{ by_year[y] | length }}</span><span class="yr-bar"></span><span class="yr-l">{{ y }}</span>
-        </a>
-        {% endfor %}
-      </div>
+<section class="browse" aria-labelledby="browse-h">
+  <div class="wrap">
+    <h2 class="h2" id="browse-h">כל הביקורות</h2>
+    <div class="sortbar" role="group" aria-label="מיון הביקורות">
+      <span class="sortbar-l">מיון לפי</span>
+      <button type="button" class="sortbtn" data-sort="rating" aria-pressed="false">ציון</button>
+      <button type="button" class="sortbtn" data-sort="release" aria-pressed="false">שנת הוצאה</button>
+      <button type="button" class="sortbtn" data-sort="review" aria-pressed="true" data-dir="desc">שנת הביקורת</button>
     </div>
-    <div>
-      <h2 class="h2">לפי ז'אנר</h2>
-      <ul class="chips">
-        {% for slug, label, _ in genres %}{% if genre_counts[slug] %}
-        <li><a class="chip g-{{ slug }}" href="{{ root }}genres/{{ slug }}.html">{{ label }} <span class="chip-n">{{ genre_counts[slug] }}</span></a></li>
-        {% endif %}{% endfor %}
-      </ul>
-      <h2 class="h2 gap-top">הכותבים הפעילים ביותר</h2>
-      <ul class="plain">
-        {% for w in top_writers %}
-        <li><a href="{{ root }}writers/{{ w.id }}.html">{{ w.name }}</a> <span class="muted">{{ w.reviews | length | reviews_word }}</span></li>
-        {% endfor %}
-      </ul>
-      <p><a class="more" href="{{ root }}writers.html">כל הכותבים</a></p>
-    </div>
+    <p class="sortnote" id="sortnote" aria-live="polite">הביקורות החדשות ראשונות</p>
+    <ul class="rows two" id="browse-list">
+      {% for x in initial %}{{ row(x, root, show_release=True) }}{% endfor %}
+    </ul>
+    <p class="loadmore"><button type="button" class="more-btn" id="browse-more" hidden>הצג עוד</button></p>
+    <noscript><p class="muted">כדי למיין צריך JavaScript. אפשר לדפדף לפי <a href="{{ root }}years.html">שנים</a> או <a href="{{ root }}genres.html">ז'אנרים</a>.</p></noscript>
   </div>
 </section>
 {% endblock %}

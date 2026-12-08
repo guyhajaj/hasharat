@@ -4,7 +4,7 @@
     python3 scripts/build.py                      # full site into site/
     python3 scripts/build.py --sample 80 --out preview --fragment-home
 """
-import argparse, collections, json, os, random, re, shutil, unicodedata
+import argparse, collections, datetime, json, os, random, re, shutil, unicodedata
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -121,6 +121,53 @@ def fix_quotes(t):
     return re.sub(r"''(.+?)''", "\u201c\\1\u201d", t) if t else t
 
 
+DAILY_EPOCH = datetime.date(2026, 1, 1)
+
+
+def israel_today():
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo("Asia/Jerusalem")).date()
+    except Exception:
+        return (datetime.datetime.utcnow() + datetime.timedelta(hours=2)).date()
+
+
+def daily_order(reviews, seed=2001):
+    """One review per day, cycling through all of them. A writer does not repeat within
+    3 days and an artist not within 30 (the 'various artists' compilations are exempt).
+    Writers are drawn in proportion to how many reviews they still have, so the prolific
+    ones don't pile up at the end of the cycle."""
+    rng = random.Random(seed)
+    pool = collections.defaultdict(list)          # writer id -> reviews not yet used
+    for r in sorted(reviews, key=lambda x: x["id"]):
+        pool[r["writer_ent"]["id"]].append(r)
+    for lst in pool.values():
+        rng.shuffle(lst)
+    order, recent_w, recent_a = [], [], []
+    left = sum(len(v) for v in pool.values())
+    while left:
+        banned_w = set(recent_w[-3:])
+        banned_a = set(recent_a[-30:])
+        weights, picks = [], []
+        for w, lst in pool.items():
+            if not lst or w in banned_w:
+                continue
+            # first review of this writer whose artist is not on cooldown
+            for i, r in enumerate(lst):
+                k = norm(r["artist"]["name"])
+                if k == "various artists" or k not in banned_a:
+                    picks.append((w, i)); weights.append(len(lst)); break
+        if not picks:                             # only possible near the very end: relax the rules
+            picks = [(w, 0) for w, lst in pool.items() if lst]
+            weights = [len(pool[w]) for w, _ in picks]
+        w, i = rng.choices(picks, weights)[0]
+        r = pool[w].pop(i)
+        left -= 1
+        order.append(r["id"])
+        recent_w.append(w); recent_a.append(norm(r["artist"]["name"]))
+    return order
+
+
 class Site:
     def __init__(self, reviews, comments=True, covers=None):
         self.reviews = {}
@@ -222,8 +269,12 @@ def main():
     peak = max((len(site.by_year[y]) for y in years), default=1)
     writers_sorted = sorted(site.writers.values(), key=lambda w: (-len(w["reviews"]), norm(w["name"])))
 
-    home_ctx = dict(top=top, years=years, by_year=site.by_year, peak=peak, top_writers=writers_sorted[:8],
-                    genre_counts={s: len(site.by_genre.get(s, [])) for s, _, _ in GENRES})
+    daily = daily_order(list(site.reviews.values()))
+    with open(os.path.join(out, "daily.json"), "w", encoding="utf-8") as f:
+        json.dump({"epoch": DAILY_EPOCH.isoformat(), "tz": "Asia/Jerusalem", "ids": daily}, f, separators=(",", ":"))
+    today = israel_today()
+    featured = site.reviews[daily[(today - DAILY_EPOCH).days % len(daily)]]
+    home_ctx = dict(featured=featured, today=today.isoformat(), initial=allr[:30])
     env_home = env.get_template("home.html")
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
         f.write(env_home.render(root="", fragment=args.fragment_home, **home_ctx))
@@ -260,7 +311,8 @@ def main():
     render("about.html", "about.html", "")
 
     records = [[r["id"], r["artist"]["name"], r["album"] or "", r["editorial"] or "", r["writer_ent"]["name"], r["gslug"],
-                int((r["date"] or "0")[:4]), r.get("rating")] for r in allr]
+                int((r["date"] or "0")[:4]), r.get("rating"),
+                r["year"] if r.get("year") and r["year"] >= 1920 else 0, r.get("cover_file") or "", r["date"] or ""] for r in allr]
     with open(os.path.join(out, "search.json"), "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(site.reviews)} reviews, {len(site.artists)} artists, {len(site.writers)} writers, {n_pages} pages -> {out}/")
