@@ -21,7 +21,7 @@
 <article class="wrap rv">
   <header class="rv-head">
     <p class="crumbs"><a href="{{ root }}genres/{{ r.gslug }}.html">{{ r.glabel }}</a></p>
-    <h1 class="rv-title" dir="rtl"><bdi><a href="{{ root }}artists/{{ r.artist.id }}.html"><bdi>{{ r.artist.name }}</bdi></a>{% if r.album %} &ndash; <bdi>{{ r.album }}</bdi>{% endif %}</bdi></h1>
+    <h1 class="rv-title" dir="rtl"><span class="work" dir="ltr"><a href="{{ root }}artists/{{ r.artist.id }}.html"><bdi>{{ r.artist.name }}</bdi></a>{% if r.album %} &ndash; <bdi>{{ r.album }}</bdi>{% endif %}</span></h1>
     <p class="rv-by">מאת <bdi><a href="{{ root }}writers/{{ r.writer_ent.id }}.html">{{ r.writer_ent.name }}</a></bdi>{% if r.date %}, {{ r.date | hdate }}{% endif %}</p>
   </header>
 

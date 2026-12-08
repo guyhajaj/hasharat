@@ -259,8 +259,8 @@ a:hover { text-decoration-color: var(--accent); }
 .sortbtn { font: 700 1rem/1 var(--f-ui); padding: .7rem 1rem; min-height: 2.75rem; background: var(--surface); color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: .55rem; }
 .sortbtn:hover { background: var(--tint); }
 .sortbtn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.sortbtn[data-dir]::after { content: ""; width: .55rem; height: .55rem; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; transform: translateY(-.1rem) rotate(45deg); }
-.sortbtn[data-dir="asc"]::after { transform: translateY(.1rem) rotate(-135deg); }
+.sortbtn[data-dir]::after { content: "\2193"; font-size: 1.15em; line-height: 1; }
+.sortbtn[data-dir="asc"]::after { content: "\2191"; }
 .sortbtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .sortnote { margin: .75rem 0 1rem; color: var(--ink-2); font-size: .95rem; min-height: 1.4em; }
 .rows.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
@@ -268,3 +268,6 @@ a:hover { text-decoration-color: var(--accent); }
 .loadmore { text-align: center; margin: 2rem 0 0; }
 .more-btn { font: 700 1rem var(--f-ui); padding: .8rem 2rem; background: var(--surface); border: 1px solid var(--ink); border-radius: .25rem; cursor: pointer; color: var(--ink); }
 .more-btn:hover { background: var(--ink); color: var(--paper); }
+
+/* "Artist \2013 Album" always reads in that order from the left, whatever the language */
+.work { unicode-bidi: isolate; }

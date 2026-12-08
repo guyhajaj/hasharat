@@ -22,7 +22,7 @@
     var d = new Date(iso + "T12:00:00Z");
     try { return d.toLocaleDateString("he-IL", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); } catch (_) { return iso; }
   }
-  function work(r) { return "<bdi><bdi>" + esc(r[1]) + "</bdi>" + (r[2] ? " \u2013 <bdi>" + esc(r[2]) + "</bdi>" : "") + "</bdi>"; }
+  function work(r) { return '<span class="work" dir="ltr"><bdi>' + esc(r[1]) + "</bdi>" + (r[2] ? " \u2013 <bdi>" + esc(r[2]) + "</bdi>" : "") + "</span>"; }
   function sleeve(r, small) {
     var inner = r[9]
       ? '<img src="' + root + "img/" + esc(r[9]) + '" alt="" loading="lazy">'
