@@ -79,6 +79,48 @@ def choose_sample(reviews, n):
     return list(picked.values())[:n] if len(picked) > n else list(picked.values())
 
 
+SMALL = {"a", "an", "the", "and", "but", "or", "nor", "for", "on", "at", "to", "from", "by", "of", "in", "with", "as", "vs", "vs.", "per", "via"}
+ACRONYMS = {"dj", "mc", "pj", "tk", "uk", "usa", "tv", "ep", "lp", "cd", "dvd", "ii", "iii", "iv", "vi", "vii", "viii", "ix", "nyc", "mtv", "bbc", "nme", "r&b", "u2", "ufo", "uk."}
+
+
+def title_case(s):
+    """Title-case English names that the old site stored in lowercase. Hebrew, and words
+    that already carry capitals (MF DOOM, McCartney), are left exactly as written."""
+    if not s or not re.search(r"[A-Za-z]", s):
+        return s
+    parts = re.split(r"(\s+)", s)
+    out, first = [], True
+    for tok in parts:
+        if not tok.strip():
+            out.append(tok); continue
+        m = re.match(r"^([^A-Za-z]*)([A-Za-z][A-Za-z'\u2019.&-]*)(.*)$", tok)
+        if not m:
+            out.append(tok)
+            if tok in ("-", "\u2013", "\u2014"):
+                first = True
+            continue
+        pre, word, post = m.groups()
+        if word != word.lower():
+            new = word
+        elif word == "ac/dc":
+            new = "AC/DC"
+        elif word in ACRONYMS:
+            new = word.upper()
+        elif word in SMALL and not first and not (pre and pre[-1] in "([\"") :
+            new = word
+        else:
+            new = re.sub(r"(^|[-/.])([a-z])", lambda k: k.group(1) + k.group(2).upper(), word)
+        out.append(pre + new + post)
+        first = post.endswith(":")
+    res = re.sub(r"(?i)\bac/dc\b", "AC/DC", "".join(out))
+    # a trailing small word still gets a capital ("What It Is For" style)
+    return re.sub(r"\b([a-z])([a-z]*)(\W*)$", lambda k: k.group(1).upper() + k.group(2) + k.group(3), res) if re.search(r"[A-Za-z]$", res) and res.split()[-1] in SMALL else res
+
+
+def fix_quotes(t):
+    return re.sub(r"''(.+?)''", "\u201c\\1\u201d", t) if t else t
+
+
 class Site:
     def __init__(self, reviews, comments=True, covers=None):
         self.reviews = {}
@@ -86,8 +128,12 @@ class Site:
         alias_artist, alias_writer = {}, {}
         for r in sorted(reviews, key=lambda x: x["id"]):
             a = dict(r["artists"][0])
-            a["name"] = a["name"].strip() or "ללא אמן מוגדר"
+            a["name"] = title_case(a["name"].strip()) or "ללא אמן מוגדר"
             key = norm(a["name"])
+            r["album"] = title_case((r["album"] or "").strip()) or None
+            r["body"] = [fix_quotes(p) for p in r["body"]]
+            r["teaser"] = fix_quotes(r["teaser"])
+            r["title"] = title_case(fix_quotes((r["title"] or "").strip())) or None
             ent = self.artists.setdefault(key, {"id": a["id"], "name": a["name"], "reviews": []})
             ent["id"] = min(ent["id"], a["id"]) if a["id"] else ent["id"]
             alias_artist[(a["id"], key)] = ent
@@ -97,7 +143,8 @@ class Site:
             went = self.writers.setdefault(wk, {"id": w["id"], "name": w["name"], "reviews": []})
             went["id"] = min(went["id"], w["id"]) if w["id"] else went["id"]
             r["artist"], r["writer_ent"] = ent, went
-            r["heading"] = r["title"] or r["album"] or ent["name"]
+            r["heading"] = ent["name"] + (" \u2013 " + r["album"] if r["album"] else "")
+            r["editorial"] = r["title"] if r["title"] and r["title"].lower() != (r["album"] or "").lower() and r["title"].lower() != ent["name"].lower() else None
             if r["date"] and r["date"][:4] < "2000":
                 r["date"] = None  # the old site stored a placeholder date for a few pages
             slug = GENRE_SLUG.get(r["genre"], "other")
@@ -212,7 +259,7 @@ def main():
     render("search.html", "search.html", "")
     render("about.html", "about.html", "")
 
-    records = [[r["id"], r["artist"]["name"], r["album"] or "", r["title"] or "", r["writer_ent"]["name"], r["gslug"],
+    records = [[r["id"], r["artist"]["name"], r["album"] or "", r["editorial"] or "", r["writer_ent"]["name"], r["gslug"],
                 int((r["date"] or "0")[:4]), r.get("rating")] for r in allr]
     with open(os.path.join(out, "search.json"), "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, separators=(",", ":"))

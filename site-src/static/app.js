@@ -59,8 +59,7 @@
         out.innerHTML = hits.slice(0, 60).map(function (h) {
           var r = h[1];
           return '<li class="row"><a class="row-cover" tabindex="-1" href="' + root + "reviews/" + r[0] + '.html"><span class="sleeve sm g-' + r[5] + '"><span class="sl-init">' + esc((r[1] || "·").replace(/^the /i, "").charAt(0).toUpperCase()) + "</span></span></a>" +
-            '<div class="row-main"><a class="row-title" dir="auto" href="' + root + "reviews/" + r[0] + '.html">' + esc(r[3] || r[2]) + "</a>" +
-            '<div class="row-sub"><bdi>' + esc(r[1]) + "</bdi>" + (r[2] ? " :: <bdi>" + esc(r[2]) + "</bdi>" : "") + "</div>" +
+            '<div class="row-main"><a class="row-title" href="' + root + "reviews/" + r[0] + '.html"><bdi><bdi>' + esc(r[1]) + "</bdi>" + (r[2] ? " \u2013 <bdi>" + esc(r[2]) + "</bdi>" : "") + "</bdi></a>" +
             '<div class="row-sub">מאת <bdi>' + esc(r[4]) + "</bdi>" + (r[6] ? ", " + r[6] : "") + "</div></div>" + (r[7] ? '<span class="score">' + r[7] + "</span>" : "") + "</li>";
         }).join("");
       });

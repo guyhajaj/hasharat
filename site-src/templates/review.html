@@ -1,15 +1,15 @@
 {% extends "base.html" %}
-{% from "_macros.html" import sleeve, row with context %}
+{% from "_macros.html" import sleeve, row, work with context %}
 {% macro thread(items) %}
 <ol class="thread">
   {% for c in items %}
   <li class="cm depth-{{ c.depth }}" id="c{{ c.id }}">
     <div class="cm-head">
-      {% if c.title %}<span class="cm-title" dir="auto">{{ c.title }}</span>{% endif %}
+      {% if c.title %}<span class="cm-title" dir="rtl">{{ c.title }}</span>{% endif %}
       <span class="cm-by">{{ c.nick }}</span>
       {% if c.date %}<time datetime="{{ c.date }}">{{ c.date | hdate }}</time>{% endif %}
     </div>
-    <div class="cm-text" dir="auto">{{ c.text | safe }}</div>
+    <div class="cm-text" dir="rtl">{{ c.text | safe }}</div>
     {% if c.replies %}{{ thread(c.replies) }}{% endif %}
   </li>
   {% endfor %}
@@ -21,8 +21,7 @@
 <article class="wrap rv">
   <header class="rv-head">
     <p class="crumbs"><a href="{{ root }}genres/{{ r.gslug }}.html">{{ r.glabel }}</a></p>
-    <h1 class="rv-title" dir="auto">{{ r.heading }}</h1>
-    <p class="rv-work"><a href="{{ root }}artists/{{ r.artist.id }}.html" dir="auto">{{ r.artist.name }}</a>{% if r.album %} :: <bdi>{{ r.album }}</bdi>{% endif %}</p>
+    <h1 class="rv-title" dir="rtl"><bdi><a href="{{ root }}artists/{{ r.artist.id }}.html"><bdi>{{ r.artist.name }}</bdi></a>{% if r.album %} &ndash; <bdi>{{ r.album }}</bdi>{% endif %}</bdi></h1>
     <p class="rv-by">מאת <bdi><a href="{{ root }}writers/{{ r.writer_ent.id }}.html">{{ r.writer_ent.name }}</a></bdi>{% if r.date %}, {{ r.date | hdate }}{% endif %}</p>
   </header>
 
@@ -48,9 +47,10 @@
     </aside>
 
     <div class="rv-main">
-      {% if r.teaser %}<p class="standfirst" dir="auto">{{ r.teaser | safe }}</p>{% endif %}
-      <div class="prose">
-        {% for p in r.body %}<p dir="auto">{{ p | safe }}</p>{% endfor %}
+      {% if r.teaser %}<p class="standfirst" dir="rtl">{{ r.teaser | safe }}</p>{% endif %}
+      <div class="prose" dir="rtl">
+        {% if r.editorial %}<h2 class="editorial" dir="rtl">{{ r.editorial }}</h2>{% endif %}
+        {% for p in r.body %}<p dir="rtl">{{ p | safe }}</p>{% endfor %}
       </div>
     </div>
   </div>
