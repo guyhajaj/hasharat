@@ -1,4 +1,4 @@
-{% macro work(r) -%}<span class="work" dir="ltr"><bdi>{{ r.artist.name }}</bdi>{% if r.album %} &ndash; <bdi>{{ r.album }}</bdi>{% endif %}</span>{%- endmacro %}
+{% macro work(r) -%}<span class="work" dir="{{ r.artist.name | dirof }}"><bdi>{{ r.artist.name }}</bdi>{% if r.album %} &ndash; <bdi>{{ r.album }}</bdi>{% endif %}</span>{%- endmacro %}
 
 {% macro sleeve(r, size='') -%}
 <span class="sleeve g-{{ r.gslug }}{{ ' ' ~ size if size }}" aria-hidden="true">

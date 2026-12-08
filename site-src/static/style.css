@@ -269,5 +269,5 @@ a:hover { text-decoration-color: var(--accent); }
 .more-btn { font: 700 1rem var(--f-ui); padding: .8rem 2rem; background: var(--surface); border: 1px solid var(--ink); border-radius: .25rem; cursor: pointer; color: var(--ink); }
 .more-btn:hover { background: var(--ink); color: var(--paper); }
 
-/* "Artist \2013 Album" always reads in that order from the left, whatever the language */
+/* "Artist \2013 Album": the line takes the direction of its first word, so artist comes first when reading, in Hebrew (from the right) and in English (from the left) */
 .work { unicode-bidi: isolate; }

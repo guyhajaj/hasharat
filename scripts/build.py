@@ -168,6 +168,14 @@ def daily_order(reviews, seed=2001):
     return order
 
 
+def dirof(name):
+    """Direction of a name from its first letter: Hebrew reads right to left, everything else left to right."""
+    for ch in name or "":
+        if ch.isalpha():
+            return "rtl" if "\u0590" <= ch <= "\u05ff" else "ltr"
+    return "rtl"
+
+
 class Site:
     def __init__(self, reviews, comments=True, covers=None):
         self.reviews = {}
@@ -250,7 +258,7 @@ def main():
 
     env = Environment(loader=FileSystemLoader(os.path.join(SRC, "templates")), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
-    env.filters.update(hdate=hdate, reviews_word=reviews_word, format_num=lambda n: f"{n:,}")
+    env.filters.update(dirof=dirof, hdate=hdate, reviews_word=reviews_word, format_num=lambda n: f"{n:,}")
     env.globals.update(genre_label=GENRE_LABEL, genres=GENRES, site_stats={
         "reviews": len(site.reviews), "artists": len(site.artists), "writers": len(site.writers),
         "comments": sum(r["ncomments"] for r in site.reviews.values())})
