@@ -83,6 +83,18 @@ Trial run prints sensible numbers; the review page works offline in a browser ex
 - O7 Reviews with no artist go straight to the manual list (default).
 Ask these together in ONE AskUserQuestion batch (max 4 questions per call; use two calls if needed), then wait for "build".
 
+### Decided (2026-12-10)
+- O1: User-Agent `hasharat-archive/1.0 (https://github.com/guyhajaj/hasharat)`.
+- O3: cover images stay OUT of git (`archive/images-hires/` is in `.gitignore`); the owner uploads that folder to the subdomain himself. `archive/covers-hires.json` (small) IS committed, so the build knows which reviews have a cover without the files. Stored full size is capped at 1200 px.
+- O4: the Mac script makes `<id>-1000.jpg` (page) and `<id>-400.jpg` (grid) with `sips`, in the same ignored folder.
+- O5: Hebrew names are searched like any other. O6: 6 candidates. O7: no-artist reviews go straight to the manual list.
+- Candidates without CAA art are shown greyed out (not selectable) on the review page; the page detects this from the live thumbnail. If every candidate of an album has no art, the page records "noart" and `fetch-choices` puts it on the manual list as no-cover-art.
+- Hand-found covers: drop `<review id>.jpg/.jpeg/.png` into `archive/images-hires/` and run `python3 tools/covers.py add-manual` (scan and fetch-choices also pick them up). They always win.
+
+### Segment 2 notes (build.py)
+- Read `archive/covers-hires.json`; link covers as `covers/<id>-400.jpg` (grid/sleeves) and `covers/<id>-1000.jpg` (review page). The owner uploads the contents of `archive/images-hires/` to `<site>/covers/`. If the folder exists locally, the build may copy it into the output for local preview.
+- Real covers cannot be fetched in Claude's sandbox: check the build with a few dummy images.
+
 ## 14. Build order
 Segment 1: `tools/covers.py` (scan, trial mode, resume, manual list, review page generator, fetch-choices) with offline tests using mocked responses.
 Segment 2: `scripts/build.py` changes and a sample rebuild check.

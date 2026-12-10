@@ -21,7 +21,8 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 - Archive download (Actions): reviews 2,290/2,290, letters 48/49, writers 374/498.
 
 ## Running / in progress
-- Nothing is running. Side-track, abandoned: `tools/fetch_covers.py` and `tools/covers*.csv/json` fetch the old site's 200 px images from archive.org. They are NOT part of the cover upgrade; ignore them and do not use `archive/images/`.
+- Cover upgrade, segment 1 BUILT: `tools/covers.py` (scan, `--trial`, fetch-choices, add-manual) + `tools/test_covers.py` (offline, mocked; `python3 tools/test_covers.py`). Next: the owner runs `python3 tools/covers.py scan --trial 30` on the Mac and reports the numbers; then segment 2 (`scripts/build.py`). Decisions are in `tools/COVERS-PLAN.md` section 13.
+- Side-track, abandoned: `tools/fetch_covers.py` and `tools/covers*.csv/json` fetch the old site's 200 px images from archive.org. They are NOT part of the cover upgrade; ignore them and do not use `archive/images/`.
 
 ## Pending
 1. Cover upgrade: MusicBrainz + Cover Art Archive at 1200 px, completely independent of the old archive images. Full spec: `tools/COVERS-PLAN.md` (read it all).
