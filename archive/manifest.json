@@ -83,6 +83,13 @@
 "timestamp": "20071108192647",
 "warnings": false
 },
+"letters/g": {
+"file": "archive/pages/letters/g.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=g",
+"timestamp": "20071108192801",
+"warnings": false
+},
 "letters/g1": {
 "file": "archive/pages/letters/g1.html",
 "kind": "letters",
@@ -172,6 +179,13 @@
 "kind": "letters",
 "original": "http://hasharat.co.il/html/letter.php?le=n",
 "timestamp": "20071108192552",
+"warnings": false
+},
+"letters/n1": {
+"file": "archive/pages/letters/n1.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=n1",
+"timestamp": "20071108175150",
 "warnings": false
 },
 "letters/num": {
@@ -291,6 +305,13 @@
 "kind": "letters",
 "original": "http://hasharat.co.il/html/letter.php?le=v1",
 "timestamp": "20071108191651",
+"warnings": false
+},
+"letters/w": {
+"file": "archive/pages/letters/w.html",
+"kind": "letters",
+"original": "http://hasharat.co.il/html/letter.php?le=w",
+"timestamp": "20071108192347",
 "warnings": false
 },
 "letters/x": {
@@ -5753,6 +5774,13 @@
 "timestamp": "20160418120637",
 "warnings": false
 },
+"reviews/20107": {
+"file": "archive/pages/reviews/20107.html",
+"kind": "reviews",
+"original": "http://hasharat.co.il/html/article_20107.php",
+"timestamp": "20160418120858",
+"warnings": false
+},
 "reviews/2011": {
 "file": "archive/pages/reviews/2011.html",
 "kind": "reviews",
@@ -7909,6 +7937,13 @@
 "timestamp": "20160304000343",
 "warnings": false
 },
+"reviews/21845": {
+"file": "archive/pages/reviews/21845.html",
+"kind": "reviews",
+"original": "http://hasharat.co.il/html/article_21845.php",
+"timestamp": "20160422220108",
+"warnings": false
+},
 "reviews/2185": {
 "file": "archive/pages/reviews/2185.html",
 "kind": "reviews",
@@ -8728,6 +8763,13 @@
 "timestamp": "20160408222228",
 "warnings": false
 },
+"reviews/22386": {
+"file": "archive/pages/reviews/22386.html",
+"kind": "reviews",
+"original": "http://hasharat.co.il/html/article_22386.php",
+"timestamp": "20160418080425",
+"warnings": false
+},
 "reviews/2239": {
 "file": "archive/pages/reviews/2239.html",
 "kind": "reviews",
@@ -8971,6 +9013,13 @@
 "kind": "reviews",
 "original": "http://hasharat.co.il/html/article_22573.php",
 "timestamp": "20160322101502",
+"warnings": false
+},
+"reviews/22579": {
+"file": "archive/pages/reviews/22579.html",
+"kind": "reviews",
+"original": "http://hasharat.co.il/html/article_22579.php",
+"timestamp": "20160418121026",
 "warnings": false
 },
 "reviews/2258": {
@@ -9785,6 +9834,13 @@
 "timestamp": "20160418120440",
 "warnings": false
 },
+"reviews/23182": {
+"file": "archive/pages/reviews/23182.html",
+"kind": "reviews",
+"original": "http://hasharat.co.il/html/article_23182.php",
+"timestamp": "20160405202138",
+"warnings": false
+},
 "reviews/2319": {
 "file": "archive/pages/reviews/2319.html",
 "kind": "reviews",
@@ -10217,6 +10273,13 @@
 "kind": "reviews",
 "original": "http://hasharat.co.il/html/article_2342.php",
 "timestamp": "20160418142759",
+"warnings": false
+},
+"reviews/23423": {
+"file": "archive/pages/reviews/23423.html",
+"kind": "reviews",
+"original": "http://hasharat.co.il/html/article_23423.php",
+"timestamp": "20160409032141",
 "warnings": false
 },
 "reviews/23427": {
