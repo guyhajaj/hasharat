@@ -286,7 +286,14 @@ def main():
         reviews = choose_sample(reviews, args.sample)
 
     covers = find_covers(reviews, os.path.join(ROOT, "archive"), os.path.join(args.out, "img"))
+    profiles = {}
+    wpath = os.path.join(ROOT, "data", "writers.json")
+    if os.path.exists(wpath):
+        with open(wpath, encoding="utf-8") as f:
+            profiles = {w["id"]: w for w in json.load(f)}
     site = Site(reviews, comments=not args.no_comments, covers=covers)
+    for w in site.writers.values():
+        w["profile"] = profiles.get(w["id"])
     out = args.out
     shutil.rmtree(out, ignore_errors=True)
     for d in ("reviews", "artists", "writers", "genres", "years", "labels", "types", "released", "assets"):

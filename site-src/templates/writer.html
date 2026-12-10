@@ -8,6 +8,12 @@
   <p class="crumbs"><a href="{{ root }}writers.html">כותבים</a></p>
   <h1 class="h1" dir="auto">{{ w.name }}</h1>
   <p class="lede">{{ w.reviews | length | reviews_word }}{% if span %}, {% if span[0] == span[1] %}ב-{{ span[0] }}{% else %}בין {{ span[0] }} ל-{{ span[1] }}{% endif %}{% endif %}</p>
+  {% if w.profile and (w.profile.bio or w.profile.home) %}
+  <div class="profile" dir="rtl">
+    {% if w.profile.bio %}<p class="profile-bio">{{ w.profile.bio | safe }}</p>{% endif %}
+    {% if w.profile.home %}<p class="profile-home">עמוד אישי: <a href="{{ w.profile.home }}" rel="nofollow noopener">{{ w.profile.home }}</a></p>{% endif %}
+  </div>
+  {% endif %}
 </div>
 <div class="wrap">
   <div class="tiles">
