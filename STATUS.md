@@ -1,0 +1,39 @@
+# hasharat.co.il rebuild: status
+
+Read-only static archive of the Hebrew music-review site "The Blind Janitor" (השרת), rebuilt from the Wayback Machine.
+Goal: static HTML + JSON, later hosted on a subdomain at the owner's DreamHost (deploy via GitHub Actions with limited login in repo Secrets; never ask for credentials in chat).
+Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews with by-artist and by-reviewer indexes, 2) magazine articles and lists, 3) forum.
+
+## Working agreement with the owner
+- Changes are batched: discuss and keep a running list; do not write scripts or files until the owner says "build". Ask if there are enough changes to build. Build in segments to save usage.
+- If anything is ambiguous, ask first; always include a "Let Claude guess" option.
+- Suggest a new chat with a handoff summary when a chat gets long (~20 messages).
+- GitHub Actions budget: total cap is set in `scripts/budget.py` (LIMIT = 800) and is USED UP. Do not raise it or start Actions runs without the owner giving a new number.
+- Heavy downloads happen outside Actions (the owner runs scripts on their Mac, or another agent with a terminal).
+
+## Done
+- Extraction (`scripts/extract.py`, `scripts/extract_writers.py`) to UTF-8 `data/reviews.json` (2,284 reviews, 18,637 comments, emails removed) and `data/writers.json` (372 profiles).
+- Site generator `scripts/build.py` + `site-src/` (Jinja2). Design "Cover Wall" (dark, Rubik font, placeholder art per review). Run: `python3 scripts/build.py --out .out`.
+- Review pages: heading is always "Artist – Album" (artist first, direction follows the artist's name); editor's title is a lower heading above the first paragraph; paragraphs right-aligned. English names in title case.
+- Home: sort by rating / release year / review year with up/down arrows; "Review of the Day" changes at Israel midnight (`daily.json`).
+- Linked genre, type, label, release year and review year on each review; label, type and release-year listing pages. Source data has only one genre per review and no free-form tags.
+- Comments shown with commenter nicknames; a nickname matching a writer links to the writer page. Writer profiles shown on writer pages.
+- Archive download (Actions): reviews 2,290/2,290, letters 48/49, writers 374/498.
+
+## Running / in progress
+- The owner is running `tools/fetch_covers.py` on their Mac to fetch the old covers (the old site only ever had images up to 200 px). They will `git push` `archive/images` and `archive/manifest.json`.
+
+## Pending
+1. Cover upgrade (see `tools/COVERS-PLAN.md`).
+2. Download the remaining 124 writer pages + 1 letter page, and writer photos (not via Actions unless the owner raises the cap).
+3. Later downloads: articles, lists, live, magazine, forum.
+4. Deployment to DreamHost (add UTF-8 `.htaccess`; optional redirects from old URLs); a takedown-contact note for writers and commenters.
+5. Optional: full-text search; more writer bios.
+
+## Data notes
+11 artist names merged; 14 reviews without an artist; review 2077 excluded (no body); 948 reviews without a critic rating; 40 without a genre.
+
+## Handy facts
+- `search.json` record: [id, artist, album, editorial title, writer, genre slug, review year, rating, release year, cover file, date ISO, art string, genre label].
+- Covers: `tools/covers.csv` (one row per review, archive.org links), `tools/covers.json`, `tools/covers-missing.json` (48 reviews with no archived cover). `scripts/build.py` finds covers through `archive/manifest.json` (key "images" + image path) and files in `archive/images/<sha1(key)[:16]><ext>`.
+- Sandbox used by Claude cannot reach archive.org, so downloads cannot be tested there.
