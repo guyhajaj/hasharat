@@ -16372,6 +16372,48 @@
 "timestamp": "20160426141722",
 "warnings": false
 },
+"writers/1015": {
+"file": "archive/pages/writers/1015.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=1015",
+"timestamp": "20151209061009",
+"warnings": false
+},
+"writers/1049": {
+"file": "archive/pages/writers/1049.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=1049",
+"timestamp": "20160405232404",
+"warnings": false
+},
+"writers/1055": {
+"file": "archive/pages/writers/1055.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=1055",
+"timestamp": "20160405202154",
+"warnings": false
+},
+"writers/1064": {
+"file": "archive/pages/writers/1064.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=1064",
+"timestamp": "20160528025249",
+"warnings": false
+},
+"writers/1073": {
+"file": "archive/pages/writers/1073.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=1073",
+"timestamp": "20160527204741",
+"warnings": false
+},
+"writers/1077": {
+"file": "archive/pages/writers/1077.html",
+"kind": "writers",
+"original": "http://www.hasharat.co.il/html/writer.php?writerid=1077",
+"timestamp": "20160310205758",
+"warnings": false
+},
 "writers/22": {
 "file": "archive/pages/writers/22.html",
 "kind": "writers",
@@ -17504,6 +17546,34 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=937",
 "timestamp": "20160405212227",
+"warnings": false
+},
+"writers/954": {
+"file": "archive/pages/writers/954.html",
+"kind": "writers",
+"original": "http://www.hasharat.co.il/html/writer.php?writerid=954",
+"timestamp": "20160311134659",
+"warnings": false
+},
+"writers/975": {
+"file": "archive/pages/writers/975.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=975",
+"timestamp": "20160426181704",
+"warnings": false
+},
+"writers/976": {
+"file": "archive/pages/writers/976.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=976",
+"timestamp": "20160628061224",
+"warnings": false
+},
+"writers/990": {
+"file": "archive/pages/writers/990.html",
+"kind": "writers",
+"original": "http://www.hasharat.co.il:80/html/writer.php?writerid=990",
+"timestamp": "20160315173516",
 "warnings": false
 }
 }
