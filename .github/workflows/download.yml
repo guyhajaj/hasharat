@@ -23,6 +23,8 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 -I scripts/budget.py
       - if: steps.budget.outputs.minutes > 2
+        env:
+          PAGES_ONLY: "1"  # remove when the owner approves the cover images
         timeout-minutes: ${{ fromJSON(steps.budget.outputs.minutes || '1') }}
         run: python3 -I scripts/download.py "${{ steps.budget.outputs.minutes }}"
       - name: Final save

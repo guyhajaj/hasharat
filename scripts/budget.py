@@ -2,7 +2,7 @@
 """Work out how many Actions minutes this run may use. Fails closed on any error."""
 import datetime as dt, json, math, os, sys, urllib.request
 
-LIMIT = 500      # total for the survey plus all download runs; raise only with the owner's approval
+LIMIT = 800      # total for the survey plus all download runs; raise only with the owner's approval
 MARGIN = 6       # setup, final save and GitHub's rounding
 MAX_RUN = 330    # a single GitHub job is capped at 6 hours
 

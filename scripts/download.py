@@ -246,6 +246,8 @@ class Run:
             for (kind, ident), group in pages:
                 if not self.page(kind, ident, group):
                     return
+            if os.environ.get("PAGES_ONLY") == "1":
+                return  # covers wait for the owner's go-ahead
             images = collections.defaultdict(list)
             for r in rows:
                 host = (urllib.parse.urlsplit(r["original"]).hostname or "").removeprefix("www.")
