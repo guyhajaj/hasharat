@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% set title = "לייבלים | השרת" %}
+{% set desc = "ביקורות לפי חברת תקליטים" %}
+{% set current = "labels" %}
+{% block content %}
+<div class="wrap page-head">
+  <h1 class="h1">לייבלים</h1>
+  <p class="lede">{{ labels | length | format_num }} חברות תקליטים, מהנפוצה ביותר לפחות נפוצה.</p>
+  <label class="sr" for="filter">סינון לפי שם</label>
+  <input id="filter" class="filter" type="search" placeholder="סינון לפי שם" data-filter="#l-list" autocomplete="off">
+</div>
+<div class="wrap" id="l-list">
+  <ul class="names wide" data-group>
+    {% for l in labels %}
+    <li data-item="{{ l.name | lower }}"><a href="{{ root }}labels/{{ l.id }}.html" dir="auto">{{ l.name }}</a> <span class="muted n">{{ l.reviews | length | reviews_word }}</span></li>
+    {% endfor %}
+  </ul>
+  <p class="empty" hidden data-empty>לא נמצא לייבל בשם הזה.</p>
+</div>
+{% endblock %}

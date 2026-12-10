@@ -228,6 +228,22 @@ class Site:
             ent["reviews"].sort(key=lambda x: (x["date"] or "", x["id"]), reverse=True)
         self.by_genre = collections.defaultdict(list)
         self.by_year = collections.defaultdict(list)
+        self.labels, self.by_release = {}, collections.defaultdict(list)
+        types = collections.Counter(r["type"] for r in self.reviews.values() if r["type"])
+        self.types = {t: {"id": i + 1, "name": t, "reviews": []} for i, (t, _) in enumerate(types.most_common())}
+        for r in sorted(self.reviews.values(), key=lambda x: (x["date"] or "", x["id"]), reverse=True):
+            if r["label"] and r["label"]["name"].strip():
+                nm = title_case(r["label"]["name"].strip())
+                lab = self.labels.setdefault(norm(nm), {"id": r["label"]["id"], "name": nm, "reviews": []})
+                lab["reviews"].append(r)
+                r["label_ent"] = lab
+            else:
+                r["label_ent"] = None
+            r["type_ent"] = self.types.get(r["type"]) if r["type"] else None
+            if r["type_ent"]:
+                r["type_ent"]["reviews"].append(r)
+            if r.get("year") and r["year"] >= 1920:
+                self.by_release[r["year"]].append(r)
         for r in sorted(self.reviews.values(), key=lambda x: (x["date"] or "", x["id"]), reverse=True):
             self.by_genre[r["gslug"]].append(r)
             self.by_year[(r["date"] or "0000")[:4]].append(r)
@@ -263,7 +279,7 @@ def main():
     site = Site(reviews, comments=not args.no_comments, covers=covers)
     out = args.out
     shutil.rmtree(out, ignore_errors=True)
-    for d in ("reviews", "artists", "writers", "genres", "years", "assets"):
+    for d in ("reviews", "artists", "writers", "genres", "years", "labels", "types", "released", "assets"):
         os.makedirs(os.path.join(out, d))
     shutil.copytree(os.path.join(SRC, "static"), os.path.join(out, "assets"), dirs_exist_ok=True)
     find_covers(reviews, os.path.join(ROOT, "archive"), os.path.join(out, "img"), copy=True)
@@ -327,6 +343,17 @@ def main():
     render("years.html", "years.html", "", years=years, by_year=site.by_year, peak=peak)
     for y in years:
         render("list.html", f"years/{y}.html", "../", heading=y, kind="שנה", items=site.by_year[y], gslug=None)
+    labels_sorted = sorted(site.labels.values(), key=lambda l: (-len(l["reviews"]), sort_key(l["name"])))
+    render("labels.html", "labels.html", "", labels=labels_sorted)
+    for l in labels_sorted:
+        render("list.html", f"labels/{l['id']}.html", "../", heading=l["name"], kind="לייבל", items=l["reviews"], gslug=None,
+               crumb=("לייבלים", "labels.html", "labels"))
+    for t in site.types.values():
+        render("list.html", f"types/{t['id']}.html", "../", heading=t["name"], kind="סוג", items=t["reviews"], gslug=None,
+               crumb=("ביקורות לפי סוג", "index.html", "home"))
+    for y, items in site.by_release.items():
+        render("list.html", f"released/{y}.html", "../", heading=f"אלבומים שיצאו ב-{y}", kind="שנת הוצאה", items=items, gslug=None,
+               crumb=("שנים", "years.html", "years"))
     render("search.html", "search.html", "")
     render("about.html", "about.html", "")
 

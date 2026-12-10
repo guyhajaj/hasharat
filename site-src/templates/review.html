@@ -35,9 +35,11 @@
           {% endif %}
           {% if r.readers %}<p class="readers">דירוג הגולשים: {{ '%g' % r.readers.rating }} ({{ r.readers.votes }} מדרגים)</p>{% endif %}
           <dl class="facts">
-            {% if r.label %}<dt>לייבל</dt><dd><bdi>{{ r.label.name | title }}</bdi></dd>{% endif %}
-            {% if r.year and r.year >= 1920 %}<dt>שנת הוצאה</dt><dd>{{ r.year }}</dd>{% endif %}
-            {% if r.type %}<dt>סוג</dt><dd>{{ r.type }}</dd>{% endif %}
+            <dt>ז'אנר</dt><dd><a href="{{ root }}genres/{{ r.gslug }}.html">{{ r.glabel }}</a></dd>
+            {% if r.type_ent %}<dt>סוג</dt><dd><a href="{{ root }}types/{{ r.type_ent.id }}.html">{{ r.type }}</a></dd>{% endif %}
+            {% if r.label_ent %}<dt>לייבל</dt><dd><a href="{{ root }}labels/{{ r.label_ent.id }}.html"><bdi>{{ r.label_ent.name }}</bdi></a></dd>{% endif %}
+            {% if r.year and r.year >= 1920 %}<dt>שנת הוצאה</dt><dd><a href="{{ root }}released/{{ r.year }}.html">{{ r.year }}</a></dd>{% endif %}
+            {% if r.date %}<dt>שנת הביקורת</dt><dd><a href="{{ root }}years/{{ r.date[:4] }}.html">{{ r.date[:4] }}</a></dd>{% endif %}
           </dl>
         </div>
       </div>

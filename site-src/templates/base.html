@@ -14,7 +14,7 @@
   <div class="wrap top-in">
     <a class="brand" href="{{ root }}index.html"><span class="brand-he">השרת</span><span class="brand-en" dir="ltr">The Blind Janitor</span></a>
     <nav class="nav" aria-label="ניווט ראשי">
-      {% for href, label, key in [('artists.html','אמנים','artists'),('writers.html','כותבים','writers'),('genres.html',"ז'אנרים",'genres'),('years.html','שנים','years'),('search.html','חיפוש','search')] %}
+      {% for href, label, key in [('artists.html','אמנים','artists'),('writers.html','כותבים','writers'),('genres.html',"ז'אנרים",'genres'),('labels.html','לייבלים','labels'),('years.html','שנים','years'),('search.html','חיפוש','search')] %}
       <a href="{{ root }}{{ href }}"{% if current == key %} aria-current="page"{% endif %}>{{ label }}</a>
       {% endfor %}
       <button type="button" class="linkish" data-random>ביקורת אקראית</button>

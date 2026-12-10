@@ -139,6 +139,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .facts { margin: 0; display: grid; grid-template-columns: auto auto; gap: .35rem 1.25rem; font-size: .95rem; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; font-weight: 500; }
+.facts a { border-bottom: 1.5px solid var(--accent); }
+.facts a:hover { color: var(--accent); }
 .rv-body { padding-bottom: 2rem; }
 .sheet { max-width: 860px; margin: -.5rem auto 0; background: var(--paper); color: var(--paper-ink); border-radius: 6px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); }
 .sheet-in { padding: 3.5rem 4rem 3rem; }

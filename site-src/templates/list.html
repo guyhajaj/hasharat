@@ -2,10 +2,10 @@
 {% from "_macros.html" import tile with context %}
 {% set title = heading ~ " | השרת" %}
 {% set desc = "ביקורות: " ~ heading %}
-{% set current = "genres" if gslug else "years" %}
+{% set current = "genres" if gslug else (crumb[2] if crumb else "years") %}
 {% block content %}
 <div class="wrap page-head">
-  <p class="crumbs"><a href="{{ root }}{{ 'genres.html' if gslug else 'years.html' }}">{{ "ז'אנרים" if gslug else "שנים" }}</a></p>
+  <p class="crumbs"><a href="{{ root }}{{ 'genres.html' if gslug else (crumb[1] if crumb else 'years.html') }}">{{ "ז'אנרים" if gslug else (crumb[0] if crumb else "שנים") }}</a></p>
   <h1 class="h1" dir="auto">{{ heading }}</h1>
   <p class="lede">{{ items | length | reviews_word }}, מהחדשה לישנה.</p>
 </div>
