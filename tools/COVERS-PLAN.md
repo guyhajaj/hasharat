@@ -91,6 +91,10 @@ Ask these together in ONE AskUserQuestion batch (max 4 questions per call; use t
 - Candidates without CAA art are shown greyed out (not selectable) on the review page; the page detects this from the live thumbnail. If every candidate of an album has no art, the page records "noart" and `fetch-choices` puts it on the manual list as no-cover-art.
 - Hand-found covers: drop `<review id>.jpg/.jpeg/.png` into `archive/images-hires/` and run `python3 tools/covers.py add-manual` (scan and fetch-choices also pick them up). They always win.
 
+### Changed after the trial (2026-12-10)
+- Review page: each row shows an excerpt of its review(s) (editor's title when it differs from the album, plus the standfirst = `teaser`, else the first paragraph; plain text, ~450 chars) and a Google search link (artist + album). No review links (the site is not built/hosted locally).
+- Errors: 4 failed connections in a row stop the run; 429/5xx answers are waited out, then the album is set aside and retried once at the end (not recorded, so a re-run retries it); 3 such albums in a row stop the run. Stop messages name the failing address and HTTP status. A cover size that keeps failing falls through to the next size.
+
 ### Segment 2 notes (build.py)
 - Read `archive/covers-hires.json`; link covers as `covers/<id>-400.jpg` (grid/sleeves) and `covers/<id>-1000.jpg` (review page). The owner uploads the contents of `archive/images-hires/` to `<site>/covers/`. If the folder exists locally, the build may copy it into the output for local preview.
 - Real covers cannot be fetched in Claude's sandbox: check the build with a few dummy images.

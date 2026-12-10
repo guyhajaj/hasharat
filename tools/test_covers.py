@@ -65,8 +65,8 @@ class FakeImaging:
 
 
 REVIEWS = [
-    {"id": 1, "artists": [{"id": 1, "name": "the flaming lips"}], "album": "clouds taste metallic", "year": 1995, "type": "אלבום", "writer": {"id": 1, "name": "דנה"}, "body": ["x"]},
-    {"id": 2, "artists": [{"id": 2, "name": "beck"}], "album": "midnite vultures", "year": 1999, "type": "אלבום", "writer": {"id": 2, "name": "יוסי"}, "body": ["x"]},
+    {"id": 1, "artists": [{"id": 1, "name": "the flaming lips"}], "album": "clouds taste metallic", "year": 1995, "type": "אלבום", "writer": {"id": 1, "name": "דנה"}, "body": ["x"], "title": "cloudy with a chance", "teaser": "A <u>fun</u> record. " + "word " * 120},
+    {"id": 2, "artists": [{"id": 2, "name": "beck"}], "album": "midnite vultures", "year": 1999, "type": "אלבום", "writer": {"id": 2, "name": "יוסי"}, "body": ["הפסקה הראשונה של הביקורת.", "שניה"], "title": "Midnite Vultures", "teaser": ""},
     {"id": 3, "artists": [{"id": 3, "name": "אריק איינשטיין"}], "album": "יושב על הגדר", "year": 1985, "type": "אלבום", "writer": {"id": 1, "name": "דנה"}, "body": ["x"]},
     {"id": 4, "artists": [{"id": 4, "name": "blur"}], "album": "13", "year": 1999, "type": "אלבום", "writer": {"id": 1, "name": "דנה"}, "body": ["x"]},
     {"id": 5, "artists": [{"id": 0, "name": ""}], "album": "", "year": 2000, "type": "", "writer": {"id": 1, "name": "דנה"}, "body": ["x"]},
@@ -223,19 +223,67 @@ class TestScan(Base):
         self.assertTrue(all(len(r["cands"]) <= C.MAX_CANDS for r in data))
         self.assertIn("None of these", html)
         self.assertIn("bdi", html)
-        self.assertIn("../.out/reviews/2.html", html)
+        self.assertNotIn(".out/reviews", html)  # no dead links: the page carries excerpts instead
+        self.assertEqual(beck["google"], "https://www.google.com/search?q=Beck%20Midnite%20Vultures")
+        self.assertEqual(beck["excerpts"][0]["text"], "הפסקה הראשונה של הביקורת.")  # no teaser: first paragraph
+        self.assertEqual(beck["excerpts"][0]["title"], "")  # editor's title equals the album: not repeated
+        lips = next(a for a in C.load_albums(self.paths).values() if 1 in a["reviews"])
+        ex = lips["excerpts"][0]
+        self.assertEqual(ex["title"], "Cloudy with a Chance")
+        self.assertTrue(ex["text"].startswith("A fun record. word"))
+        self.assertNotIn("<", ex["text"])
+        self.assertTrue(len(ex["text"]) <= 451 and ex["text"].endswith("\u2026"))
 
     def test_stops_after_4_connection_errors(self):
         net = FakeNet(MB, ART, script=[(None, b"")] * 4)
         self.assertEqual(self.scan(net), 2)
-        self.assertTrue(any("Stopped" in l for l in self.log))
         self.assertEqual(len(net.urls), 4)
         self.assertEqual(self.state()["albums"], {})  # nothing half-done was recorded
+        msg = "\n".join(self.log)
+        self.assertIn("could not connect to musicbrainz.org", msg)
+        self.assertIn("https://musicbrainz.org/ws/2/release-group/", msg)  # says which address failed
 
-    def test_server_error_is_not_no_match(self):
-        net = FakeNet(MB, ART, script=[(503, b"")] * 6)
+    def test_server_errors_set_album_aside_and_retry_at_end(self):
+        net = FakeNet(MB, ART, script=[(503, b"")] * 6)  # one album's search fails 6 times, then everything works
+        self.assertEqual(self.scan(net), 0)
+        msg = "\n".join(self.log)
+        self.assertIn("1 album(s) hit server errors", msg)
+        albums = C.load_albums(self.paths)
+        self.assertEqual(len(self.state()["albums"]), len(albums))  # the set-aside album was done at the end
+        self.assertEqual(self.outcome(1)["outcome"], "auto")
+
+    def test_persistent_server_errors_stop_and_name_the_address(self):
+        net = FakeNet(MB, ART, script=[(503, b"")] * 100)
         self.assertEqual(self.scan(net), 2)
-        self.assertEqual(self.state()["albums"], {})
+        msg = "\n".join(self.log)
+        self.assertIn("HTTP 503", msg)
+        self.assertIn("musicbrainz.org", msg)
+        self.assertEqual(self.state()["albums"], {})  # none recorded as 'no match'
+
+    def test_one_stubborn_album_is_not_recorded(self):
+        class Picky(FakeNet):
+            def raw(self, url, accept):
+                if "releasegroup" in url and "midnite" in urllib.parse.unquote(url):
+                    return 503, b""
+                return super().raw(url, accept)
+        net = Picky(MB, ART)
+        self.assertEqual(self.scan(net), 0)
+        msg = "\n".join(self.log)
+        self.assertIn("NOT recorded", msg)
+        albums = C.load_albums(self.paths)
+        key = next(k for k, a in albums.items() if 2 in a["reviews"])
+        self.assertNotIn(key, self.state()["albums"])  # a later run tries it again
+        self.assertEqual(self.outcome(1)["outcome"], "auto")
+
+    def test_cover_size_in_trouble_falls_to_next_size(self):
+        class NoBig(FakeNet):
+            def raw(self, url, accept):
+                if url.endswith("front-1200"):
+                    return 504, b""
+                return super().raw(url, accept)
+        art = {("m-lips", "front-500"): jpeg(500)}
+        self.assertEqual(self.scan(NoBig(MB, art)), 0)
+        self.assertTrue(self.index()["1"]["source"].endswith("front-500"))
 
     def test_backoff_then_success(self):
         net = FakeNet(MB, ART, script=[(429, b""), (503, b"")])

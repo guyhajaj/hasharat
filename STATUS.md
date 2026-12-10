@@ -21,7 +21,7 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 - Archive download (Actions): reviews 2,290/2,290, letters 48/49, writers 374/498.
 
 ## Running / in progress
-- Cover upgrade, segment 1 BUILT: `tools/covers.py` (scan, `--trial`, fetch-choices, add-manual) + `tools/test_covers.py` (offline, mocked; `python3 tools/test_covers.py`). Next: the owner runs `python3 tools/covers.py scan --trial 30` on the Mac and reports the numbers; then segment 2 (`scripts/build.py`). Decisions are in `tools/COVERS-PLAN.md` section 13.
+- Cover upgrade, segment 1 BUILT: `tools/covers.py` (scan, `--trial`, fetch-choices, add-manual) + `tools/test_covers.py` (offline, mocked; `python3 tools/test_covers.py`). Trial done on the Mac (63% auto, 93% with a candidate, 30 albums). Segment 1b: review page shows an excerpt (editor's title + standfirst/first paragraph) and a Google search link instead of dead review links; server errors (429/5xx) set an album aside and retry it at the end, and stops name the failing address. Next: the owner runs the full `python3 tools/covers.py scan`; then segment 2 (`scripts/build.py`). Decisions are in `tools/COVERS-PLAN.md` section 13.
 - Side-track, abandoned: `tools/fetch_covers.py` and `tools/covers*.csv/json` fetch the old site's 200 px images from archive.org. They are NOT part of the cover upgrade; ignore them and do not use `archive/images/`.
 
 ## Pending
