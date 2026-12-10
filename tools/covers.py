@@ -1,0 +1,725 @@
+#!/usr/bin/env python3
+"""Cover upgrade for the hasharat archive: album covers from MusicBrainz + the Cover Art Archive.
+
+Spec: tools/COVERS-PLAN.md. Runs on the owner's Mac (python.org Python 3, standard library only).
+All network requests go through the system `curl`; resizing uses macOS `sips`.
+It never looks at the old site's images (archive/images, tools/covers.*).
+
+Commands (run from the repository folder):
+  python3 tools/covers.py scan --trial 30                 try 30 random albums first
+  python3 tools/covers.py scan                            the full run (resumable; Ctrl-C is safe)
+  python3 tools/covers.py fetch-choices ~/Downloads/covers-choices.json
+  python3 tools/covers.py add-manual                      pick up covers you dropped in archive/images-hires/
+
+Outputs:
+  archive/images-hires/<id>.jpg, <id>-1000.jpg, <id>-400.jpg   cover files (NOT in git; upload the folder yourself)
+  archive/covers-hires.json                                    which reviews have a cover (in git; the build reads it)
+  tools/covers-state.json                                      progress, so a re-run never repeats work
+  tools/covers-review.html                                     page for choosing covers when there is no exact match
+  tools/covers-manual.csv                                      albums still without a cover, with search links
+"""
+import argparse, ast, csv, difflib, hashlib, json, os, random, re, shutil, subprocess, sys, tempfile, time, unicodedata, urllib.parse
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+UA = "hasharat-archive/1.0 (https://github.com/guyhajaj/hasharat)"
+MB_SEARCH = "https://musicbrainz.org/ws/2/release-group/?query={}&fmt=json&limit=10"
+CAA = "https://coverartarchive.org/release-group/{}/{}"
+MAX_CANDS = 6
+BASE_MAX = 1200  # the stored full-size cover
+SIZES = ((1000, 80), (400, 78))  # (longest side px, JPEG quality) for the page and the grid
+BASE_QUALITY = 90
+PAUSE = {"musicbrainz.org": 1.1, "coverartarchive.org": 1.0}
+BACKOFF = (5, 15, 30, 60, 120)
+VARIOUS = {"various artists", "various", "va", "אמנים שונים", "שונים"}
+GOOD_TYPES = ("Album", "EP")
+
+
+# ---------------------------------------------------------------- paths
+
+class Paths:
+    def __init__(self, root=ROOT, site=".out"):
+        self.root = root
+        self.reviews = os.path.join(root, "data", "reviews.json")
+        self.hires = os.path.join(root, "archive", "images-hires")
+        self.index = os.path.join(root, "archive", "covers-hires.json")
+        self.state = os.path.join(root, "tools", "covers-state.json")
+        self.manual = os.path.join(root, "tools", "covers-manual.csv")
+        self.page = os.path.join(root, "tools", "covers-review.html")
+        self.site = site
+
+    def review_link(self, rid, from_tools=False):
+        """Link to a review on the built site (a URL if --site is one, else the local build folder)."""
+        if re.match(r"https?://", self.site):
+            return f"{self.site.rstrip('/')}/reviews/{rid}.html"
+        return ("../" if from_tools else "") + f"{self.site.strip('/')}/reviews/{rid}.html"
+
+
+def load_json(path, default):
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    return default
+
+
+def save_json(path, data, indent=1):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), suffix=".tmp")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=indent, sort_keys=True)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, path)
+
+
+def _build_title_case():
+    """The site's own title_case() from scripts/build.py (read from the source, so jinja2 is not needed)."""
+    try:
+        with open(os.path.join(ROOT, "scripts", "build.py"), encoding="utf-8") as f:
+            tree = ast.parse(f.read())
+        keep = [n for n in tree.body if (isinstance(n, ast.FunctionDef) and n.name == "title_case") or
+                (isinstance(n, ast.Assign) and any(getattr(t, "id", "") in ("SMALL", "ACRONYMS") for t in n.targets))]
+        ns = {"re": re}
+        exec(compile(ast.Module(body=keep, type_ignores=[]), "build.py", "exec"), ns)
+        return ns["title_case"]
+    except Exception:
+        return lambda s: s
+
+
+title_case = _build_title_case()
+
+
+# ---------------------------------------------------------------- network (system curl only)
+
+class NetworkDown(Exception):
+    pass
+
+
+class Net:
+    """One request at a time, at most ~1 per second per host, backs off on 429/503,
+    gives up after 4 connection errors in a row."""
+
+    def __init__(self, sleep=time.sleep, clock=time.monotonic):
+        self.last = {}
+        self.fails = 0
+        self.sleep, self.clock = sleep, clock
+        self.requests = 0
+
+    def raw(self, url, accept):
+        """Returns (status, body) or (None, b"") when the connection failed."""
+        p = subprocess.run(["curl", "-sS", "-L", "--max-time", "60", "-A", UA, "-H", "Accept: " + accept,
+                            "-w", "\n%{http_code}", url], capture_output=True)
+        body, _, code = p.stdout.rpartition(b"\n")
+        if p.returncode != 0 or not code.strip().isdigit() or code.strip() == b"000":
+            return None, b""
+        return int(code), body
+
+    def get(self, url, accept="application/json"):
+        host = urllib.parse.urlsplit(url).hostname or ""
+        status = None
+        for attempt in range(len(BACKOFF) + 1):
+            wait = PAUSE.get(host, 1.0) - (self.clock() - self.last.get(host, -1e9))
+            if wait > 0:
+                self.sleep(wait)
+            self.last[host] = self.clock()
+            self.requests += 1
+            status, body = self.raw(url, accept)
+            if status is None:
+                self.fails += 1
+                if self.fails >= 4:
+                    raise NetworkDown(url)
+                self.sleep(5)
+                continue
+            self.fails = 0
+            if status in (429, 500, 502, 503, 504) and attempt < len(BACKOFF):
+                self.sleep(BACKOFF[attempt])
+                continue
+            return status, body
+        raise NetworkDown(f"{url} kept answering HTTP {status}")
+
+
+# ---------------------------------------------------------------- text matching
+
+def strip_edition(s):
+    return re.sub(r"\s*[\(\[][^\)\]]*[\)\]]\s*$", "", s or "")
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", s or "")
+    s = "".join(c for c in s if not unicodedata.combining(c)).lower()
+    s = s.replace("&", " and ")
+    s = re.sub(r"[^\w\s]|_", " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"^the ", "", s)
+    return "various artists" if s in VARIOUS else s
+
+
+def variants(s):
+    return {v for v in (norm(s), norm(strip_edition(s))) if v}
+
+
+def same(a, b):
+    return bool(variants(a) & variants(b))
+
+
+def sim(a, b):
+    return max((difflib.SequenceMatcher(None, x, y).ratio() for x in variants(a) for y in variants(b)), default=0.0)
+
+
+def is_hebrew(s):
+    return bool(re.search("[֐-׿]", s or ""))
+
+
+def album_key(artist, album):
+    return norm(artist) + "|" + norm(album)
+
+
+def lucene(s):
+    """Search terms for a Lucene field: lowercase (so and/or/not are not operators), specials escaped."""
+    s = (s or "").lower()
+    s = re.sub(r'([+\-!(){}\[\]^"~*?:\\/&|])', r"\\\1", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def credit_names(rg):
+    """Every name a release group's artist could be matched on: the full credit, each credited name, aliases."""
+    credit = rg.get("artist-credit") or []
+    names = ["".join((c.get("name") or c.get("artist", {}).get("name", "")) + (c.get("joinphrase") or "") for c in credit)]
+    for c in credit:
+        a = c.get("artist") or {}
+        names += [c.get("name") or "", a.get("name") or ""]
+        names += [al.get("name") or "" for al in a.get("aliases") or []]
+    return [n for n in names if n.strip()], names[0] if names else ""
+
+
+def candidate(rg, artist, album, year):
+    names, credit = credit_names(rg)
+    title = rg.get("title") or ""
+    date = rg.get("first-release-date") or ""
+    cyear = int(date[:4]) if date[:4].isdigit() else None
+    primary = rg.get("primary-type") or "Other"
+    secondary = rg.get("secondary-types") or []
+    a_sim = max((sim(artist, n) for n in names), default=0.0)
+    t_sim = sim(album, title)
+    return {
+        "mbid": rg["id"], "title": title, "artist": credit, "year": cyear,
+        "primary": primary, "type": " + ".join([primary] + secondary),
+        "exact": any(same(artist, n) for n in names) and same(album, title),
+        "a_sim": round(a_sim, 3), "t_sim": round(t_sim, 3),
+        "_rank": (-(0.6 * t_sim + 0.4 * a_sim), abs(cyear - year) if cyear and year else 99),
+    }
+
+
+def search(net, query):
+    status, body = net.get(MB_SEARCH.format(urllib.parse.quote(query)))
+    if status in (400, 404):
+        return []  # a query MusicBrainz cannot parse: treat as no match
+    if status != 200:
+        raise NetworkDown(f"MusicBrainz answered HTTP {status}")
+    try:
+        return json.loads(body.decode("utf-8")).get("release-groups") or []
+    except ValueError:
+        return []
+
+
+def lookup(net, artist, album, year):
+    """Returns (candidates best first, which query found them)."""
+    a, t = lucene(artist), lucene(album)
+    how = "artist+title"
+    rgs = search(net, f"releasegroup:({t}) AND (artist:({a}) OR artistname:({a}))") if a and t else []
+    if not rgs and t:
+        how = "title"
+        rgs = search(net, f"releasegroup:({t})")
+    cands = [candidate(rg, artist, album, year) for rg in rgs if rg.get("id")]
+    if how == "title":  # nothing found with the artist: only keep near-identical titles
+        cands = [c for c in cands if c["exact"] or c["t_sim"] >= 0.8]
+    else:
+        cands = [c for c in cands if c["exact"] or c["t_sim"] >= 0.4]
+    good = [c for c in cands if c["primary"] in GOOD_TYPES]
+    if good:
+        cands = good  # Single/Other only when there is no Album/EP at all
+    seen, out = set(), []
+    for c in sorted(cands, key=lambda c: c["_rank"]):
+        if c["mbid"] not in seen:
+            seen.add(c["mbid"])
+            out.append({k: v for k, v in c.items() if k != "_rank"})
+    return out, how
+
+
+# ---------------------------------------------------------------- images
+
+def image_kind(b):
+    if b[:3] == b"\xff\xd8\xff":
+        return "jpg"
+    if b[:8] == b"\x89PNG\r\n\x1a\n":
+        return "png"
+    return None
+
+
+def image_size(path):
+    """Longest side in pixels, read from the JPEG/PNG header (no libraries)."""
+    with open(path, "rb") as f:
+        b = f.read(2_000_000)
+    if b[:8] == b"\x89PNG\r\n\x1a\n" and len(b) >= 24:
+        return max(int.from_bytes(b[16:20], "big"), int.from_bytes(b[20:24], "big"))
+    i = 2
+    while i + 9 < len(b) and b[:2] == b"\xff\xd8":
+        if b[i] != 0xFF:
+            i += 1
+            continue
+        marker = b[i + 1]
+        if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+            i += 2
+            continue
+        seg = int.from_bytes(b[i + 2:i + 4], "big")
+        if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+            return max(int.from_bytes(b[i + 5:i + 7], "big"), int.from_bytes(b[i + 7:i + 9], "big"))
+        i += 2 + seg
+    return 0
+
+
+class Imaging:
+    """JPEG conversion and resizing with macOS `sips`. Without sips (not a Mac) it only copies, and says so once."""
+
+    def __init__(self):
+        self.sips = shutil.which("sips")
+        self.warned = False
+
+    def make(self, src, dst, maxpx=None, quality=BASE_QUALITY):
+        if not self.sips:
+            if not self.warned:
+                print("note: `sips` not found (not a Mac?), so covers are copied without resizing.")
+                self.warned = True
+            shutil.copyfile(src, dst)
+            return
+        cmd = ["sips", "-s", "format", "jpeg", "-s", "formatOptions", str(quality)]
+        if maxpx and image_size(src) > maxpx:
+            cmd += ["-Z", str(maxpx)]
+        p = subprocess.run(cmd + [src, "--out", dst], capture_output=True)
+        if p.returncode != 0 or not os.path.exists(dst):
+            raise RuntimeError("sips failed on " + src + ": " + p.stderr.decode(errors="replace")[-300:])
+
+
+def sha1_file(path):
+    with open(path, "rb") as f:
+        return hashlib.sha1(f.read()).hexdigest()
+
+
+def install_cover(paths, img, rids, src_file, entry):
+    """Turn one image file into <id>.jpg + sized copies for every review id; record them in the index."""
+    os.makedirs(paths.hires, exist_ok=True)
+    first = rids[0]
+    base = os.path.join(paths.hires, f"{first}.jpg")
+    tmp = base + ".tmp.jpg"
+    img.make(src_file, tmp, BASE_MAX, BASE_QUALITY)
+    os.replace(tmp, base)
+    for px, q in SIZES:
+        img.make(base, os.path.join(paths.hires, f"{first}-{px}.jpg"), px, q)
+    size = image_size(base)
+    digest = sha1_file(base)
+    out = {}
+    for rid in rids:
+        if rid != first:
+            for suffix in [""] + [f"-{px}" for px, _ in SIZES]:
+                shutil.copyfile(os.path.join(paths.hires, f"{first}{suffix}.jpg"), os.path.join(paths.hires, f"{rid}{suffix}.jpg"))
+        out[str(rid)] = dict(entry, size=size, sha1=digest)
+    return out
+
+
+def fetch_cover(net, mbid):
+    """(bytes, url) of the best front cover for a release group, or (None, None)."""
+    for size in ("front-1200", "front-500", "front"):
+        url = CAA.format(mbid, size)
+        status, body = net.get(url, accept="image/*")
+        if status == 200 and image_kind(body):
+            return body, url
+        if status not in (200, 400, 404, 405):
+            raise NetworkDown(f"Cover Art Archive answered HTTP {status}")
+    return None, None
+
+
+def save_fetched(paths, img, index, body, url, mbid, how, rids):
+    fd, tmp = tempfile.mkstemp(suffix="." + image_kind(body))
+    with os.fdopen(fd, "wb") as f:
+        f.write(body)
+    try:
+        index.update(install_cover(paths, img, rids, tmp, {"mbid": mbid, "how": how, "source": url}))
+    finally:
+        os.remove(tmp)
+
+
+# ---------------------------------------------------------------- reviews, state
+
+def load_albums(paths):
+    """Published reviews grouped by album (same artist + album = one lookup)."""
+    with open(paths.reviews, encoding="utf-8") as f:
+        reviews = [r for r in json.load(f) if r.get("body")]
+    albums = {}
+    for r in sorted(reviews, key=lambda r: r["id"]):
+        a = r["artists"][0]["name"].strip() if r.get("artists") else ""
+        a = title_case(a or (r.get("artist_text") or "").strip())  # the same cleanup the site build does
+        b = title_case((r.get("album") or "").strip())
+        key = album_key(a, b) if a else f"no-artist|{r['id']}"
+        al = albums.setdefault(key, {"artist": a, "album": b, "year": r.get("year") or None,
+                                     "type": r.get("type") or "", "writer": (r.get("writer") or {}).get("name", "").strip(),
+                                     "reviews": []})
+        al["reviews"].append(r["id"])
+    return albums
+
+
+def new_state():
+    return {"version": 1, "albums": {}}
+
+
+def has_cover(index, rids):
+    return all(str(r) in index for r in rids)
+
+
+# ---------------------------------------------------------------- manual list
+
+MANUAL_COLS = ["review_id", "artist", "album", "reason", "review_link", "musicbrainz_search", "google_images"]
+
+
+def sync_manual(paths, albums, state, index):
+    """Keep tools/covers-manual.csv: every review with no cover and a final 'no' outcome; no duplicates;
+    rows disappear once a cover exists. Existing rows keep their order."""
+    old = []
+    if os.path.exists(paths.manual):
+        with open(paths.manual, encoding="utf-8-sig", newline="") as f:
+            old = list(csv.DictReader(f))
+    want = {}
+    for key, al in albums.items():
+        st = state["albums"].get(key)
+        if not st or st.get("outcome") not in ("nothing", "none"):
+            continue
+        for rid in al["reviews"]:
+            if str(rid) in index:
+                continue
+            q = f'{al["artist"]} {al["album"]}'.strip()
+            want[str(rid)] = {
+                "review_id": str(rid), "artist": al["artist"], "album": al["album"], "reason": st.get("reason", ""),
+                "review_link": paths.review_link(rid),
+                "musicbrainz_search": "https://musicbrainz.org/search?type=release_group&method=indexed&query=" + urllib.parse.quote(q) if q else "",
+                "google_images": "https://www.google.com/search?tbm=isch&q=" + urllib.parse.quote(q + " album cover") if q else "",
+            }
+    rows, seen = [], set()
+    for row in old:
+        rid = row.get("review_id", "")
+        if rid in seen or str(rid) in index:
+            continue
+        if rid in want:
+            row = want[rid]
+        elif rid.isdigit() and any(int(rid) in al["reviews"] for al in albums.values()):
+            continue  # its album was re-decided (e.g. a cover was chosen later)
+        seen.add(rid)
+        rows.append({c: row.get(c, "") for c in MANUAL_COLS})
+    for rid in sorted(want, key=int):
+        if rid not in seen:
+            seen.add(rid)
+            rows.append(want[rid])
+    with open(paths.manual, "w", encoding="utf-8-sig", newline="") as f:  # BOM so Excel shows Hebrew
+        w = csv.DictWriter(f, fieldnames=MANUAL_COLS)
+        w.writeheader()
+        w.writerows(rows)
+    return len(rows)
+
+
+# ---------------------------------------------------------------- review page
+
+PAGE = r"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hasharat covers: choose</title>
+<style>
+:root{--bg:#15151a;--card:#202028;--line:#33333d;--ink:#ececf1;--dim:#9a9aa8;--acc:#f2b84b;--ok:#5fc48a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,system-ui,"Segoe UI",Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#101014ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+h1{font-size:17px;margin:0 8px 0 0}.count{font-variant-numeric:tabular-nums}.count b{color:var(--acc)}
+button{background:var(--acc);color:#111;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer}
+.help{color:var(--dim);font-size:13px;padding:10px 20px 0;max-width:1100px}
+main{padding:8px 20px 80px}.row{border-bottom:1px solid var(--line);padding:16px 0}.row.done{opacity:.55}.row.done:hover{opacity:1}
+.only .row.done{display:none}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:10px}.meta .name{font-size:17px;font-weight:600}
+.meta small{color:var(--dim)}.meta a{color:var(--acc)}
+.cards{display:flex;flex-wrap:wrap;gap:12px}
+label.card{width:158px;background:var(--card);border:2px solid transparent;border-radius:8px;padding:8px;cursor:pointer;display:flex;flex-direction:column;gap:4px;font-size:13px}
+label.card:has(input:checked){border-color:var(--acc)}
+label.card input{position:absolute;opacity:0;pointer-events:none}
+.thumb{width:138px;height:138px;border-radius:4px;background:#2a2a33;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:12px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.card .t{font-weight:600}.card .d{color:var(--dim)}.card a{color:var(--dim);font-size:12px}
+.card.noart{opacity:.4;cursor:not-allowed}.card.noart .thumb::after{content:"no cover art"}
+.card.none .thumb{font-size:30px;color:var(--dim)}
+.tag{font-size:11px;padding:1px 6px;border-radius:9px;background:#2d2d38;color:var(--dim)}.tag.ok{background:#1f3a2b;color:var(--ok)}
+</style></head><body>
+<header><h1>Choose covers</h1><span class="count">answered <b id="ans">0</b> / <span id="tot">0</span></span>
+<label><input type="checkbox" id="only"> only unanswered</label>
+<button id="save">Save choices</button><span id="saved" class="help" style="padding:0"></span></header>
+<p class="help">Pick the right cover for each album, or "None of these". Clicks are kept in this browser, so you can close the page and come back.
+When done (or any time), press <b>Save choices</b>; it downloads <code>covers-choices.json</code>. Then run
+<code>python3 tools/covers.py fetch-choices ~/Downloads/covers-choices.json</code>. Greyed-out candidates have no cover art.</p>
+<main id="list"></main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function(){
+var DATA=JSON.parse(document.getElementById('data').textContent), KEY='hasharat-covers-choices-v1';
+var choices={};try{choices=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+var anyLoaded=false, list=document.getElementById('list');
+function store(){try{localStorage.setItem(KEY,JSON.stringify(choices))}catch(e){}count()}
+function count(){var n=0;DATA.forEach(function(a){if(choices[a.key])n++});document.getElementById('ans').textContent=n;document.getElementById('tot').textContent=DATA.length;
+ DATA.forEach(function(a){var el=document.getElementById('r'+a.key.replace(/\W/g,'_'));if(el)el.classList.toggle('done',!!choices[a.key])})}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function bdi(txt){var b=el('bdi',null,txt);b.dir='auto';return b}
+DATA.forEach(function(a){
+ var row=el('section','row');row.id='r'+a.key.replace(/\W/g,'_');
+ var m=el('div','meta');var nm=el('span','name');nm.appendChild(bdi(a.artist));nm.appendChild(document.createTextNode(' – '));nm.appendChild(bdi(a.album));m.appendChild(nm);
+ var sm=el('small');[a.year,a.type,a.writer].forEach(function(v,i){if(!v)return;if(sm.childNodes.length)sm.appendChild(document.createTextNode(' · '));
+  if(i===2)sm.appendChild(document.createTextNode('review by '));sm.appendChild(bdi(String(v)))});m.appendChild(sm);
+ a.links.forEach(function(l){var k=el('a',null,'review '+l.id);k.href=l.href;k.target='_blank';m.appendChild(k)});
+ row.appendChild(m);var cards=el('div','cards');row.appendChild(cards);
+ var imgs=[],failed=0;
+ a.cands.forEach(function(c){
+  var lab=el('label','card');var r=el('input');r.type='radio';r.name=a.key;r.value=c.mbid;r.checked=choices[a.key]===c.mbid;lab.appendChild(r);
+  var th=el('div','thumb');var im=new Image();im.loading='lazy';im.alt='';im.src='https://coverartarchive.org/release-group/'+c.mbid+'/front-250';
+  im.onload=function(){anyLoaded=true};
+  im.onerror=function(){im.remove();lab.classList.add('noart');if(!r.checked)r.disabled=true;
+   failed++;if(failed===a.cands.length&&!choices[a.key]&&anyLoaded){choices[a.key]='noart';store()}};
+  th.appendChild(im);lab.appendChild(th);
+  var t=el('div','t');t.appendChild(bdi(c.title));lab.appendChild(t);
+  var d=el('div','d');d.appendChild(bdi(c.artist));lab.appendChild(d);
+  var d2=el('div','d',[c.year||'?',c.type].join(' · '));if(c.exact){d2.appendChild(document.createTextNode(' '));d2.appendChild(el('span','tag ok','exact'))}lab.appendChild(d2);
+  var mb=el('a',null,'MusicBrainz ↗');mb.href='https://musicbrainz.org/release-group/'+c.mbid;mb.target='_blank';lab.appendChild(mb);
+  r.onchange=function(){choices[a.key]=c.mbid;store()};cards.appendChild(lab)});
+ var lab=el('label','card none');var r=el('input');r.type='radio';r.name=a.key;r.value='none';r.checked=choices[a.key]==='none';lab.appendChild(r);
+ lab.appendChild(el('div','thumb','✕'));lab.appendChild(el('div','t','None of these'));lab.appendChild(el('div','d','goes to the manual list'));
+ r.onchange=function(){choices[a.key]='none';store()};cards.appendChild(lab);
+ list.appendChild(row)});
+document.getElementById('only').onchange=function(e){document.body.classList.toggle('only',e.target.checked)};
+document.getElementById('save').onclick=function(){
+ var out={};DATA.forEach(function(a){var v=choices[a.key];if(v)a.ids.forEach(function(id){out[id]=v})});
+ var blob=new Blob([JSON.stringify(out,null,1)],{type:'application/json'});var u=URL.createObjectURL(blob);
+ var k=document.createElement('a');k.href=u;k.download='covers-choices.json';document.body.appendChild(k);k.click();k.remove();
+ document.getElementById('saved').textContent='saved '+Object.keys(out).length+' review choices';setTimeout(function(){URL.revokeObjectURL(u)},5000)};
+count()})();
+</script></body></html>
+"""
+
+
+def write_page(paths, albums, state):
+    rows = []
+    for key, al in albums.items():
+        st = state["albums"].get(key)
+        if not st or st.get("outcome") != "review":
+            continue
+        rows.append({
+            "key": key, "ids": al["reviews"], "artist": al["artist"], "album": al["album"], "year": al["year"],
+            "type": al["type"], "writer": al["writer"],
+            "links": [{"id": rid, "href": paths.review_link(rid, from_tools=True)} for rid in al["reviews"]],
+            "cands": [{k: c[k] for k in ("mbid", "title", "artist", "year", "type", "exact")} for c in st["candidates"][:MAX_CANDS]],
+        })
+    rows.sort(key=lambda r: r["ids"][0])
+    data = json.dumps(rows, ensure_ascii=False).replace("</", "<\\/")
+    with open(paths.page, "w", encoding="utf-8") as f:
+        f.write(PAGE.replace("__DATA__", data))
+    return len(rows)
+
+
+# ---------------------------------------------------------------- the steps
+
+def decide(net, img, paths, index, al):
+    """Look one album up and settle it. Returns the state record."""
+    if not al["artist"]:
+        return {"outcome": "nothing", "reason": "no-artist"}
+    cands, how = lookup(net, al["artist"], al["album"], al["year"])
+    rec = {"query": how, "candidates": cands[:MAX_CANDS]}
+    exact = [c for c in cands if c["exact"] and c["primary"] in GOOD_TYPES]
+    if len(exact) == 1:
+        body, url = fetch_cover(net, exact[0]["mbid"])
+        if body:
+            save_fetched(paths, img, index, body, url, exact[0]["mbid"], "auto", al["reviews"])
+            return dict(rec, outcome="auto", mbid=exact[0]["mbid"])
+        if len(cands) == 1:
+            return dict(rec, outcome="nothing", reason="no-cover-art")
+    if cands:
+        return dict(rec, outcome="review")
+    return dict(rec, outcome="nothing", reason="no-candidates")
+
+
+def pick_trial(pending, albums, n, rng):
+    """A random mix with roughly a third Hebrew-named albums (as many as exist)."""
+    heb = [k for k in pending if is_hebrew(albums[k]["artist"] + albums[k]["album"])]
+    other = [k for k in pending if k not in set(heb)]
+    nh = min(len(heb), max(1, n // 3)) if heb else 0
+    picked = rng.sample(heb, nh) + rng.sample(other, min(len(other), n - nh))
+    if len(picked) < n:
+        rest = [k for k in pending if k not in set(picked)]
+        picked += rng.sample(rest, min(len(rest), n - len(picked)))
+    rng.shuffle(picked)
+    return picked
+
+
+def tally(state, keys=None):
+    c = {"auto": 0, "review": 0, "nothing": 0, "chosen": 0, "none": 0, "manual": 0}
+    for k, st in state["albums"].items():
+        if keys is None or k in keys:
+            c[st.get("outcome", "nothing")] = c.get(st.get("outcome", "nothing"), 0) + 1
+    return c
+
+
+def cmd_scan(args, paths, net=None, img=None, out=print, clock=time.monotonic):
+    net, img = net or Net(), img or Imaging()
+    albums = load_albums(paths)
+    state = load_json(paths.state, new_state())
+    index = load_json(paths.index, {})
+    add_manual(paths, albums, state, index, img, out=out)
+    for key, al in albums.items():  # covers you added by hand: nothing to look up
+        if key not in state["albums"] and has_cover(index, al["reviews"]):
+            state["albums"][key] = {"outcome": "manual"}
+    pending = [k for k in albums if k not in state["albums"]]
+    if args.trial:
+        todo = pick_trial(pending, albums, args.trial, random.Random(args.seed))
+    else:
+        todo = pending
+    out(f"{len(albums)} albums in {sum(len(a['reviews']) for a in albums.values())} reviews; "
+        f"{len(albums) - len(pending)} already done; doing {len(todo)} now.")
+    t0 = last_print = last_save = clock()
+    done = 0
+
+    def flush():
+        save_json(paths.state, state)
+        save_json(paths.index, index)
+
+    try:
+        for key in todo:
+            state["albums"][key] = decide(net, img, paths, index, albums[key])
+            done += 1
+            now = clock()
+            if now - last_save > 30:
+                flush(); last_save = now
+            if now - last_print > 60:
+                c = tally(state, set(todo))
+                eta = (now - t0) / done * (len(todo) - done)
+                out(f"  {done}/{len(todo)}  auto {c['auto']}  review {c['review']}  nothing {c['nothing']}  "
+                    f"~{int(eta // 60)} min left")
+                last_print = now
+    except NetworkDown:
+        flush()
+        out("\nStopped: musicbrainz.org / coverartarchive.org kept failing (4 connection errors in a row, or repeated server errors).\n"
+            "Check the network or VPN, then run the same command again; it continues where it stopped.")
+        return 2
+    except KeyboardInterrupt:
+        flush()
+        out("\nStopped. Run the same command again to continue where it stopped.")
+        return 130
+    flush()
+    c = tally(state, set(todo))
+    nrev = write_page(paths, albums, state)
+    nman = sync_manual(paths, albums, state, index)
+    label = "Trial" if args.trial else "Run"
+    out(f"\n{label} finished: {len(todo)} albums -> auto {c['auto']}, need your choice {c['review']}, nothing {c['nothing']}.")
+    if todo:
+        out(f"Match rate: {100 * c['auto'] // len(todo)}% automatic, {100 * (c['auto'] + c['review']) // len(todo)}% with at least one candidate.")
+    out(f"Review page: tools/covers-review.html ({nrev} albums to choose). Manual list: tools/covers-manual.csv ({nman} reviews).")
+    out(f"Covers so far: {len(index)} reviews. {net.requests} requests.")
+    return 0
+
+
+def cmd_fetch_choices(args, paths, net=None, img=None, out=print):
+    net, img = net or Net(), img or Imaging()
+    albums = load_albums(paths)
+    state = load_json(paths.state, new_state())
+    index = load_json(paths.index, {})
+    with open(os.path.expanduser(args.file), encoding="utf-8") as f:
+        choices = {str(k): v for k, v in json.load(f).items()}
+    got = none = noart = 0
+    try:
+        for key, al in albums.items():
+            st = state["albums"].get(key)
+            if not st or st.get("outcome") != "review":
+                continue
+            pick = next((choices[str(r)] for r in al["reviews"] if str(r) in choices), None)
+            if not pick:
+                continue
+            if pick == "none":
+                st.update(outcome="none", reason="none-chosen"); none += 1
+            elif pick == "noart":
+                st.update(outcome="nothing", reason="no-cover-art"); noart += 1
+            else:
+                body, url = fetch_cover(net, pick)
+                if body:
+                    save_fetched(paths, img, index, body, url, pick, "chosen", al["reviews"])
+                    st.update(outcome="chosen", mbid=pick); got += 1
+                else:
+                    st.update(outcome="nothing", reason="no-cover-art"); noart += 1
+    except NetworkDown:
+        out("Stopped: the servers kept failing. Run the same command again; finished albums are kept.")
+        return 2
+    finally:
+        save_json(paths.state, state)
+        save_json(paths.index, index)
+    left = write_page(paths, albums, state)
+    nman = sync_manual(paths, albums, state, index)
+    out(f"Covers fetched {got}, 'none' {none}, no cover art {noart}. Still to choose: {left}. Manual list: {nman} reviews.")
+    return 0
+
+
+def add_manual(paths, albums, state, index, img, out=print):
+    """Covers dropped into archive/images-hires/ as <review id>.jpg/.jpeg/.png. They always win."""
+    if not os.path.isdir(paths.hires):
+        return 0
+    rid_album = {rid: key for key, al in albums.items() for rid in al["reviews"]}
+    n = 0
+    for name in sorted(os.listdir(paths.hires)):
+        m = re.fullmatch(r"(\d+)\.(jpe?g|png)", name, re.I)
+        if not m or int(m[1]) not in rid_album:
+            continue
+        rid, path = int(m[1]), os.path.join(paths.hires, name)
+        known = index.get(str(rid))
+        if name == f"{rid}.jpg" and known and known.get("sha1") == sha1_file(path):
+            continue
+        tmp = path + ".src"
+        os.replace(path, tmp)
+        try:
+            index.update(install_cover(paths, img, [rid], tmp, {"mbid": None, "how": "manual", "source": "manual"}))
+        finally:
+            os.remove(tmp)
+        n += 1
+    if n:
+        out(f"Added {n} cover(s) you placed by hand.")
+        save_json(paths.index, index)
+        sync_manual(paths, albums, state, index)
+    return n
+
+
+def cmd_add_manual(args, paths, img=None, out=print):
+    albums = load_albums(paths)
+    state = load_json(paths.state, new_state())
+    index = load_json(paths.index, {})
+    n = add_manual(paths, albums, state, index, img or Imaging(), out=out)
+    if not n:
+        out("No new hand-placed covers found in archive/images-hires/ (name them <review id>.jpg).")
+    write_page(paths, albums, state)
+    sync_manual(paths, albums, state, index)
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Album covers from MusicBrainz + Cover Art Archive (see tools/COVERS-PLAN.md).")
+    ap.add_argument("--site", default=".out", help="built site folder (relative to the repo) or its URL, for review links")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("scan", help="look albums up and fetch exact matches")
+    s.add_argument("--trial", type=int, default=0, help="only this many random albums")
+    s.add_argument("--seed", type=int, default=None, help="fix the trial's random pick")
+    f = sub.add_parser("fetch-choices", help="fetch the covers chosen on the review page")
+    f.add_argument("file")
+    sub.add_parser("add-manual", help="pick up covers placed by hand in archive/images-hires/")
+    args = ap.parse_args(argv)
+    paths = Paths(site=args.site)
+    if not shutil.which("curl") and args.cmd != "add-manual":
+        sys.exit("curl was not found; it is needed for downloads.")
+    if args.cmd == "scan":
+        return cmd_scan(args, paths)
+    if args.cmd == "fetch-choices":
+        return cmd_fetch_choices(args, paths)
+    return cmd_add_manual(args, paths)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
