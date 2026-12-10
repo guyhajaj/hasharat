@@ -21,10 +21,10 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 - Archive download (Actions): reviews 2,290/2,290, letters 48/49, writers 374/498.
 
 ## Running / in progress
-- The owner is running `tools/fetch_covers.py` on their Mac to fetch the old covers (the old site only ever had images up to 200 px). They will `git push` `archive/images` and `archive/manifest.json`.
+- Nothing is running. Side-track, abandoned: `tools/fetch_covers.py` and `tools/covers*.csv/json` fetch the old site's 200 px images from archive.org. They are NOT part of the cover upgrade; ignore them and do not use `archive/images/`.
 
 ## Pending
-1. Cover upgrade (see `tools/COVERS-PLAN.md`).
+1. Cover upgrade: MusicBrainz + Cover Art Archive at 1200 px, completely independent of the old archive images. Full spec: `tools/COVERS-PLAN.md` (read it all).
 2. Download the remaining 124 writer pages + 1 letter page, and writer photos (not via Actions unless the owner raises the cap).
 3. Later downloads: articles, lists, live, magazine, forum.
 4. Deployment to DreamHost (add UTF-8 `.htaccess`; optional redirects from old URLs); a takedown-contact note for writers and commenters.
@@ -35,5 +35,5 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 
 ## Handy facts
 - `search.json` record: [id, artist, album, editorial title, writer, genre slug, review year, rating, release year, cover file, date ISO, art string, genre label].
-- Covers: `tools/covers.csv` (one row per review, archive.org links), `tools/covers.json`, `tools/covers-missing.json` (48 reviews with no archived cover). `scripts/build.py` finds covers through `archive/manifest.json` (key "images" + image path) and files in `archive/images/<sha1(key)[:16]><ext>`.
-- Sandbox used by Claude cannot reach archive.org, so downloads cannot be tested there.
+- Today `scripts/build.py` `find_covers()` reads the OLD-image manifest (`archive/manifest.json`); the cover upgrade replaces this with `archive/images-hires/<review_id>.*` (see `tools/COVERS-PLAN.md` section 11).
+- The sandbox Claude works in cannot reach archive.org, musicbrainz.org or coverartarchive.org, so downloads cannot be tested there. Python urllib fails certificate checks on the owner's Mac; use system `curl`.

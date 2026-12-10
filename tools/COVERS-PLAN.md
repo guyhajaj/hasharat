@@ -1,21 +1,89 @@
-# Cover upgrade plan (agreed with the owner)
+# Cover upgrade: complete spec (agreed with the owner)
 
-Why: the old site only stored covers up to 200 px (many 70 px). Archive.org has nothing bigger. Replace them with proper covers from
-MusicBrainz + the Cover Art Archive (CAA), at 1200 px.
+Read this whole file before saying anything. If anything here is unclear, ask the owner (always offer "Let Claude guess" as an option).
+Do not write code or files until the owner says "build". Build in segments.
 
-## Rules
-- Source: MusicBrainz release-group search, then `https://coverartarchive.org/release-group/<mbid>/front-1200` (fall back to `front-500`, then original; `front` redirects to archive.org, so follow redirects).
-- MusicBrainz asks for max 1 request per second and a descriptive User-Agent (e.g. `hasharat-archive/1.0 (owner contact)`; ask the owner for the contact).
-- Input: `data/reviews.json` (artist = `artists[0].name`, album = `album`; Hebrew names are common, many will have no match).
-- Auto-accept ONLY when: normalized artist AND normalized album title both match exactly (case, punctuation, "the", accents ignored), and exactly one clear release group of type Album/EP matches.
-- Do NOT use the already-downloaded old covers to verify matches (the owner does not want that).
-- Everything else (several candidates, near matches) goes to a REVIEW PAGE, a single self-contained HTML file the owner opens in a browser: one row per album with the artist, album, review link, and each candidate as a thumbnail (CAA 250 px) with title, year, type, country and label, radio buttons, and always a "None of these" choice. The owner clicks through at their own pace and saves choices to a JSON file (download button). A second script step reads that file and fetches the chosen covers.
-- "None of these" and "no candidates found" albums are collected in a running list `tools/covers-manual.csv` (review id, artist, album, link to the review page, a MusicBrainz search link) so the owner can find them by hand later. Keep it across runs (append, no duplicates).
-- Save upgraded covers in their own folder (e.g. `archive/images-hires/`, named by the same `<sha1(key)[:16]>.jpg` as the old file) and keep the old 200 px files as fallback. Update `scripts/build.py` (`find_covers`) so the hi-res file is preferred when it exists, and resize responsively in the build (grid size and a large size on the review page).
-- Include a TRIAL MODE: `--trial 30` processes 30 albums only, so the owner can see the match rate before the full run (~1 to 1.5 hours at 1 request per second).
-- Resumable: remember processed reviews in a file so a re-run skips them. Use `curl` for HTTP (python urllib hit a certificate error on the owner's Mac); no third-party packages if possible.
-- Possible second source for gaps if many are unmatched: Apple's iTunes Search API (no key, large artwork URLs). Add only if the owner asks.
-- The script runs on the owner's Mac (macOS, Terminal), not in GitHub Actions and not in Claude's sandbox (the sandbox has no access to musicbrainz.org). Test matching logic offline with mocked responses.
+## 1. What and why
+Every review should show a proper album cover. The old site's own images are tiny (at most 200 px, many 70 px), so they are NOT used.
+Covers come from MusicBrainz + the Cover Art Archive (CAA), at 1200 px, one cover per review.
+Reviews without a cover keep the generated placeholder art that the site already has (`placeholder_art()` in `scripts/build.py`). That is the only fallback.
 
-## Hand-off
-When done: owner runs the trial, then the full run, uses the review page, then `git add`, commit and push the hi-res folder, manifest and manual list. Then rebuild the site and check that covers appear.
+## 2. Explicit non-goals (do not do any of these)
+- Do NOT download, read, depend on or compare against any images from the Wayback Machine / archive.org, or the old-site images in `archive/images/`, `tools/covers.csv`, `tools/covers.json`, `tools/covers-missing.json`, `tools/fetch_covers.py`. These belong to an abandoned side-track. Ignore them. Do not modify or delete them.
+- Do NOT verify matches by comparing pictures. Matching is by text only (rules below), plus the owner's own eyes on the review page.
+- Do NOT use GitHub Actions or anything that costs Actions minutes. Do not edit workflows or `scripts/budget.py`.
+- Do NOT run anything in Claude's sandbox against musicbrainz.org or coverartarchive.org (the sandbox cannot reach them). Test logic offline with mocked responses.
+- Do NOT ask the owner for passwords or tokens.
+
+## 3. Where things run
+A script the owner runs in Terminal on their Mac (macOS, Python 3 from python.org). Python's own HTTPS failed there with `CERTIFICATE_VERIFY_FAILED`
+(self-signed certificate in chain), so ALL network requests must go through the system `curl` (via subprocess), not urllib/requests.
+Standard library only (no pip installs). Image resizing, if any, uses macOS `sips`. Chrome/Safari open the review page.
+
+## 4. Inputs
+`data/reviews.json`: list of reviews. Per review use `id`, `artists[0].name` (also `artist_text` if present), `album`, `year` (release year, may help rank candidates), `type`.
+Facts: 2,284 reviews; 14 have no artist; 2,283 are published by the build (review 2077 has no body and is excluded: skip reviews with an empty `body`).
+Many artists and albums are in Hebrew. Reviews of "various artists" compilations exist. The same album can appear in more than one review.
+Mirror the build's artist/album cleanup when matching (English names are shown in title case; matching is case-insensitive anyway).
+
+## 5. Matching rules
+Per review: query MusicBrainz release groups (`https://musicbrainz.org/ws/2/release-group/?query=...&fmt=json&limit=10`), searching artist AND title together (Lucene fields `artist:` and `releasegroup:`), and also try a second query by title only if the first returns nothing.
+Normalization for comparing (both sides): Unicode NFKD, strip accents, lowercase, `&` = `and`, drop punctuation, drop a leading "the", collapse spaces. Also compare with a trailing parenthetical/edition suffix removed ("(remastered)", "(deluxe edition)"). Hebrew compared as-is after punctuation cleanup. MusicBrainz search also matches artist aliases; keep that.
+Release-group primary type must be Album or EP (also accept Single/Other only if no Album/EP candidate exists and the owner picks it on the review page).
+Outcomes:
+1. AUTO: artist and album both match exactly after normalization AND exactly one release group qualifies AND CAA has a front image -> accept without asking.
+2. REVIEW: anything else that has candidates (several exact matches, near matches, title matches with a different artist spelling, etc.) -> goes to the review page, up to 6 candidates, best first (rank by text similarity, then release year closest to the review's `year`).
+3. NOTHING: no candidates at all, no artist, or the candidate has no cover art in CAA -> straight to the manual list, no prompt.
+The same artist+album reviewed twice is looked up once and the result is shared.
+
+## 6. Cover fetching
+For an accepted release group: `https://coverartarchive.org/release-group/<mbid>/front-1200`, falling back to `front-500`, then `front` (original). Follow redirects (they go to archive.org). Check the response is a real JPEG/PNG (magic bytes), not an HTML error.
+Cap the stored size and compress so that the git repo stays reasonable (see open decision O3). Use `sips` for resizing/recompression.
+Politeness: MusicBrainz max 1 request per second, with a User-Agent like `hasharat-archive/1.0 (https://github.com/guyhajaj/hasharat)` (see O1). On HTTP 429/503, wait and retry (back off). CAA: keep to about 1 request per second as well.
+
+## 7. The review page (owner picks when there is no exact match)
+One self-contained HTML file, `tools/covers-review.html`, that the owner opens in a browser. Hebrew UI labels are fine, but the page must handle RTL artist names well (use `<bdi>`).
+One row per REVIEW-outcome album: artist, album, release year of the review, a link to the review (relative link to the built site or its URL), then up to 6 candidates as cards: CAA 250 px thumbnail (loaded live from coverartarchive.org by the owner's browser), release-group title, artist credit, year, type, and a link to the MusicBrainz page. Each row has radio buttons and ALWAYS a "None of these" choice.
+Top of page: counts (answered / total), a filter to show only unanswered rows. A "Save choices" button downloads `covers-choices.json` ({review_id: mbid or "none"}); also keep progress in the browser's localStorage so closing the page does not lose clicks.
+The owner works through it at their own pace. Then a second script step reads `covers-choices.json` and fetches the chosen covers (a separate command, e.g. `python3 tools/covers.py fetch-choices covers-choices.json`).
+
+## 8. Manual list
+`tools/covers-manual.csv` keeps a running list of every album with no cover: "None of these" picks, NOTHING outcomes, and reviews with no artist.
+Columns: review_id, artist, album, reason (none-chosen / no-candidates / no-artist / no-cover-art), review link, a ready-made MusicBrainz search link, a ready-made Google Images search link.
+Append across runs, never duplicate a review_id, and drop a row once a cover for that review exists. The owner will find those covers by hand later and drop them in as `archive/images-hires/<review_id>.jpg`, which the build must pick up like any other (manual files win).
+
+## 9. Output layout
+- `archive/images-hires/<review_id>.jpg`: one file per review, named by REVIEW ID (not by any old file name). Albums shared by several reviews are copied under each review id (or resolved in the manifest, but the build only needs the review-id lookup).
+- `archive/covers-hires.json`: `{review_id: {"mbid": ..., "how": "auto"|"chosen"|"manual", "size": px, "source": url}}`.
+- `tools/covers-state.json`: resume state (processed review ids, candidates found, outcomes). A re-run skips finished reviews and never asks the owner the same question twice.
+
+## 10. Commands (the owner runs these in Terminal in the cloned repo)
+- `python3 tools/covers.py scan --trial 30`: a trial on 30 albums, a RANDOM mix that includes some Hebrew-named ones, so the match rate is realistic. Prints how many were auto / need review / nothing. Builds the review page for those 30 too.
+- `python3 tools/covers.py scan`: the full run (~1 to 1.5 hours at 1 request per second). Resumable. Prints progress every minute or so, not every request. Works through AUTO fetches too.
+- `python3 tools/covers.py fetch-choices covers-choices.json`.
+- Afterwards the owner runs `git add archive tools && git commit && git pull --rebase && git push`.
+Stop with a clear message after 4 consecutive connection errors (do not retry for minutes).
+
+## 11. Site build changes (`scripts/build.py`, a second segment)
+- `find_covers()` should look only at `archive/images-hires/<review_id>.*` (no manifest keys, no old images).
+- Grid tiles and sleeves use a small version (about 400 px); the review page uses a larger one (about 1000 px). Generate these resized files in the Mac script with `sips` and commit them, or in the build; see O4. Do not require Pillow in Actions.
+- When no cover exists, keep today's placeholder art. When one exists, show it over the art as the build already does (`.sleeve` with an `<img>`).
+- Keep the build passing: 0 broken internal links, 0 JS errors; rebuild and check a screenshot with real covers on a sample.
+
+## 12. Acceptance
+Trial run prints sensible numbers; the review page works offline in a browser except the live thumbnails; a wrong match can never be auto-accepted without exact text equality; re-running never repeats work; `covers-manual.csv` is correct; the site shows covers for reviews that have one and placeholders for the rest.
+
+## 13. Open decisions to settle with the owner BEFORE building (propose a default, always offer "Let Claude guess")
+- O1 User-Agent contact: the repo URL `https://github.com/guyhajaj/hasharat` vs an email. Default: repo URL.
+- O2 File naming: by review id (decided above). Nothing to ask.
+- O3 Repo size: 2,200 covers at 1200 px is large for git (hundreds of MB). Options: keep 1200 px / cap at 1000 px with about 80% JPEG quality / keep hi-res files out of git and upload them directly to the DreamHost subdomain. Default: cap at 1000 px, about 80% quality, in git.
+- O4 Resized grid and page sizes: made by the Mac script with `sips` and committed (default) vs by the build.
+- O5 Hebrew artist names: search them anyway (default) vs send straight to the manual list.
+- O6 Maximum candidates per album on the review page (default 6).
+- O7 Reviews with no artist go straight to the manual list (default).
+Ask these together in ONE AskUserQuestion batch (max 4 questions per call; use two calls if needed), then wait for "build".
+
+## 14. Build order
+Segment 1: `tools/covers.py` (scan, trial mode, resume, manual list, review page generator, fetch-choices) with offline tests using mocked responses.
+Segment 2: `scripts/build.py` changes and a sample rebuild check.
+Suggest building segment 1, letting the owner run the trial, then doing segment 2.
