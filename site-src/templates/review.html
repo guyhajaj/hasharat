@@ -6,7 +6,7 @@
   <li class="cm depth-{{ c.depth }}" id="c{{ c.id }}">
     <div class="cm-head">
       {% if c.title %}<span class="cm-title" dir="rtl">{{ c.title }}</span>{% endif %}
-      <span class="cm-by">{{ c.nick }}</span>
+      <span class="cm-by">{% if c.writer_ent %}<a href="{{ root }}writers/{{ c.writer_ent.id }}.html" title="כותב באתר">{{ c.nick }}</a>{% else %}{{ c.nick }}{% endif %}</span>
       {% if c.date %}<time datetime="{{ c.date }}">{{ c.date | hdate }}</time>{% endif %}
     </div>
     <div class="cm-text" dir="rtl">{{ c.text | safe }}</div>

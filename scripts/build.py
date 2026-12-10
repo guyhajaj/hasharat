@@ -189,6 +189,7 @@ class Site:
     def __init__(self, reviews, comments=True, covers=None):
         self.reviews = {}
         self.artists, self.writers = {}, {}
+        self._comment_authors = []
         alias_artist, alias_writer = {}, {}
         for r in sorted(reviews, key=lambda x: x["id"]):
             a = dict(r["artists"][0])
@@ -220,10 +221,19 @@ class Site:
             r["art_style"] = f"--h1:{h1};--h2:{h2};--x:{ax};--y:{ay}"
             r["has_comments"] = bool(r["comments"]) and comments
             r["comment_tree"] = self.tree(r["comments"]) if comments else []
+            self._comment_authors.append(r["comment_tree"])
             r["ncomments"] = len(r["comments"]) if comments else 0
             self.reviews[r["id"]] = r
             ent["reviews"].append(r)
             went["reviews"].append(r)
+        # A commenter whose nickname is the same as a writer's links to that writer's page.
+        def link_nicks(items):
+            for c in items:
+                w = self.writers.get(norm(c["nick"])) if c.get("nick") else None
+                c["writer_ent"] = w if w and w["id"] else None
+                link_nicks(c["replies"])
+        for tree in self._comment_authors:
+            link_nicks(tree)
         for ent in list(self.artists.values()) + list(self.writers.values()):
             ent["reviews"].sort(key=lambda x: (x["date"] or "", x["id"]), reverse=True)
         self.by_genre = collections.defaultdict(list)
