@@ -30,6 +30,10 @@ SIZES = ((1000, 80), (400, 78))  # (longest side px, JPEG quality) for the page 
 BASE_QUALITY = 90
 PAUSE = {"musicbrainz.org": 1.1, "coverartarchive.org": 1.0}
 BACKOFF = (5, 15, 30, 60, 120)
+IMAGE_BACKOFF = (5, 15)  # covers: a shorter wait, then the next size is tried
+RETRY_CODES = (429, 500, 502, 503, 504)
+RETRY_WAIT = 120  # seconds before albums that hit server errors are tried once more at the end
+TROUBLE_STREAK = 3  # this many albums in a row hitting server errors stops the run
 VARIOUS = {"various artists", "various", "va", "אמנים שונים", "שונים"}
 GOOD_TYPES = ("Album", "EP")
 
@@ -90,12 +94,20 @@ title_case = _build_title_case()
 # ---------------------------------------------------------------- network (system curl only)
 
 class NetworkDown(Exception):
-    pass
+    """No connection at all (4 failed attempts in a row). The message says which address."""
+
+
+class ServerTrouble(Exception):
+    """A server kept answering 429/5xx after waiting. Not a lost connection: the album is set aside and retried."""
+
+    def __init__(self, url, status):
+        super().__init__(f"{urllib.parse.urlsplit(url).hostname} kept answering HTTP {status} for {url}")
+        self.url, self.status = url, status
 
 
 class Net:
-    """One request at a time, at most ~1 per second per host, backs off on 429/503,
-    gives up after 4 connection errors in a row."""
+    """One request at a time, at most ~1 per second per host. Waits and retries on 429/5xx, then raises
+    ServerTrouble; raises NetworkDown after 4 failed connections in a row."""
 
     def __init__(self, sleep=time.sleep, clock=time.monotonic):
         self.last = {}
@@ -112,10 +124,9 @@ class Net:
             return None, b""
         return int(code), body
 
-    def get(self, url, accept="application/json"):
+    def get(self, url, accept="application/json", backoff=BACKOFF):
         host = urllib.parse.urlsplit(url).hostname or ""
-        status = None
-        for attempt in range(len(BACKOFF) + 1):
+        for attempt in range(len(backoff) + 1):
             wait = PAUSE.get(host, 1.0) - (self.clock() - self.last.get(host, -1e9))
             if wait > 0:
                 self.sleep(wait)
@@ -125,15 +136,17 @@ class Net:
             if status is None:
                 self.fails += 1
                 if self.fails >= 4:
-                    raise NetworkDown(url)
+                    raise NetworkDown(f"could not connect to {host} (4 failed attempts in a row), last address: {url}")
                 self.sleep(5)
                 continue
             self.fails = 0
-            if status in (429, 500, 502, 503, 504) and attempt < len(BACKOFF):
-                self.sleep(BACKOFF[attempt])
-                continue
+            if status in RETRY_CODES:
+                if attempt < len(backoff):
+                    self.sleep(backoff[attempt])
+                    continue
+                raise ServerTrouble(url, status)
             return status, body
-        raise NetworkDown(f"{url} kept answering HTTP {status}")
+        raise NetworkDown(f"could not connect to {host}, last address: {url}")
 
 
 # ---------------------------------------------------------------- text matching
@@ -166,6 +179,23 @@ def sim(a, b):
 
 def is_hebrew(s):
     return bool(re.search("[֐-׿]", s or ""))
+
+
+def fix_quotes(t):
+    return re.sub(r"''(.+?)''", "\u201c\\1\u201d", t) if t else t
+
+
+def excerpt(r, artist, album):
+    """What the picking page shows of a review: the editor's title (when it differs from artist/album, as on the
+    site) and the standfirst (the review's teaser), else the first paragraph. Plain text, at most ~450 characters."""
+    title = title_case(fix_quotes((r.get("title") or "").strip()))
+    if title.lower() in (album.lower(), artist.lower()):
+        title = ""
+    text = (r.get("teaser") or "").strip() or ((r.get("body") or [""])[0]).strip()
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", fix_quotes(text))).strip()
+    if len(text) > 450:
+        text = text[:450].rsplit(" ", 1)[0].rstrip(",.;:-\u2013 ") + "\u2026"
+    return {"id": r["id"], "title": title, "text": text}
 
 
 def album_key(artist, album):
@@ -213,7 +243,7 @@ def search(net, query):
     if status in (400, 404):
         return []  # a query MusicBrainz cannot parse: treat as no match
     if status != 200:
-        raise NetworkDown(f"MusicBrainz answered HTTP {status}")
+        raise ServerTrouble(MB_SEARCH.format(urllib.parse.quote(query)), status)
     try:
         return json.loads(body.decode("utf-8")).get("release-groups") or []
     except ValueError:
@@ -326,13 +356,20 @@ def install_cover(paths, img, rids, src_file, entry):
 
 def fetch_cover(net, mbid):
     """(bytes, url) of the best front cover for a release group, or (None, None)."""
+    trouble = None
     for size in ("front-1200", "front-500", "front"):
         url = CAA.format(mbid, size)
-        status, body = net.get(url, accept="image/*")
+        try:
+            status, body = net.get(url, accept="image/*", backoff=IMAGE_BACKOFF)
+        except ServerTrouble as e:  # this size is struggling (often archive.org): try the next one
+            trouble = e
+            continue
         if status == 200 and image_kind(body):
             return body, url
         if status not in (200, 400, 404, 405):
-            raise NetworkDown(f"Cover Art Archive answered HTTP {status}")
+            trouble = ServerTrouble(url, status)
+    if trouble:
+        raise trouble  # nothing could be downloaded and a server was in trouble: not the same as "no cover art"
     return None, None
 
 
@@ -360,8 +397,9 @@ def load_albums(paths):
         key = album_key(a, b) if a else f"no-artist|{r['id']}"
         al = albums.setdefault(key, {"artist": a, "album": b, "year": r.get("year") or None,
                                      "type": r.get("type") or "", "writer": (r.get("writer") or {}).get("name", "").strip(),
-                                     "reviews": []})
+                                     "reviews": [], "excerpts": []})
         al["reviews"].append(r["id"])
+        al["excerpts"].append(excerpt(r, a, b))
     return albums
 
 
@@ -438,6 +476,8 @@ main{padding:8px 20px 80px}.row{border-bottom:1px solid var(--line);padding:16px
 .only .row.done{display:none}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:10px}.meta .name{font-size:17px;font-weight:600}
 .meta small{color:var(--dim)}.meta a{color:var(--acc)}
+.ex{max-width:900px;margin:0 0 10px;padding:8px 12px;background:#1a1a21;border-radius:6px;color:#c9c9d4;font-size:14px}
+.ex b{display:block;margin-bottom:2px;color:var(--ink)}.ex small{display:block;margin-top:4px;color:var(--dim)}
 .cards{display:flex;flex-wrap:wrap;gap:12px}
 label.card{width:158px;background:var(--card);border:2px solid transparent;border-radius:8px;padding:8px;cursor:pointer;display:flex;flex-direction:column;gap:4px;font-size:13px}
 label.card:has(input:checked){border-color:var(--acc)}
@@ -472,8 +512,12 @@ DATA.forEach(function(a){
  var m=el('div','meta');var nm=el('span','name');nm.appendChild(bdi(a.artist));nm.appendChild(document.createTextNode(' – '));nm.appendChild(bdi(a.album));m.appendChild(nm);
  var sm=el('small');[a.year,a.type,a.writer].forEach(function(v,i){if(!v)return;if(sm.childNodes.length)sm.appendChild(document.createTextNode(' · '));
   if(i===2)sm.appendChild(document.createTextNode('review by '));sm.appendChild(bdi(String(v)))});m.appendChild(sm);
- a.links.forEach(function(l){var k=el('a',null,'review '+l.id);k.href=l.href;k.target='_blank';m.appendChild(k)});
- row.appendChild(m);var cards=el('div','cards');row.appendChild(cards);
+ var g=el('a',null,'Google \u2197');g.href=a.google;g.target='_blank';m.appendChild(g);
+ row.appendChild(m);
+ a.excerpts.forEach(function(x){if(!x.title&&!x.text)return;var ex=el('div','ex');ex.dir='auto';
+  if(x.title){var t=el('b');t.appendChild(bdi(x.title));ex.appendChild(t)}
+  if(x.text){var p=el('span',null,x.text);ex.appendChild(p)}
+  var idl=el('small',null,'review '+x.id);idl.dir='ltr';ex.appendChild(idl);row.appendChild(ex)});var cards=el('div','cards');row.appendChild(cards);
  var imgs=[],failed=0;
  a.cands.forEach(function(c){
   var lab=el('label','card');var r=el('input');r.type='radio';r.name=a.key;r.value=c.mbid;r.checked=choices[a.key]===c.mbid;lab.appendChild(r);
@@ -511,7 +555,8 @@ def write_page(paths, albums, state):
         rows.append({
             "key": key, "ids": al["reviews"], "artist": al["artist"], "album": al["album"], "year": al["year"],
             "type": al["type"], "writer": al["writer"],
-            "links": [{"id": rid, "href": paths.review_link(rid, from_tools=True)} for rid in al["reviews"]],
+            "excerpts": al["excerpts"],
+            "google": "https://www.google.com/search?q=" + urllib.parse.quote(f'{al["artist"]} {al["album"]}'.strip()),
             "cands": [{k: c[k] for k in ("mbid", "title", "artist", "year", "type", "exact")} for c in st["candidates"][:MAX_CANDS]],
         })
     rows.sort(key=lambda r: r["ids"][0])
@@ -586,9 +631,17 @@ def cmd_scan(args, paths, net=None, img=None, out=print, clock=time.monotonic):
         save_json(paths.state, state)
         save_json(paths.index, index)
 
+    deferred, still, streak = [], [], 0
     try:
         for key in todo:
-            state["albums"][key] = decide(net, img, paths, index, albums[key])
+            try:
+                state["albums"][key] = decide(net, img, paths, index, albums[key])
+                streak = 0
+            except ServerTrouble as e:  # set aside, tried again at the end; not recorded, so a re-run would too
+                deferred.append(key)
+                streak += 1
+                if streak >= TROUBLE_STREAK:
+                    raise
             done += 1
             now = clock()
             if now - last_save > 30:
@@ -599,10 +652,19 @@ def cmd_scan(args, paths, net=None, img=None, out=print, clock=time.monotonic):
                 out(f"  {done}/{len(todo)}  auto {c['auto']}  review {c['review']}  nothing {c['nothing']}  "
                     f"~{int(eta // 60)} min left")
                 last_print = now
-    except NetworkDown:
+        if deferred:
+            out(f"{len(deferred)} album(s) hit server errors. Waiting {RETRY_WAIT // 60} minutes, then trying them once more.")
+            net.sleep(RETRY_WAIT)
+            for key in deferred:
+                try:
+                    state["albums"][key] = decide(net, img, paths, index, albums[key])
+                except ServerTrouble as e:
+                    still.append((key, e))
+    except (NetworkDown, ServerTrouble) as e:
         flush()
-        out("\nStopped: musicbrainz.org / coverartarchive.org kept failing (4 connection errors in a row, or repeated server errors).\n"
-            "Check the network or VPN, then run the same command again; it continues where it stopped.")
+        out(f"\nStopped: {e}\n"
+            "Check the network or VPN, or wait a while if the server is busy, then run the same command again; "
+            "it continues where it stopped.")
         return 2
     except KeyboardInterrupt:
         flush()
@@ -613,9 +675,13 @@ def cmd_scan(args, paths, net=None, img=None, out=print, clock=time.monotonic):
     nrev = write_page(paths, albums, state)
     nman = sync_manual(paths, albums, state, index)
     label = "Trial" if args.trial else "Run"
-    out(f"\n{label} finished: {len(todo)} albums -> auto {c['auto']}, need your choice {c['review']}, nothing {c['nothing']}.")
-    if todo:
-        out(f"Match rate: {100 * c['auto'] // len(todo)}% automatic, {100 * (c['auto'] + c['review']) // len(todo)}% with at least one candidate.")
+    n = len(todo) - len(still)
+    out(f"\n{label} finished: {n} albums -> auto {c['auto']}, need your choice {c['review']}, nothing {c['nothing']}.")
+    if n:
+        out(f"Match rate: {100 * c['auto'] // n}% automatic, {100 * (c['auto'] + c['review']) // n}% with at least one candidate.")
+    if still:
+        out(f"{len(still)} album(s) kept hitting server errors and were NOT recorded; run the same command again later. "
+            f"First one: {still[0][1]}")
     out(f"Review page: tools/covers-review.html ({nrev} albums to choose). Manual list: tools/covers-manual.csv ({nman} reviews).")
     out(f"Covers so far: {len(index)} reviews. {net.requests} requests.")
     return 0
@@ -628,7 +694,7 @@ def cmd_fetch_choices(args, paths, net=None, img=None, out=print):
     index = load_json(paths.index, {})
     with open(os.path.expanduser(args.file), encoding="utf-8") as f:
         choices = {str(k): v for k, v in json.load(f).items()}
-    got = none = noart = 0
+    got = none = noart = skipped = streak = 0
     try:
         for key, al in albums.items():
             st = state["albums"].get(key)
@@ -642,14 +708,22 @@ def cmd_fetch_choices(args, paths, net=None, img=None, out=print):
             elif pick == "noart":
                 st.update(outcome="nothing", reason="no-cover-art"); noart += 1
             else:
-                body, url = fetch_cover(net, pick)
+                try:
+                    body, url = fetch_cover(net, pick)
+                    streak = 0
+                except ServerTrouble as e:  # left as "still to choose"; the same command fetches it next time
+                    skipped += 1
+                    streak += 1
+                    if streak >= TROUBLE_STREAK:
+                        raise
+                    continue
                 if body:
                     save_fetched(paths, img, index, body, url, pick, "chosen", al["reviews"])
                     st.update(outcome="chosen", mbid=pick); got += 1
                 else:
                     st.update(outcome="nothing", reason="no-cover-art"); noart += 1
-    except NetworkDown:
-        out("Stopped: the servers kept failing. Run the same command again; finished albums are kept.")
+    except (NetworkDown, ServerTrouble) as e:
+        out(f"Stopped: {e}\nRun the same command again; finished albums are kept.")
         return 2
     finally:
         save_json(paths.state, state)
@@ -657,6 +731,8 @@ def cmd_fetch_choices(args, paths, net=None, img=None, out=print):
     left = write_page(paths, albums, state)
     nman = sync_manual(paths, albums, state, index)
     out(f"Covers fetched {got}, 'none' {none}, no cover art {noart}. Still to choose: {left}. Manual list: {nman} reviews.")
+    if skipped:
+        out(f"{skipped} chosen cover(s) could not be downloaded (server errors). Run the same command again later.")
     return 0
 
 
