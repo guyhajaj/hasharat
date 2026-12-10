@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import sleeve, row, work with context %}
+{% from "_macros.html" import sleeve, tile, work with context %}
 {% macro thread(items) %}
 <ol class="thread">
   {% for c in items %}
@@ -18,65 +18,65 @@
 {% set title = r.heading ~ " | " ~ r.artist.name ~ " | השרת" %}
 {% set desc = "ביקורת על " ~ (r.album or r.artist.name) ~ " מאת " ~ r.writer_ent.name %}
 {% block content %}
-<article class="wrap rv">
-  <header class="rv-head">
-    <p class="crumbs"><a href="{{ root }}genres/{{ r.gslug }}.html">{{ r.glabel }}</a></p>
-    <h1 class="rv-title" dir="rtl"><span class="work" dir="{{ r.artist.name | dirof }}"><a href="{{ root }}artists/{{ r.artist.id }}.html"><bdi>{{ r.artist.name }}</bdi></a>{% if r.album %} &ndash; <bdi>{{ r.album }}</bdi>{% endif %}</span></h1>
-    <p class="rv-by">מאת <bdi><a href="{{ root }}writers/{{ r.writer_ent.id }}.html">{{ r.writer_ent.name }}</a></bdi>{% if r.date %}, {{ r.date | hdate }}{% endif %}</p>
-  </header>
-
-  <div class="rv-cols">
-    <aside class="rv-aside">
-      <div class="rv-sleeve">{{ sleeve(r) }}</div>
-      <div class="rv-info">
-        <dl class="facts">
-          {% if r.label %}<dt>לייבל</dt><dd><bdi>{{ r.label.name }}</bdi></dd>{% endif %}
-          {% if r.year %}<dt>שנת הוצאה</dt><dd>{{ r.year }}</dd>{% endif %}
-          {% if r.type %}<dt>סוג</dt><dd>{{ r.type }}</dd>{% endif %}
-          <dt>ז'אנר</dt><dd>{{ r.glabel }}</dd>
-        </dl>
-        {% if r.rating %}
-        <div class="rating">
-          <div class="rating-num"><span class="num">{{ '%g' % r.rating }}</span><span class="of">מתוך 10</span></div>
-          <div class="meter" style="--v: {{ (r.rating * 10) | round | int }}%"></div>
-          <div class="rating-l">דירוג המבקר</div>
+<section class="rv-hero">
+  <div class="wrap">
+    <p class="rv-back"><a href="{{ root }}index.html">כל הביקורות</a><span class="rv-genre"><i class="gdot g-{{ r.gslug }}"></i><a href="{{ root }}genres/{{ r.gslug }}.html">{{ r.glabel }}</a></span></p>
+    <div class="rv-top">
+      <div class="rv-cover">{{ sleeve(r) }}</div>
+      <div>
+        <h1 class="rv-title" dir="rtl"><span class="work" dir="{{ r.artist.name | dirof }}"><a href="{{ root }}artists/{{ r.artist.id }}.html"><bdi>{{ r.artist.name }}</bdi></a>{% if r.album %} &ndash; <bdi>{{ r.album }}</bdi>{% endif %}</span></h1>
+        <p class="rv-by">מאת <a href="{{ root }}writers/{{ r.writer_ent.id }}.html"><bdi>{{ r.writer_ent.name }}</bdi></a>{% if r.date %}, {{ r.date | hdate }}{% endif %}</p>
+        <div class="rv-meta">
+          {% if r.rating %}
+          <div class="rating">
+            <span class="rating-num">{{ '%g' % r.rating }}</span>
+            <span class="rating-of">מתוך 10<br>דירוג המבקר</span>
+          </div>
+          {% endif %}
+          {% if r.readers %}<p class="readers">דירוג הגולשים: {{ '%g' % r.readers.rating }} ({{ r.readers.votes }} מדרגים)</p>{% endif %}
+          <dl class="facts">
+            {% if r.label %}<dt>לייבל</dt><dd><bdi>{{ r.label.name | title }}</bdi></dd>{% endif %}
+            {% if r.year and r.year >= 1920 %}<dt>שנת הוצאה</dt><dd>{{ r.year }}</dd>{% endif %}
+            {% if r.type %}<dt>סוג</dt><dd>{{ r.type }}</dd>{% endif %}
+          </dl>
         </div>
-        {% endif %}
-        {% if r.readers %}<p class="readers">דירוג הגולשים: {{ '%g' % r.readers.rating }} ({{ r.readers.votes }} מדרגים)</p>{% endif %}
-      </div>
-    </aside>
-
-    <div class="rv-main">
-      {% if r.teaser %}<p class="standfirst" dir="rtl">{{ r.teaser | safe }}</p>{% endif %}
-      <div class="prose" dir="rtl">
-        {% if r.editorial %}<h2 class="editorial" dir="rtl">{{ r.editorial }}</h2>{% endif %}
-        {% for p in r.body %}<p dir="rtl">{{ p | safe }}</p>{% endfor %}
       </div>
     </div>
   </div>
+</section>
+
+<div class="wrap rv-body">
+  <article class="sheet">
+    <div class="sheet-in">
+      {% if r.teaser %}<p class="standfirst" dir="rtl">{{ r.teaser | safe }}</p>{% endif %}
+      {% if r.editorial %}<h2 class="editorial" dir="rtl">{{ r.editorial }}</h2>{% endif %}
+      <div class="prose" dir="rtl">
+        {% for p in r.body %}<p dir="rtl">{{ p | safe }}</p>{% endfor %}
+      </div>
+      {% if r.links %}
+      <div class="rv-links"><span>קישורים</span>{% for l in r.links %}<a href="{{ l.url }}" dir="auto" rel="noopener nofollow">{{ l.text }}</a>{% endfor %}</div>
+      {% endif %}
+    </div>
+  </article>
 
   {% if r.comment_tree %}
   <section class="discuss" aria-labelledby="cm-h">
-    <h2 class="h2" id="cm-h">תגובות ({{ r.ncomments }})</h2>
+    <h2 class="sec-h" id="cm-h">תגובות <span class="muted">{{ r.ncomments }}</span></h2>
     {{ thread(r.comment_tree) }}
   </section>
   {% endif %}
 
-  {% if more_artist or more_writer %}
-  <div class="more-cols">
-    {% if more_artist %}
-    <section>
-      <h2 class="h3">עוד על <bdi>{{ r.artist.name }}</bdi></h2>
-      <ul class="rows">{% for x in more_artist %}{{ row(x, root, show_artist=False) }}{% endfor %}</ul>
-    </section>
-    {% endif %}
-    {% if more_writer %}
-    <section>
-      <h2 class="h3">עוד מאת <bdi>{{ r.writer_ent.name }}</bdi></h2>
-      <ul class="rows">{% for x in more_writer %}{{ row(x, root, show_writer=False) }}{% endfor %}</ul>
-    </section>
-    {% endif %}
-  </div>
+  {% if more_artist %}
+  <section class="more" aria-labelledby="ma-h">
+    <h2 class="sec-h" id="ma-h">עוד על <bdi>{{ r.artist.name }}</bdi></h2>
+    <div class="tiles four">{% for x in more_artist %}{{ tile(x, root) }}{% endfor %}</div>
+  </section>
   {% endif %}
-</article>
+  {% if more_writer %}
+  <section class="more" aria-labelledby="mw-h">
+    <h2 class="sec-h" id="mw-h">עוד מאת <bdi>{{ r.writer_ent.name }}</bdi></h2>
+    <div class="tiles four">{% for x in more_writer %}{{ tile(x, root, show_writer=False) }}{% endfor %}</div>
+  </section>
+  {% endif %}
+</div>
 {% endblock %}

@@ -4,7 +4,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="{{ root }}assets/style.css">
 {% endmacro %}
 
@@ -12,7 +12,7 @@
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="{{ root }}index.html"><span class="brand-he">השרת</span><span class="brand-en">The Blind Janitor</span></a>
+    <a class="brand" href="{{ root }}index.html"><span class="brand-he">השרת</span><span class="brand-en" dir="ltr">The Blind Janitor</span></a>
     <nav class="nav" aria-label="ניווט ראשי">
       {% for href, label, key in [('artists.html','אמנים','artists'),('writers.html','כותבים','writers'),('genres.html',"ז'אנרים",'genres'),('years.html','שנים','years'),('search.html','חיפוש','search')] %}
       <a href="{{ root }}{{ href }}"{% if current == key %} aria-current="page"{% endif %}>{{ label }}</a>

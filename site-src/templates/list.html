@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import row with context %}
+{% from "_macros.html" import tile with context %}
 {% set title = heading ~ " | השרת" %}
 {% set desc = "ביקורות: " ~ heading %}
 {% set current = "genres" if gslug else "years" %}
@@ -10,8 +10,8 @@
   <p class="lede">{{ items | length | reviews_word }}, מהחדשה לישנה.</p>
 </div>
 <div class="wrap">
-  <ul class="rows">
-    {% for r in items %}{{ row(r, root) }}{% endfor %}
-  </ul>
+  <div class="tiles">
+    {% for r in items %}{{ tile(r, root) }}{% endfor %}
+  </div>
 </div>
 {% endblock %}

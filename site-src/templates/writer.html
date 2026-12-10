@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import row with context %}
+{% from "_macros.html" import tile with context %}
 {% set title = w.name ~ " | כותבים | השרת" %}
 {% set desc = "הביקורות של " ~ w.name %}
 {% set current = "writers" %}
@@ -10,8 +10,8 @@
   <p class="lede">{{ w.reviews | length | reviews_word }}{% if span %}, {% if span[0] == span[1] %}ב-{{ span[0] }}{% else %}בין {{ span[0] }} ל-{{ span[1] }}{% endif %}{% endif %}</p>
 </div>
 <div class="wrap">
-  <ul class="rows">
-    {% for r in w.reviews %}{{ row(r, root, show_writer=False) }}{% endfor %}
-  </ul>
+  <div class="tiles">
+    {% for r in w.reviews %}{{ tile(r, root, show_writer=False) }}{% endfor %}
+  </div>
 </div>
 {% endblock %}

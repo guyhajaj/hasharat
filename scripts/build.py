@@ -176,6 +176,15 @@ def dirof(name):
     return "rtl"
 
 
+def placeholder_art(rid):
+    """Stand-in cover: a variant number and a few numbers the stylesheet turns into a gradient sleeve.
+    Same id always gives the same sleeve, in Python and, from search.json, in the browser."""
+    rng = random.Random(rid * 7919 + 13)
+    h1 = rng.randrange(360)
+    h2 = (h1 + rng.choice([30, 60, 150, 180, 210, 300])) % 360
+    return f"{rng.randrange(10)},{h1},{h2},{rng.randrange(30, 71)},{rng.randrange(25, 60)}"
+
+
 class Site:
     def __init__(self, reviews, comments=True, covers=None):
         self.reviews = {}
@@ -205,7 +214,10 @@ class Site:
             slug = GENRE_SLUG.get(r["genre"], "other")
             r["gslug"], r["glabel"] = slug, GENRE_LABEL[slug]
             r["cover_file"] = (covers or {}).get(r["id"])
-            r["initial"] = (sort_key(ent["name"])[:1] or "·").upper()
+            r["art"] = placeholder_art(r["id"])
+            r["art_v"] = r["art"].split(",")[0]
+            v, h1, h2, ax, ay = r["art"].split(",")
+            r["art_style"] = f"--h1:{h1};--h2:{h2};--x:{ax};--y:{ay}"
             r["has_comments"] = bool(r["comments"]) and comments
             r["comment_tree"] = self.tree(r["comments"]) if comments else []
             r["ncomments"] = len(r["comments"]) if comments else 0
@@ -282,15 +294,15 @@ def main():
         json.dump({"epoch": DAILY_EPOCH.isoformat(), "tz": "Asia/Jerusalem", "ids": daily}, f, separators=(",", ":"))
     today = israel_today()
     featured = site.reviews[daily[(today - DAILY_EPOCH).days % len(daily)]]
-    home_ctx = dict(featured=featured, today=today.isoformat(), initial=allr[:30])
+    home_ctx = dict(featured=featured, today=today.isoformat(), initial=allr[:24])
     env_home = env.get_template("home.html")
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
         f.write(env_home.render(root="", fragment=args.fragment_home, **home_ctx))
     n_pages += 1
 
     for r in site.reviews.values():
-        more_artist = [x for x in r["artist"]["reviews"] if x["id"] != r["id"]][:6]
-        more_writer = [x for x in r["writer_ent"]["reviews"] if x["id"] != r["id"]][:5]
+        more_artist = [x for x in r["artist"]["reviews"] if x["id"] != r["id"]][:4]
+        more_writer = [x for x in r["writer_ent"]["reviews"] if x["id"] != r["id"]][:4]
         render("review.html", f"reviews/{r['id']}.html", "../", r=r, more_artist=more_artist, more_writer=more_writer)
 
     by_letter = collections.defaultdict(list)
@@ -320,7 +332,7 @@ def main():
 
     records = [[r["id"], r["artist"]["name"], r["album"] or "", r["editorial"] or "", r["writer_ent"]["name"], r["gslug"],
                 int((r["date"] or "0")[:4]), r.get("rating"),
-                r["year"] if r.get("year") and r["year"] >= 1920 else 0, r.get("cover_file") or "", r["date"] or ""] for r in allr]
+                r["year"] if r.get("year") and r["year"] >= 1920 else 0, r.get("cover_file") or "", r["date"] or "", r["art"], r["glabel"]] for r in allr]
     with open(os.path.join(out, "search.json"), "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(site.reviews)} reviews, {len(site.artists)} artists, {len(site.writers)} writers, {n_pages} pages -> {out}/")

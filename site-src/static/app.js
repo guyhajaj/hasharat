@@ -25,12 +25,17 @@
   function dirOf(s) { var m = /[A-Za-z\u0590-\u05ff]/.exec(s || ""); return m && m[0] <= "z" ? "ltr" : "rtl"; }
   function work(r) { return '<span class="work" dir="' + dirOf(r[1]) + '"><bdi>' + esc(r[1]) + "</bdi>" + (r[2] ? " \u2013 <bdi>" + esc(r[2]) + "</bdi>" : "") + "</span>"; }
   function sleeve(r, small) {
-    var inner = r[9]
-      ? '<img src="' + root + "img/" + esc(r[9]) + '" alt="" loading="lazy">'
-      : small
-        ? '<span class="sl-init">' + esc((r[1] || "\u00b7").replace(/^the /i, "").charAt(0).toUpperCase()) + "</span>"
-        : '<span class="sl-artist" dir="auto">' + esc(r[1]) + "</span>" + (r[2] ? '<span class="sl-album" dir="auto">' + esc(r[2]) + "</span>" : "");
-    return '<span class="sleeve ' + (small ? "sm " : "") + "g-" + r[5] + '" aria-hidden="true">' + inner + "</span>";
+    var a = (r[11] || "0,200,30,50,40").split(",");
+    return '<span class="sleeve art-' + a[0] + (small ? " sm" : "") + '" style="--h1:' + a[1] + ";--h2:" + a[2] + ";--x:" + a[3] + ";--y:" + a[4] + '" aria-hidden="true">' +
+      (r[9] ? '<img src="' + root + "img/" + esc(r[9]) + '" alt="" loading="lazy">' : "") + "</span>";
+  }
+  function tileHtml(r) {
+    var href = root + "reviews/" + r[0] + ".html";
+    return '<a class="tile" href="' + href + '"><span class="tile-art">' + sleeve(r, false) +
+      (r[7] ? '<span class="badge" title="\u05d3\u05d9\u05e8\u05d5\u05d2 \u05d4\u05de\u05d1\u05e7\u05e8">' + r[7] + "</span>" : "") + "</span>" +
+      '<span class="tile-meta"><span class="tile-g"><i class="gdot g-' + r[5] + '"></i>' + esc(r[12] || "") + "</span>" +
+      '<span class="tile-title">' + work(r) + "</span>" +
+      '<span class="tile-by">\u05de\u05d0\u05ea <bdi>' + esc(r[4]) + "</bdi>" + (r[10] ? ", " + hdate(r[10]) : "") + "</span></span></a>";
   }
   function rowHtml(r, release) {
     var href = root + "reviews/" + r[0] + ".html";
@@ -140,7 +145,7 @@
       };
       var state = { key: "review", dir: "desc" };
       var paint = function () {
-        list.innerHTML = sorted.slice(0, shown).map(function (r) { return rowHtml(r, true); }).join("");
+        list.innerHTML = sorted.slice(0, shown).map(tileHtml).join("");
         more.hidden = shown >= sorted.length;
       };
       var apply = function () {
