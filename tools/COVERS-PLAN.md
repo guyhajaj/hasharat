@@ -100,6 +100,8 @@ Ask these together in ONE AskUserQuestion batch (max 4 questions per call; use t
 
 - Adaptive pacing: each host's pause between requests grows x1.6 after every error (429/5xx/connection, capped at 6 s) and shrinks 3% per success back to the base (1.1 s MusicBrainz, 1 s cover host). Observed on the owner's Mac: ~half of MusicBrainz searches were refused and ~90% of elapsed time was error waiting. The stats lines now count errors by code (`503 x12, 429 x3, connection x1`) and show the current pause.
 
+- Correction after a test on the owner's Mac (10 identical searches 3 s apart: 4 returned 503): MusicBrainz search fails ~40% of the time at random, whatever the pace. So retries are quick (2, 4, 8, 16, 30 s) and 503s no longer lengthen the pause; only 429 ("too many requests", waits 4x longer) and lost connections do, capped at 2.5 s. Simulated: 4.2 s per search vs 15.3 s.
+
 ### Segment 2 notes (build.py)
 - Read `archive/covers-hires.json`; link covers as `covers/<id>-400.jpg` (grid/sleeves) and `covers/<id>-1000.jpg` (review page). The owner uploads the contents of `archive/images-hires/` to `<site>/covers/`. If the folder exists locally, the build may copy it into the output for local preview.
 - Real covers cannot be fetched in Claude's sandbox: check the build with a few dummy images.

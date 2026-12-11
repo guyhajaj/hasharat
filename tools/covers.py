@@ -28,9 +28,10 @@ MAX_CANDS = 6
 BASE_MAX = 1200  # the stored full-size cover
 SIZES = ((1000, 80), (400, 78))  # (longest side px, JPEG quality) for the page and the grid
 BASE_QUALITY = 90
-MAX_GAP = 6.0  # slowest pause between requests to one host after repeated errors
+MAX_GAP = 2.5  # slowest pause between requests to one host after "too many requests" answers
 PAUSE = {"musicbrainz.org": 1.1, "coverartarchive.org": 1.0}
-BACKOFF = (5, 15, 30, 60, 120)
+BACKOFF = (2, 4, 8, 16, 30)  # waits before retrying a 5xx/connection error (MusicBrainz fails randomly ~40% of the time)
+RATE_LIMIT_FACTOR = 4  # a 429 ("too many requests") waits this many times longer
 IMAGE_BACKOFF = (5, 15)  # covers: a shorter wait, then the next size is tried
 RETRY_CODES = (429, 500, 502, 503, 504)
 RETRY_WAIT = 120  # seconds before albums that hit server errors are tried once more at the end
@@ -132,10 +133,13 @@ class Net:
             return None, b""
         return int(code), body
 
-    def slower(self, host, what):
+    def slower(self, host, what, grow=True):
+        """Count an error. Only rate-limit answers (429) and lost connections lengthen the pause between requests:
+        MusicBrainz also answers 503 at random whatever the pace, and for those a quick retry is cheaper."""
         base = PAUSE.get(host, 1.0)
         self.codes[what] = self.codes.get(what, 0) + 1
-        self.delay[host] = min(MAX_GAP, max(base, self.delay.get(host, base)) * 1.6)
+        if grow:
+            self.delay[host] = min(MAX_GAP, max(base, self.delay.get(host, base)) * 1.6)
 
     def faster(self, host):
         base = PAUSE.get(host, 1.0)
@@ -165,11 +169,12 @@ class Net:
                 continue
             self.fails = 0
             if status in RETRY_CODES:
-                self.slower(host, str(status))
+                self.slower(host, str(status), grow=(status == 429))
                 if attempt < len(backoff):
+                    wait_s = backoff[attempt] * (RATE_LIMIT_FACTOR if status == 429 else 1)
                     self.retries += 1
-                    self.waited += backoff[attempt]
-                    self.sleep(backoff[attempt])
+                    self.waited += wait_s
+                    self.sleep(wait_s)
                     continue
                 raise ServerTrouble(url, status)
             self.faster(host)

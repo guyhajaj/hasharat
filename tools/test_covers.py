@@ -295,19 +295,37 @@ U = "https://musicbrainz.org/ws/2/release-group/?query=releasegroup:(nothing)&fm
 
 
 class TestPacing(unittest.TestCase):
-    def test_slows_down_after_errors_and_recovers(self):
-        net = FakeNet(MB, ART, script=[(503, b""), (429, b""), (None, b""), (200, b"{}")])
+    def test_429_and_lost_connections_slow_down_then_recover(self):
+        net = FakeNet(MB, ART, script=[(429, b""), (None, b""), (200, b"{}")])
         net.get(U)
         d = net.delay["musicbrainz.org"]
-        self.assertGreater(d, 3 * C.PAUSE["musicbrainz.org"])          # three errors: well above the base pause
-        self.assertEqual(net.codes, {"503": 1, "429": 1, "connection": 1})
+        self.assertGreater(d, 2 * C.PAUSE["musicbrainz.org"])
+        self.assertLessEqual(d, C.MAX_GAP)
+        self.assertEqual(net.codes, {"429": 1, "connection": 1})
         for _ in range(60):
             net.get(U)
         self.assertEqual(net.delay["musicbrainz.org"], C.PAUSE["musicbrainz.org"])  # back to the base pause
-        self.assertLessEqual(d, C.MAX_GAP)
+
+    def test_503_retries_quickly_and_keeps_the_pace(self):
+        sleeps = []
+        net = FakeNet(MB, ART, script=[(503, b""), (503, b""), (200, b"{}")])
+        net.sleep = sleeps.append
+        net.get(U)
+        self.assertEqual(net.delay, {})                       # random 503s do not lengthen the pause
+        self.assertEqual(net.codes, {"503": 2})
+        self.assertIn(2, sleeps)
+        self.assertIn(4, sleeps)                              # waits of 2 s then 4 s
+        self.assertLessEqual(max(s for s in sleeps if s >= 2), 4)
+
+    def test_429_waits_longer(self):
+        sleeps = []
+        net = FakeNet(MB, ART, script=[(429, b""), (200, b"{}")])
+        net.sleep = sleeps.append
+        net.get(U)
+        self.assertIn(C.BACKOFF[0] * C.RATE_LIMIT_FACTOR, sleeps)
 
     def test_pause_is_capped(self):
-        net = FakeNet(MB, ART, script=[(503, b"")] * 5 + [(200, b"{}")])
+        net = FakeNet(MB, ART, script=[(429, b"")] * 5 + [(200, b"{}")])
         net.get(U)
         self.assertLessEqual(net.delay["musicbrainz.org"], C.MAX_GAP)
 
@@ -324,11 +342,11 @@ class TestPacing(unittest.TestCase):
 
     def test_paces_by_current_pause(self):
         sleeps = []
-        net = FakeNet(MB, ART, script=[(503, b""), (200, b"{}"), (200, b"{}")])
+        net = FakeNet(MB, ART, script=[(429, b""), (200, b"{}"), (200, b"{}")])
         net.sleep = sleeps.append
         net.get(U)
         net.get(U)
-        self.assertTrue(any(s >= 1.5 for s in sleeps))  # the second request waited for the longer pause
+        self.assertTrue(any(1.5 <= x <= C.MAX_GAP for x in sleeps))  # the next request waited for the longer pause
 
 
 class TestParallel(Base):
