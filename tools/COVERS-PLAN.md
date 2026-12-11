@@ -95,6 +95,9 @@ Ask these together in ONE AskUserQuestion batch (max 4 questions per call; use t
 - Review page: each row shows an excerpt of its review(s) (editor's title when it differs from the album, plus the standfirst = `teaser`, else the first paragraph; plain text, ~450 chars) and a Google search link (artist + album). No review links (the site is not built/hosted locally).
 - Errors: 4 failed connections in a row stop the run; 429/5xx answers are waited out, then the album is set aside and retried once at the end (not recorded, so a re-run retries it); 3 such albums in a row stop the run. Stop messages name the failing address and HTTP status. A cover size that keeps failing falls through to the next size.
 
+### Speed (2026-12-10)
+- The full run was ~5x slower than the 1 request/second floor. `scan` now downloads covers in 3 parallel workers (`--workers N`, 0 = one at a time) while MusicBrainz searches stay at 1 request/second in the main thread; workers never touch state/index, the main thread records results. Progress lines and the final summary show per-host timing (requests, average answer time, retries, minutes waiting after errors) so slowness can be diagnosed.
+
 ### Segment 2 notes (build.py)
 - Read `archive/covers-hires.json`; link covers as `covers/<id>-400.jpg` (grid/sleeves) and `covers/<id>-1000.jpg` (review page). The owner uploads the contents of `archive/images-hires/` to `<site>/covers/`. If the folder exists locally, the build may copy it into the output for local preview.
 - Real covers cannot be fetched in Claude's sandbox: check the build with a few dummy images.
