@@ -291,6 +291,58 @@ class TestScan(Base):
         self.assertEqual(self.outcome(1)["outcome"], "auto")
 
 
+class TestParallel(Base):
+    def scan_par(self, net, factory, workers=3):
+        return C.cmd_scan(types.SimpleNamespace(trial=0, seed=1, workers=workers), self.paths, net=net, img=FakeImaging(),
+                          out=self.log.append, clock=lambda: 0, net_factory=factory)
+
+    def test_same_result_as_one_at_a_time(self):
+        self.scan(FakeNet(MB, ART))
+        seq_state, seq_index = self.state(), self.index()
+        for f in (self.paths.state, self.paths.index):
+            os.remove(f)
+        shutil.rmtree(self.paths.hires)
+        net = FakeNet(MB, ART)
+        self.assertEqual(self.scan_par(net, lambda: FakeNet(MB, ART)), 0)
+        self.assertEqual(self.state(), seq_state)
+        self.assertEqual({k: (v["mbid"], v["how"]) for k, v in self.index().items()},
+                         {k: (v["mbid"], v["how"]) for k, v in seq_index.items()})
+        self.assertFalse(any("m-lips" in u for u in net.urls) and any("coverartarchive" in u for u in net.urls))  # covers came from workers
+        msg = "\n".join(self.log)
+        self.assertIn("3 cover downloads in parallel", msg)
+        self.assertIn("MusicBrainz: ", msg)
+        self.assertIn("cover downloads: ", msg)
+
+    def test_worker_server_error_is_retried_at_end(self):
+        class Flaky(FakeNet):
+            def raw(self, url, accept):
+                if "coverartarchive" in url:
+                    return 503, b""
+                return super().raw(url, accept)
+        self.assertEqual(self.scan_par(FakeNet(MB, ART), lambda: Flaky(MB, ART), workers=2), 0)
+        self.assertTrue(any("hit server errors" in l for l in self.log))
+        self.assertEqual(self.outcome(1)["outcome"], "auto")  # the retry at the end used the main connection
+        self.assertEqual(self.index()["1"]["how"], "auto")
+
+    def test_repeated_worker_errors_stop_the_run(self):
+        class Down(FakeNet):
+            def raw(self, url, accept):
+                return (503, b"") if "coverartarchive" in url else super().raw(url, accept)
+        rev = []
+        for i in range(10):
+            rev.append({"id": 100 + i, "artists": [{"id": 50 + i, "name": f"band {i}"}], "album": f"record {i}", "year": 2000,
+                        "type": "x", "writer": {"id": 1, "name": "w"}, "body": ["x"]})
+        mb = dict(MB)
+        for i in range(10):
+            mb[(f"band {i}", f"record {i}")] = [rg(f"m-{i}", f"Record {i}", f"Band {i}")]
+        pathlib.Path(self.root, "data", "reviews.json").write_text(json.dumps(rev), encoding="utf-8")
+        self.assertEqual(self.scan_par(FakeNet(mb, ART), lambda: Down(mb, ART), workers=2), 2)
+        msg = "\n".join(self.log)
+        self.assertIn("HTTP 503", msg)
+        self.assertIn("coverartarchive.org", msg)
+        self.assertEqual(self.state()["albums"], {})  # nothing wrongly recorded as 'no cover art'
+
+
 class TestChoices(Base):
     def choose(self, choices):
         p = os.path.join(self.root, "covers-choices.json")

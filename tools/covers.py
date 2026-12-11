@@ -18,7 +18,7 @@ Outputs:
   tools/covers-review.html                                     page for choosing covers when there is no exact match
   tools/covers-manual.csv                                      albums still without a cover, with search links
 """
-import argparse, ast, csv, difflib, hashlib, json, os, random, re, shutil, subprocess, sys, tempfile, time, unicodedata, urllib.parse
+import argparse, ast, concurrent.futures, csv, difflib, hashlib, json, os, random, re, shutil, subprocess, sys, tempfile, threading, time, unicodedata, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = "hasharat-archive/1.0 (https://github.com/guyhajaj/hasharat)"
@@ -33,6 +33,7 @@ BACKOFF = (5, 15, 30, 60, 120)
 IMAGE_BACKOFF = (5, 15)  # covers: a shorter wait, then the next size is tried
 RETRY_CODES = (429, 500, 502, 503, 504)
 RETRY_WAIT = 120  # seconds before albums that hit server errors are tried once more at the end
+WORKERS = 3  # parallel cover downloads (searches stay at 1 per second); --workers 0 turns it off
 TROUBLE_STREAK = 3  # this many albums in a row hitting server errors stops the run
 VARIOUS = {"various artists", "various", "va", "אמנים שונים", "שונים"}
 GOOD_TYPES = ("Album", "EP")
@@ -114,6 +115,10 @@ class Net:
         self.fails = 0
         self.sleep, self.clock = sleep, clock
         self.requests = 0
+        self.retries = 0   # answers/failures that made us wait and try again
+        self.busy = 0.0    # seconds spent waiting for servers to answer
+        self.paced = 0.0   # seconds spent keeping to the request limit
+        self.waited = 0.0  # seconds spent waiting after errors
 
     def raw(self, url, accept):
         """Returns (status, body) or (None, b"") when the connection failed."""
@@ -129,24 +134,42 @@ class Net:
         for attempt in range(len(backoff) + 1):
             wait = PAUSE.get(host, 1.0) - (self.clock() - self.last.get(host, -1e9))
             if wait > 0:
+                self.paced += wait
                 self.sleep(wait)
             self.last[host] = self.clock()
             self.requests += 1
+            t0 = self.clock()
             status, body = self.raw(url, accept)
+            self.busy += self.clock() - t0
             if status is None:
                 self.fails += 1
                 if self.fails >= 4:
                     raise NetworkDown(f"could not connect to {host} (4 failed attempts in a row), last address: {url}")
+                self.retries += 1
+                self.waited += 5
                 self.sleep(5)
                 continue
             self.fails = 0
             if status in RETRY_CODES:
                 if attempt < len(backoff):
+                    self.retries += 1
+                    self.waited += backoff[attempt]
                     self.sleep(backoff[attempt])
                     continue
                 raise ServerTrouble(url, status)
             return status, body
         raise NetworkDown(f"could not connect to {host}, last address: {url}")
+
+
+def net_stats(label, nets):
+    """One line saying where the time went: requests, average answer time, retries, waiting after errors."""
+    nets = list(nets)
+    req = sum(n.requests for n in nets)
+    if not req:
+        return f"{label}: no requests yet"
+    busy, paced, waited = (sum(getattr(n, k) for n in nets) for k in ("busy", "paced", "waited"))
+    return (f"{label}: {req} requests, server answered in {busy / req:.1f}s on average, "
+            f"{sum(n.retries for n in nets)} retries, {waited / 60:.0f} min waiting after errors, {paced / 60:.0f} min keeping to the limit")
 
 
 # ---------------------------------------------------------------- text matching
@@ -373,12 +396,17 @@ def fetch_cover(net, mbid):
     return None, None
 
 
-def save_fetched(paths, img, index, body, url, mbid, how, rids):
+def fetch_and_install(net, img, paths, mbid, how, rids):
+    """Download the best cover and write its files. Touches no shared state, so it can run in a worker thread.
+    Returns the index entries to record, or None when there is no cover art."""
+    body, url = fetch_cover(net, mbid)
+    if not body:
+        return None
     fd, tmp = tempfile.mkstemp(suffix="." + image_kind(body))
     with os.fdopen(fd, "wb") as f:
         f.write(body)
     try:
-        index.update(install_cover(paths, img, rids, tmp, {"mbid": mbid, "how": how, "source": url}))
+        return install_cover(paths, img, rids, tmp, {"mbid": mbid, "how": how, "source": url})
     finally:
         os.remove(tmp)
 
@@ -568,23 +596,38 @@ def write_page(paths, albums, state):
 
 # ---------------------------------------------------------------- the steps
 
-def decide(net, img, paths, index, al):
-    """Look one album up and settle it. Returns the state record."""
+def search_step(net, al):
+    """Search MusicBrainz for one album. Returns (record, job): job is (mbid, review ids) when exactly one exact
+    Album/EP was found and its cover should be fetched. A record that already has an 'outcome' is final."""
     if not al["artist"]:
-        return {"outcome": "nothing", "reason": "no-artist"}
+        return {"outcome": "nothing", "reason": "no-artist"}, None
     cands, how = lookup(net, al["artist"], al["album"], al["year"])
     rec = {"query": how, "candidates": cands[:MAX_CANDS]}
     exact = [c for c in cands if c["exact"] and c["primary"] in GOOD_TYPES]
-    if len(exact) == 1:
-        body, url = fetch_cover(net, exact[0]["mbid"])
-        if body:
-            save_fetched(paths, img, index, body, url, exact[0]["mbid"], "auto", al["reviews"])
-            return dict(rec, outcome="auto", mbid=exact[0]["mbid"])
-        if len(cands) == 1:
-            return dict(rec, outcome="nothing", reason="no-cover-art")
+    return rec, ((exact[0]["mbid"], list(al["reviews"])) if len(exact) == 1 else None)
+
+
+def settle(rec, job, entries):
+    """The album's final state record, once its cover fetch (if any) is known."""
+    if "outcome" in rec:
+        return rec
+    cands = rec["candidates"]
+    if job and entries:
+        return dict(rec, outcome="auto", mbid=job[0])
+    if job and len(cands) == 1:
+        return dict(rec, outcome="nothing", reason="no-cover-art")
     if cands:
         return dict(rec, outcome="review")
     return dict(rec, outcome="nothing", reason="no-candidates")
+
+
+def decide(net, img, paths, index, al):
+    """Look one album up and settle it, one step after the other (used for the end-of-run retries)."""
+    rec, job = search_step(net, al)
+    entries = fetch_and_install(net, img, paths, job[0], "auto", job[1]) if job else None
+    if entries:
+        index.update(entries)
+    return settle(rec, job, entries)
 
 
 def pick_trial(pending, albums, n, rng):
@@ -608,8 +651,9 @@ def tally(state, keys=None):
     return c
 
 
-def cmd_scan(args, paths, net=None, img=None, out=print, clock=time.monotonic):
+def cmd_scan(args, paths, net=None, img=None, out=print, clock=time.monotonic, net_factory=None):
     net, img = net or Net(), img or Imaging()
+    workers = max(0, getattr(args, "workers", 0))
     albums = load_albums(paths)
     state = load_json(paths.state, new_state())
     index = load_json(paths.index, {})
@@ -623,24 +667,85 @@ def cmd_scan(args, paths, net=None, img=None, out=print, clock=time.monotonic):
     else:
         todo = pending
     out(f"{len(albums)} albums in {sum(len(a['reviews']) for a in albums.values())} reviews; "
-        f"{len(albums) - len(pending)} already done; doing {len(todo)} now.")
+        f"{len(albums) - len(pending)} already done; doing {len(todo)} now"
+        + (f" ({workers} cover downloads in parallel)." if workers else "."))
     t0 = last_print = last_save = clock()
     done = 0
+
+    # Searching (MusicBrainz, 1 request/second) happens here in the main thread. Cover downloads go to a few
+    # worker threads, each with its own connection pacing, so they overlap with the next searches. Workers never
+    # touch `state` or `index`: results are collected and recorded here, in the main thread.
+    img_nets, local = [], threading.local()
+
+    def image_net():
+        if getattr(local, "net", None) is None:
+            local.net = (net_factory or Net)()
+            img_nets.append(local.net)
+        return local.net
+
+    pool = concurrent.futures.ThreadPoolExecutor(workers) if workers else None
+    inflight = {}  # key -> (future, record, job)
+    deferred, still, streak, last_trouble = [], [], [0], [None]
+
+    def trouble(key):
+        deferred.append(key)
+        streak[0] += 1
+        return streak[0] >= TROUBLE_STREAK
+
+    def collect(key, final=False):
+        """Record the result of one finished cover download. Returns True when the run should stop."""
+        fut, rec, job = inflight.pop(key)
+        try:
+            entries = fut.result()
+        except ServerTrouble as e:
+            last_trouble[0] = e
+            return False if final else trouble(key)  # when stopping, it simply stays unrecorded
+        except concurrent.futures.CancelledError:
+            return False
+        if entries:
+            index.update(entries)
+        state["albums"][key] = settle(rec, job, entries)
+        streak[0] = 0
+        return False
+
+    def stats():
+        return [net_stats("  MusicBrainz", [net]), net_stats("  cover downloads", img_nets or [net])]
+
+    def finish_workers():
+        if pool:
+            pool.shutdown(wait=True, cancel_futures=True)
+            for key in list(inflight):
+                if inflight[key][0].done():
+                    collect(key, final=True)
 
     def flush():
         save_json(paths.state, state)
         save_json(paths.index, index)
 
-    deferred, still, streak = [], [], 0
     try:
         for key in todo:
+            if pool:
+                for k in [k for k, v in inflight.items() if v[0].done()]:
+                    if collect(k):
+                        raise last_trouble[0]
+                while len(inflight) >= workers * 2:  # keep the queue short: wait for the oldest download
+                    k = next(iter(inflight))
+                    inflight[k][0].exception()
+                    if collect(k):
+                        raise last_trouble[0]
             try:
-                state["albums"][key] = decide(net, img, paths, index, albums[key])
-                streak = 0
-            except ServerTrouble as e:  # set aside, tried again at the end; not recorded, so a re-run would too
-                deferred.append(key)
-                streak += 1
-                if streak >= TROUBLE_STREAK:
+                rec, job = search_step(net, albums[key])
+                if job and pool:
+                    inflight[key] = (pool.submit(lambda j=job: fetch_and_install(image_net(), img, paths, j[0], "auto", j[1])),
+                                     rec, job)
+                else:
+                    entries = fetch_and_install(net, img, paths, job[0], "auto", job[1]) if job else None
+                    if entries:
+                        index.update(entries)
+                    state["albums"][key] = settle(rec, job, entries)
+                    streak[0] = 0
+            except ServerTrouble:  # set aside, tried again at the end; not recorded, so a re-run would too
+                if trouble(key):
                     raise
             done += 1
             now = clock()
@@ -651,7 +756,13 @@ def cmd_scan(args, paths, net=None, img=None, out=print, clock=time.monotonic):
                 eta = (now - t0) / done * (len(todo) - done)
                 out(f"  {done}/{len(todo)}  auto {c['auto']}  review {c['review']}  nothing {c['nothing']}  "
                     f"~{int(eta // 60)} min left")
+                for line in stats():
+                    out(line)
                 last_print = now
+        for key in list(inflight):
+            inflight[key][0].exception()
+            if collect(key):
+                raise last_trouble[0]
         if deferred:
             out(f"{len(deferred)} album(s) hit server errors. Waiting {RETRY_WAIT // 60} minutes, then trying them once more.")
             net.sleep(RETRY_WAIT)
@@ -661,15 +772,19 @@ def cmd_scan(args, paths, net=None, img=None, out=print, clock=time.monotonic):
                 except ServerTrouble as e:
                     still.append((key, e))
     except (NetworkDown, ServerTrouble) as e:
+        finish_workers()
         flush()
         out(f"\nStopped: {e}\n"
             "Check the network or VPN, or wait a while if the server is busy, then run the same command again; "
             "it continues where it stopped.")
         return 2
     except KeyboardInterrupt:
+        out("\nStopping: saving progress ...")
+        finish_workers()
         flush()
-        out("\nStopped. Run the same command again to continue where it stopped.")
+        out("Stopped. Run the same command again to continue where it stopped.")
         return 130
+    finish_workers()
     flush()
     c = tally(state, set(todo))
     nrev = write_page(paths, albums, state)
@@ -683,7 +798,9 @@ def cmd_scan(args, paths, net=None, img=None, out=print, clock=time.monotonic):
         out(f"{len(still)} album(s) kept hitting server errors and were NOT recorded; run the same command again later. "
             f"First one: {still[0][1]}")
     out(f"Review page: tools/covers-review.html ({nrev} albums to choose). Manual list: tools/covers-manual.csv ({nman} reviews).")
-    out(f"Covers so far: {len(index)} reviews. {net.requests} requests.")
+    out(f"Covers so far: {len(index)} reviews. {net.requests + sum(n.requests for n in img_nets)} requests.")
+    for line in stats():
+        out(line)
     return 0
 
 
@@ -709,7 +826,7 @@ def cmd_fetch_choices(args, paths, net=None, img=None, out=print):
                 st.update(outcome="nothing", reason="no-cover-art"); noart += 1
             else:
                 try:
-                    body, url = fetch_cover(net, pick)
+                    entries = fetch_and_install(net, img, paths, pick, "chosen", al["reviews"])
                     streak = 0
                 except ServerTrouble as e:  # left as "still to choose"; the same command fetches it next time
                     skipped += 1
@@ -717,8 +834,8 @@ def cmd_fetch_choices(args, paths, net=None, img=None, out=print):
                     if streak >= TROUBLE_STREAK:
                         raise
                     continue
-                if body:
-                    save_fetched(paths, img, index, body, url, pick, "chosen", al["reviews"])
+                if entries:
+                    index.update(entries)
                     st.update(outcome="chosen", mbid=pick); got += 1
                 else:
                     st.update(outcome="nothing", reason="no-cover-art"); noart += 1
@@ -783,6 +900,7 @@ def main(argv=None):
     s = sub.add_parser("scan", help="look albums up and fetch exact matches")
     s.add_argument("--trial", type=int, default=0, help="only this many random albums")
     s.add_argument("--seed", type=int, default=None, help="fix the trial's random pick")
+    s.add_argument("--workers", type=int, default=WORKERS, help="parallel cover downloads (default %d; 0 = one thing at a time)" % WORKERS)
     f = sub.add_parser("fetch-choices", help="fetch the covers chosen on the review page")
     f.add_argument("file")
     sub.add_parser("add-manual", help="pick up covers placed by hand in archive/images-hires/")
