@@ -98,6 +98,8 @@ Ask these together in ONE AskUserQuestion batch (max 4 questions per call; use t
 ### Speed (2026-12-10)
 - The full run was ~5x slower than the 1 request/second floor. `scan` now downloads covers in 3 parallel workers (`--workers N`, 0 = one at a time) while MusicBrainz searches stay at 1 request/second in the main thread; workers never touch state/index, the main thread records results. Progress lines and the final summary show per-host timing (requests, average answer time, retries, minutes waiting after errors) so slowness can be diagnosed.
 
+- Adaptive pacing: each host's pause between requests grows x1.6 after every error (429/5xx/connection, capped at 6 s) and shrinks 3% per success back to the base (1.1 s MusicBrainz, 1 s cover host). Observed on the owner's Mac: ~half of MusicBrainz searches were refused and ~90% of elapsed time was error waiting. The stats lines now count errors by code (`503 x12, 429 x3, connection x1`) and show the current pause.
+
 ### Segment 2 notes (build.py)
 - Read `archive/covers-hires.json`; link covers as `covers/<id>-400.jpg` (grid/sleeves) and `covers/<id>-1000.jpg` (review page). The owner uploads the contents of `archive/images-hires/` to `<site>/covers/`. If the folder exists locally, the build may copy it into the output for local preview.
 - Real covers cannot be fetched in Claude's sandbox: check the build with a few dummy images.

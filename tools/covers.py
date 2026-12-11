@@ -28,6 +28,7 @@ MAX_CANDS = 6
 BASE_MAX = 1200  # the stored full-size cover
 SIZES = ((1000, 80), (400, 78))  # (longest side px, JPEG quality) for the page and the grid
 BASE_QUALITY = 90
+MAX_GAP = 6.0  # slowest pause between requests to one host after repeated errors
 PAUSE = {"musicbrainz.org": 1.1, "coverartarchive.org": 1.0}
 BACKOFF = (5, 15, 30, 60, 120)
 IMAGE_BACKOFF = (5, 15)  # covers: a shorter wait, then the next size is tried
@@ -119,6 +120,8 @@ class Net:
         self.busy = 0.0    # seconds spent waiting for servers to answer
         self.paced = 0.0   # seconds spent keeping to the request limit
         self.waited = 0.0  # seconds spent waiting after errors
+        self.delay = {}    # current pause between requests, per host: grows after errors, shrinks back slowly
+        self.codes = {}    # what went wrong, e.g. {"503": 12, "429": 3, "connection": 1}
 
     def raw(self, url, accept):
         """Returns (status, body) or (None, b"") when the connection failed."""
@@ -129,10 +132,20 @@ class Net:
             return None, b""
         return int(code), body
 
+    def slower(self, host, what):
+        base = PAUSE.get(host, 1.0)
+        self.codes[what] = self.codes.get(what, 0) + 1
+        self.delay[host] = min(MAX_GAP, max(base, self.delay.get(host, base)) * 1.6)
+
+    def faster(self, host):
+        base = PAUSE.get(host, 1.0)
+        if self.delay.get(host, base) > base:
+            self.delay[host] = max(base, self.delay[host] * 0.97)
+
     def get(self, url, accept="application/json", backoff=BACKOFF):
         host = urllib.parse.urlsplit(url).hostname or ""
         for attempt in range(len(backoff) + 1):
-            wait = PAUSE.get(host, 1.0) - (self.clock() - self.last.get(host, -1e9))
+            wait = self.delay.get(host, PAUSE.get(host, 1.0)) - (self.clock() - self.last.get(host, -1e9))
             if wait > 0:
                 self.paced += wait
                 self.sleep(wait)
@@ -147,16 +160,19 @@ class Net:
                     raise NetworkDown(f"could not connect to {host} (4 failed attempts in a row), last address: {url}")
                 self.retries += 1
                 self.waited += 5
+                self.slower(host, "connection")
                 self.sleep(5)
                 continue
             self.fails = 0
             if status in RETRY_CODES:
+                self.slower(host, str(status))
                 if attempt < len(backoff):
                     self.retries += 1
                     self.waited += backoff[attempt]
                     self.sleep(backoff[attempt])
                     continue
                 raise ServerTrouble(url, status)
+            self.faster(host)
             return status, body
         raise NetworkDown(f"could not connect to {host}, last address: {url}")
 
@@ -168,8 +184,15 @@ def net_stats(label, nets):
     if not req:
         return f"{label}: no requests yet"
     busy, paced, waited = (sum(getattr(n, k) for n in nets) for k in ("busy", "paced", "waited"))
+    codes = {}
+    for n in nets:
+        for k, v in n.codes.items():
+            codes[k] = codes.get(k, 0) + v
+    errors = ", ".join(f"{k} x{v}" for k, v in sorted(codes.items(), key=lambda kv: -kv[1])) or "none"
+    pause = max((max(n.delay.values()) for n in nets if n.delay), default=0.0)
     return (f"{label}: {req} requests, server answered in {busy / req:.1f}s on average, "
-            f"{sum(n.retries for n in nets)} retries, {waited / 60:.0f} min waiting after errors, {paced / 60:.0f} min keeping to the limit")
+            f"{sum(n.retries for n in nets)} retries, {waited / 60:.0f} min waiting after errors, {paced / 60:.0f} min keeping to the limit; "
+            f"errors: {errors}; pause between requests now {pause:.1f}s")
 
 
 # ---------------------------------------------------------------- text matching

@@ -291,6 +291,46 @@ class TestScan(Base):
         self.assertEqual(self.outcome(1)["outcome"], "auto")
 
 
+U = "https://musicbrainz.org/ws/2/release-group/?query=releasegroup:(nothing)&fmt=json"
+
+
+class TestPacing(unittest.TestCase):
+    def test_slows_down_after_errors_and_recovers(self):
+        net = FakeNet(MB, ART, script=[(503, b""), (429, b""), (None, b""), (200, b"{}")])
+        net.get(U)
+        d = net.delay["musicbrainz.org"]
+        self.assertGreater(d, 3 * C.PAUSE["musicbrainz.org"])          # three errors: well above the base pause
+        self.assertEqual(net.codes, {"503": 1, "429": 1, "connection": 1})
+        for _ in range(60):
+            net.get(U)
+        self.assertEqual(net.delay["musicbrainz.org"], C.PAUSE["musicbrainz.org"])  # back to the base pause
+        self.assertLessEqual(d, C.MAX_GAP)
+
+    def test_pause_is_capped(self):
+        net = FakeNet(MB, ART, script=[(503, b"")] * 5 + [(200, b"{}")])
+        net.get(U)
+        self.assertLessEqual(net.delay["musicbrainz.org"], C.MAX_GAP)
+
+    def test_stats_line_names_the_errors(self):
+        net = FakeNet(MB, ART, script=[(503, b""), (503, b""), (429, b"")])
+        net.get(U)
+        line = C.net_stats("MusicBrainz", [net])
+        self.assertIn("503 x2", line)
+        self.assertIn("429 x1", line)
+        self.assertIn("pause between requests now", line)
+        quiet = FakeNet(MB, ART)
+        quiet.get(U)
+        self.assertIn("errors: none", C.net_stats("x", [quiet]))
+
+    def test_paces_by_current_pause(self):
+        sleeps = []
+        net = FakeNet(MB, ART, script=[(503, b""), (200, b"{}"), (200, b"{}")])
+        net.sleep = sleeps.append
+        net.get(U)
+        net.get(U)
+        self.assertTrue(any(s >= 1.5 for s in sleeps))  # the second request waited for the longer pause
+
+
 class TestParallel(Base):
     def scan_par(self, net, factory, workers=3):
         return C.cmd_scan(types.SimpleNamespace(trial=0, seed=1, workers=workers), self.paths, net=net, img=FakeImaging(),
