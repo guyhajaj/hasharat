@@ -539,9 +539,11 @@ label.card{width:158px;background:var(--card);border:2px solid transparent;borde
 label.card:has(input:checked){border-color:var(--acc)}
 label.card input{position:absolute;opacity:0;pointer-events:none}
 .thumb{width:138px;height:138px;border-radius:4px;background:#2a2a33;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:12px;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.card:not(.ok) .thumb img{visibility:hidden}
 .card .t{font-weight:600}.card .d{color:var(--dim)}.card a{color:var(--dim);font-size:12px}
-.card.noart{opacity:.4;cursor:not-allowed}.card.noart .thumb::after{content:"no cover art"}
+.thumb{position:relative}.card .retry{display:none}
+.card.failed{opacity:.55}.card.failed .thumb::after{content:"no image loaded"}
+.card.failed .retry{display:block;position:absolute;bottom:6px;z-index:2;color:var(--acc);font-size:12px}
 .card.none .thumb{font-size:30px;color:var(--dim)}
 .tag{font-size:11px;padding:1px 6px;border-radius:9px;background:#2d2d38;color:var(--dim)}.tag.ok{background:#1f3a2b;color:var(--ok)}
 </style></head><body>
@@ -557,14 +559,20 @@ When done (or any time), press <b>Save choices</b>; it downloads <code>covers-ch
 (function(){
 var DATA=JSON.parse(document.getElementById('data').textContent), KEY='hasharat-covers-choices-v1';
 var choices={};try{choices=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
-var anyLoaded=false, list=document.getElementById('list');
+var list=document.getElementById('list'), cleared=0;
+Object.keys(choices).forEach(function(k){if(choices[k]==='noart'){delete choices[k];cleared++}});  // the old page could record these by mistake
 function store(){try{localStorage.setItem(KEY,JSON.stringify(choices))}catch(e){}count()}
 function count(){var n=0;DATA.forEach(function(a){if(choices[a.key])n++});document.getElementById('ans').textContent=n;document.getElementById('tot').textContent=DATA.length;
- DATA.forEach(function(a){var el=document.getElementById('r'+a.key.replace(/\W/g,'_'));if(el)el.classList.toggle('done',!!choices[a.key])})}
+ DATA.forEach(function(a){if(a._row)a._row.classList.toggle('done',!!choices[a.key])})}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function bdi(txt){var b=el('bdi',null,txt);b.dir='auto';return b}
-DATA.forEach(function(a){
- var row=el('section','row');row.id='r'+a.key.replace(/\W/g,'_');
+var MAXPAR=6, active=0, queue=[];  // at most 6 thumbnails loading at once, so archive.org is not flooded
+function pump(){while(active<MAXPAR&&queue.length){active++;queue.shift()()}}
+function enqueue(job){queue.push(job);pump()}
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){
+ if(e.isIntersecting){io.unobserve(e.target);e.target._start.forEach(function(f){f()})}})},{rootMargin:'800px 0px'}):null;
+DATA.forEach(function(a,i){
+ var row=el('section','row');row._start=[];a._row=row;
  var m=el('div','meta');var nm=el('span','name');nm.appendChild(bdi(a.artist));nm.appendChild(document.createTextNode(' – '));nm.appendChild(bdi(a.album));m.appendChild(nm);
  var sm=el('small');[a.year,a.type,a.writer].forEach(function(v,i){if(!v)return;if(sm.childNodes.length)sm.appendChild(document.createTextNode(' · '));
   if(i===2)sm.appendChild(document.createTextNode('review by '));sm.appendChild(bdi(String(v)))});m.appendChild(sm);
@@ -574,14 +582,16 @@ DATA.forEach(function(a){
   if(x.title){var t=el('b');t.appendChild(bdi(x.title));ex.appendChild(t)}
   if(x.text){var p=el('span',null,x.text);ex.appendChild(p)}
   var idl=el('small',null,'review '+x.id);idl.dir='ltr';ex.appendChild(idl);row.appendChild(ex)});var cards=el('div','cards');row.appendChild(cards);
- var imgs=[],failed=0;
  a.cands.forEach(function(c){
   var lab=el('label','card');var r=el('input');r.type='radio';r.name=a.key;r.value=c.mbid;r.checked=choices[a.key]===c.mbid;lab.appendChild(r);
-  var th=el('div','thumb');var im=new Image();im.loading='lazy';im.alt='';im.src='https://coverartarchive.org/release-group/'+c.mbid+'/front-250';
-  im.onload=function(){anyLoaded=true};
-  im.onerror=function(){im.remove();lab.classList.add('noart');if(!r.checked)r.disabled=true;
-   failed++;if(failed===a.cands.length&&!choices[a.key]&&anyLoaded){choices[a.key]='noart';store()}};
-  th.appendChild(im);lab.appendChild(th);
+  var th=el('div','thumb');var im=new Image();im.alt='';th.appendChild(im);lab.appendChild(th);
+  var base='https://coverartarchive.org/release-group/'+c.mbid+'/front-250',tries=0;
+  function attempt(){im.onload=function(){active--;pump();lab.classList.remove('failed');lab.classList.add('ok')};
+   im.onerror=function(){active--;pump();tries++;   // never decides "no cover art": it may just be a busy server. Retry, then offer a manual retry
+    if(tries<=3)setTimeout(function(){enqueue(attempt)},3000*tries);else lab.classList.add('failed')};
+   im.src=base+(tries?'?r='+tries:'')}
+  var rt=el('a','retry','retry');rt.href='#';rt.onclick=function(e){e.preventDefault();e.stopPropagation();tries=0;lab.classList.remove('failed');enqueue(attempt)};th.appendChild(rt);
+  row._start.push(function(){enqueue(attempt)});
   var t=el('div','t');t.appendChild(bdi(c.title));lab.appendChild(t);
   var d=el('div','d');d.appendChild(bdi(c.artist));lab.appendChild(d);
   var d2=el('div','d',[c.year||'?',c.type].join(' · '));if(c.exact){d2.appendChild(document.createTextNode(' '));d2.appendChild(el('span','tag ok','exact'))}lab.appendChild(d2);
@@ -590,14 +600,16 @@ DATA.forEach(function(a){
  var lab=el('label','card none');var r=el('input');r.type='radio';r.name=a.key;r.value='none';r.checked=choices[a.key]==='none';lab.appendChild(r);
  lab.appendChild(el('div','thumb','✕'));lab.appendChild(el('div','t','None of these'));lab.appendChild(el('div','d','goes to the manual list'));
  r.onchange=function(){choices[a.key]='none';store()};cards.appendChild(lab);
- list.appendChild(row)});
+ list.appendChild(row);if(io)io.observe(row);else row._start.forEach(function(f){f()})});
 document.getElementById('only').onchange=function(e){document.body.classList.toggle('only',e.target.checked)};
 document.getElementById('save').onclick=function(){
  var out={};DATA.forEach(function(a){var v=choices[a.key];if(v)a.ids.forEach(function(id){out[id]=v})});
  var blob=new Blob([JSON.stringify(out,null,1)],{type:'application/json'});var u=URL.createObjectURL(blob);
  var k=document.createElement('a');k.href=u;k.download='covers-choices.json';document.body.appendChild(k);k.click();k.remove();
  document.getElementById('saved').textContent='saved '+Object.keys(out).length+' review choices';setTimeout(function(){URL.revokeObjectURL(u)},5000)};
-count()})();
+count();
+if(cleared)document.getElementById('saved').textContent='cleared '+cleared+' album(s) the old page had wrongly marked "no cover art": please choose again';
+})();
 </script></body></html>
 """
 
@@ -839,7 +851,7 @@ def cmd_fetch_choices(args, paths, net=None, img=None, out=print):
     index = load_json(paths.index, {})
     with open(os.path.expanduser(args.file), encoding="utf-8") as f:
         choices = {str(k): v for k, v in json.load(f).items()}
-    got = none = noart = skipped = streak = 0
+    got = none = noart = stale = skipped = streak = 0
     try:
         for key, al in albums.items():
             st = state["albums"].get(key)
@@ -851,7 +863,7 @@ def cmd_fetch_choices(args, paths, net=None, img=None, out=print):
             if pick == "none":
                 st.update(outcome="none", reason="none-chosen"); none += 1
             elif pick == "noart":
-                st.update(outcome="nothing", reason="no-cover-art"); noart += 1
+                stale += 1  # the old review page could mark an album this way when thumbnails failed to load: ask again
             else:
                 try:
                     entries = fetch_and_install(net, img, paths, pick, "chosen", al["reviews"])
@@ -876,6 +888,9 @@ def cmd_fetch_choices(args, paths, net=None, img=None, out=print):
     left = write_page(paths, albums, state)
     nman = sync_manual(paths, albums, state, index)
     out(f"Covers fetched {got}, 'none' {none}, no cover art {noart}. Still to choose: {left}. Manual list: {nman} reviews.")
+    if stale:
+        out(f"{stale} album(s) in the file were marked 'no cover art' by the old review page, which could be wrong "
+            f"(thumbnails that failed to load). They were left alone and are still on the review page: choose again.")
     if skipped:
         out(f"{skipped} chosen cover(s) could not be downloaded (server errors). Run the same command again later.")
     return 0

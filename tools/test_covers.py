@@ -411,15 +411,18 @@ class TestChoices(Base):
     def test_fetch_choices(self):
         self.scan(FakeNet(MB, ART))
         self.assertEqual(self.choose({"2": "m-beck2", "3": "none", "8": "noart"}), 0)
+        self.assertEqual(self.outcome(8)["outcome"], "review")  # a stale "noart" mark is not believed
+        self.assertTrue(any("marked 'no cover art' by the old review page" in l for l in self.log))
         idx = self.index()
         self.assertEqual(idx["2"]["how"], "chosen")
         self.assertEqual(idx["2"]["mbid"], "m-beck2")
         self.assertTrue(idx["2"]["source"].endswith("front-500"))
         by = {r["review_id"]: r["reason"] for r in self.manual()}
         self.assertEqual(by["3"], "none-chosen")
-        self.assertEqual(by["8"], "no-cover-art")
+        self.assertNotIn("8", by)
         html = pathlib.Path(self.paths.page).read_text(encoding="utf-8")
-        self.assertIn("[]", html.split('type="application/json">')[1][:5])  # nothing left to choose
+        left = json.loads(html.split('type="application/json">')[1].split("</script>")[0])
+        self.assertEqual([r["ids"] for r in left], [[8]])  # only the album whose old "noart" mark was ignored is left
         n = len(self.index())
         self.choose({"2": "m-beck1"})   # answered before: not asked or fetched again
         self.assertEqual(self.index()["2"]["mbid"], "m-beck2")
