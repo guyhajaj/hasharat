@@ -16,7 +16,7 @@
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  // records: [id, artist, album, editorial title, writer, genre, review year, rating, release year, cover, date]
+  // records: [id, artist, album, editorial title, writer, genre, review year, rating, release year, has-cover (0/1), date]
   function hdate(iso) {
     if (!iso) return "";
     var d = new Date(iso + "T12:00:00Z");
@@ -24,10 +24,10 @@
   }
   function dirOf(s) { var m = /[A-Za-z\u0590-\u05ff]/.exec(s || ""); return m && m[0] <= "z" ? "ltr" : "rtl"; }
   function work(r) { return '<span class="work" dir="' + dirOf(r[1]) + '"><bdi>' + esc(r[1]) + "</bdi>" + (r[2] ? " \u2013 <bdi>" + esc(r[2]) + "</bdi>" : "") + "</span>"; }
-  function sleeve(r, small) {
+  function sleeve(r, small, big) {
     var a = (r[11] || "0,200,30,50,40").split(",");
     return '<span class="sleeve art-' + a[0] + (small ? " sm" : "") + '" style="--h1:' + a[1] + ";--h2:" + a[2] + ";--x:" + a[3] + ";--y:" + a[4] + '" aria-hidden="true">' +
-      (r[9] ? '<img src="' + root + "img/" + esc(r[9]) + '" alt="" loading="lazy">' : "") + "</span>";
+      (r[9] ? '<img src="' + root + "covers/" + r[0] + (big ? "-1000" : "-400") + '.jpg" alt="" loading="lazy" onerror="this.remove()">' : "") + "</span>";
   }
   function tileHtml(r) {
     var href = root + "reviews/" + r[0] + ".html";
@@ -122,7 +122,7 @@
             card.className = "today-card g-" + r[5];
             card.setAttribute("data-id", id);
             card.innerHTML =
-              '<a class="today-cover" href="' + href + '" tabindex="-1">' + sleeve(r, false) + "</a>" +
+              '<a class="today-cover" href="' + href + '" tabindex="-1">' + sleeve(r, false, true) + "</a>" +
               '<div class="today-body"><h3 class="today-title"><a href="' + href + '">' + work(r) + "</a></h3>" +
               (ed ? '<p class="today-ed" dir="rtl">' + esc(ed.textContent) + "</p>" : "") +
               (sf ? '<p class="today-teaser" dir="rtl">' + esc(sf.textContent) + "</p>" : "") +

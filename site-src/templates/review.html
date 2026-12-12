@@ -22,7 +22,7 @@
   <div class="wrap">
     <p class="rv-back"><a href="{{ root }}index.html">כל הביקורות</a><span class="rv-genre"><i class="gdot g-{{ r.gslug }}"></i><a href="{{ root }}genres/{{ r.gslug }}.html">{{ r.glabel }}</a></span></p>
     <div class="rv-top">
-      <div class="rv-cover">{{ sleeve(r) }}</div>
+      <div class="rv-cover">{{ sleeve(r, big=True) }}</div>
       <div>
         <h1 class="rv-title" dir="rtl"><span class="work" dir="{{ r.artist.name | dirof }}"><a href="{{ root }}artists/{{ r.artist.id }}.html"><bdi>{{ r.artist.name }}</bdi></a>{% if r.album %} &ndash; <bdi>{{ r.album }}</bdi>{% endif %}</span></h1>
         <p class="rv-by">מאת <a href="{{ root }}writers/{{ r.writer_ent.id }}.html"><bdi>{{ r.writer_ent.name }}</bdi></a>{% if r.date %}, {{ r.date | hdate }}{% endif %}</p>

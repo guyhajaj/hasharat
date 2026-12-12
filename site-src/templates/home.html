@@ -11,7 +11,7 @@
       <time class="today-date" id="today-date" datetime="{{ today }}">{{ today | hdate }}</time>
     </div>
     <article class="today-card g-{{ featured.gslug }}" id="today-card" data-id="{{ featured.id }}">
-      <a class="today-cover" href="{{ root }}reviews/{{ featured.id }}.html" tabindex="-1">{{ sleeve(featured) }}</a>
+      <a class="today-cover" href="{{ root }}reviews/{{ featured.id }}.html" tabindex="-1">{{ sleeve(featured, big=True) }}</a>
       <div class="today-body">
         <h3 class="today-title"><a href="{{ root }}reviews/{{ featured.id }}.html">{{ work(featured) }}</a></h3>
         {% if featured.editorial %}<p class="today-ed" dir="rtl">{{ featured.editorial }}</p>{% endif %}
