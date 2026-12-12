@@ -435,6 +435,51 @@ class TestChoices(Base):
         self.assertEqual({r["review_id"]: r["reason"] for r in self.manual()}["2"], "no-cover-art")
 
 
+class TestFetchParallel(Base):
+    def fetch(self, choices, workers=2, factory=None, net=None, clock=None):
+        p = os.path.join(self.root, "covers-choices.json")
+        pathlib.Path(p).write_text(json.dumps(choices))
+        return C.cmd_fetch_choices(types.SimpleNamespace(file=p, workers=workers), self.paths, net=net or FakeNet(MB, ART),
+                                   img=FakeImaging(), out=self.log.append, clock=clock or (lambda: 0),
+                                   net_factory=factory or (lambda: FakeNet(MB, ART)))
+
+    def test_same_result_as_one_at_a_time(self):
+        self.scan(FakeNet(MB, ART))
+        self.assertEqual(self.fetch({"2": "m-beck2", "3": "none", "8": "m-mellow"}, workers=3), 0)
+        idx = self.index()
+        self.assertEqual((idx["2"]["mbid"], idx["2"]["how"]), ("m-beck2", "chosen"))
+        self.assertEqual(idx["8"]["mbid"], "m-mellow")
+        self.assertEqual(self.outcome(3)["outcome"], "none")
+        self.assertTrue(any("2 chosen cover(s) to fetch (3 downloads in parallel)" in l for l in self.log))
+        self.assertTrue(any(l.startswith("  cover downloads: ") for l in self.log))
+
+    def test_progress_line_every_minute(self):
+        self.scan(FakeNet(MB, ART))
+        t = [0]
+        def tick():
+            t[0] += 61
+            return t[0]
+        self.fetch({"2": "m-beck2", "8": "m-mellow"}, workers=1, clock=tick)
+        self.assertTrue(any("done:" in l and "min left" in l for l in self.log))
+
+    def test_server_errors_skip_and_stop_without_recording(self):
+        class Down(FakeNet):
+            def raw(self, url, accept):
+                return (503, b"") if "coverartarchive" in url else super().raw(url, accept)
+        rev = [{"id": 100 + i, "artists": [{"id": 50 + i, "name": f"band {i}"}], "album": f"record {i}", "year": 2000, "type": "x",
+                "writer": {"id": 1, "name": "w"}, "body": ["x"]} for i in range(10)]
+        pathlib.Path(self.root, "data", "reviews.json").write_text(json.dumps(rev), encoding="utf-8")
+        albums = C.load_albums(self.paths)
+        st = {"version": 1, "albums": {k: {"outcome": "review", "candidates": [{"mbid": f"m-{i}"}]} for i, k in enumerate(albums)}}
+        C.save_json(self.paths.state, st)
+        choices = {str(100 + i): f"m-{i}" for i in range(10)}
+        self.assertEqual(self.fetch(choices, workers=2, factory=lambda: Down(MB, ART)), 2)
+        msg = "\n".join(self.log)
+        self.assertIn("HTTP 503", msg)
+        self.assertIn("coverartarchive.org", msg)
+        self.assertTrue(all(v["outcome"] == "review" for v in self.state()["albums"].values()))  # nothing marked 'no cover art'
+
+
 class TestManualCovers(Base):
     def test_hand_placed_cover_wins_and_leaves_list(self):
         self.scan(FakeNet(MB, ART))
