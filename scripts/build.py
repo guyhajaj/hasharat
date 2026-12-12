@@ -214,7 +214,7 @@ class Site:
                 r["date"] = None  # the old site stored a placeholder date for a few pages
             slug = GENRE_SLUG.get(r["genre"], "other")
             r["gslug"], r["glabel"] = slug, GENRE_LABEL[slug]
-            r["cover_file"] = (covers or {}).get(r["id"])
+            r["has_cover"] = r["id"] in (covers or ())
             r["art"] = placeholder_art(r["id"])
             r["art_v"] = r["art"].split(",")[0]
             v, h1, h2, ax, ay = r["art"].split(",")
@@ -277,6 +277,8 @@ def main():
     ap.add_argument("--sample", type=int, default=0)
     ap.add_argument("--fragment-home", action="store_true", help="write index.html without <html>/<head> (for the artifact preview)")
     ap.add_argument("--no-comments", action="store_true")
+    ap.add_argument("--copy-covers", action="store_true",
+                    help="also copy the cover files from archive/images-hires into <out>/covers (for a local preview; the real covers are uploaded to the server separately)")
     ap.add_argument("--data", default=os.path.join(ROOT, "data", "reviews.json"))
     args = ap.parse_args()
 
@@ -285,7 +287,7 @@ def main():
     if args.sample:
         reviews = choose_sample(reviews, args.sample)
 
-    covers = find_covers(reviews, os.path.join(ROOT, "archive"), os.path.join(args.out, "img"))
+    covers = find_covers(reviews, os.path.join(ROOT, "archive"))
     profiles = {}
     wpath = os.path.join(ROOT, "data", "writers.json")
     if os.path.exists(wpath):
@@ -299,7 +301,8 @@ def main():
     for d in ("reviews", "artists", "writers", "genres", "years", "labels", "types", "released", "assets"):
         os.makedirs(os.path.join(out, d))
     shutil.copytree(os.path.join(SRC, "static"), os.path.join(out, "assets"), dirs_exist_ok=True)
-    find_covers(reviews, os.path.join(ROOT, "archive"), os.path.join(out, "img"), copy=True)
+    if args.copy_covers:
+        copy_covers(covers, os.path.join(ROOT, "archive", "images-hires"), os.path.join(out, "covers"))
 
     env = Environment(loader=FileSystemLoader(os.path.join(SRC, "templates")), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
@@ -376,34 +379,35 @@ def main():
 
     records = [[r["id"], r["artist"]["name"], r["album"] or "", r["editorial"] or "", r["writer_ent"]["name"], r["gslug"],
                 int((r["date"] or "0")[:4]), r.get("rating"),
-                r["year"] if r.get("year") and r["year"] >= 1920 else 0, r.get("cover_file") or "", r["date"] or "", r["art"], r["glabel"]] for r in allr]
+                r["year"] if r.get("year") and r["year"] >= 1920 else 0, 1 if r.get("has_cover") else 0, r["date"] or "", r["art"], r["glabel"]] for r in allr]
     with open(os.path.join(out, "search.json"), "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(site.reviews)} reviews, {len(site.artists)} artists, {len(site.writers)} writers, {n_pages} pages -> {out}/")
 
 
-def find_covers(reviews, archive, imgdir, copy=False):
-    """Map review id -> saved cover file, once images have been downloaded."""
-    mpath = os.path.join(archive, "manifest.json")
-    if not os.path.exists(mpath):
-        return {}
-    with open(mpath, encoding="utf-8") as f:
-        manifest = json.load(f)
-    found = {}
-    for r in reviews:
-        cover = r.get("cover") or ""
-        key = re.sub(r"/+", "/", "/" + re.sub(r"^(\.\./|/)", "", cover)).lower()
-        m = re.fullmatch(r"(.*)_(70|100|150|200)(\.\w+)", key)
-        keys = [f"{m[1]}_{s}{m[3]}" for s in (200, 150, 100, 70)] if m else [key]
-        for k in keys:
-            item = manifest.get("images" + k)
-            if item and item.get("file") and os.path.exists(os.path.join(ROOT, item["file"])):
-                found[r["id"]] = os.path.basename(item["file"])
-                if copy:
-                    os.makedirs(imgdir, exist_ok=True)
-                    shutil.copy(os.path.join(ROOT, item["file"]), imgdir)
-                break
-    return found
+def find_covers(reviews, archive):
+    """Set of review ids that have an upgraded cover, from archive/covers-hires.json (written by tools/covers.py).
+    The images themselves are not in the repository: pages link to covers/<id>-400.jpg (grids, rows) and
+    covers/<id>-1000.jpg (review page, review of the day), which are uploaded to the server's covers/ folder."""
+    path = os.path.join(archive, "covers-hires.json")
+    if not os.path.exists(path):
+        return set()
+    with open(path, encoding="utf-8") as f:
+        index = json.load(f)
+    return {r["id"] for r in reviews if str(r["id"]) in index}
+
+
+def copy_covers(ids, src, dst):
+    """Local preview only: copy the two sizes used by the site for the reviews that have a cover."""
+    os.makedirs(dst, exist_ok=True)
+    n = 0
+    for rid in sorted(ids):
+        for size in (400, 1000):
+            f = os.path.join(src, f"{rid}-{size}.jpg")
+            if os.path.exists(f):
+                shutil.copy(f, dst)
+                n += 1
+    print(f"copied {n} cover files to {dst}/")
 
 
 if __name__ == "__main__":
