@@ -104,6 +104,8 @@ Ask these together in ONE AskUserQuestion batch (max 4 questions per call; use t
 
 - Review page fixes (2026-12-12): rows were labelled from the album name with every non-ASCII character replaced, so Hebrew albums of equal length shared a label and "only unanswered" hid the wrong rows; rows are now tracked by reference. Thumbnails were all requested at once (~2000 requests to archive.org) and a failed one was treated as "no cover art", which could auto-record 'noart' choices. Now: at most 6 thumbnails load at once, only for rows near the screen; a failed thumbnail is retried (3, 6, 9 s) and then shows "no image loaded" with a retry link, stays selectable, and never decides anything. Stored 'noart' marks are cleared on load, and `fetch-choices` ignores 'noart' entries (left on the page to choose again).
 
+- `fetch-choices` now prints how many covers it will fetch, a progress line every minute and the timing line, downloads in parallel (`--workers N`, default 3, 0 = one at a time), saves progress every 30 s and on Ctrl+C, and stops after 3 server-error albums in a row (those stay on the review page). Simulated 120 covers: 18 s -> 6 s.
+
 ### Segment 2 notes (build.py)
 - Read `archive/covers-hires.json`; link covers as `covers/<id>-400.jpg` (grid/sleeves) and `covers/<id>-1000.jpg` (review page). The owner uploads the contents of `archive/images-hires/` to `<site>/covers/`. If the folder exists locally, the build may copy it into the output for local preview.
 - Real covers cannot be fetched in Claude's sandbox: check the build with a few dummy images.

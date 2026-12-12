@@ -844,55 +844,139 @@ def cmd_scan(args, paths, net=None, img=None, out=print, clock=time.monotonic, n
     return 0
 
 
-def cmd_fetch_choices(args, paths, net=None, img=None, out=print):
+def cmd_fetch_choices(args, paths, net=None, img=None, out=print, clock=time.monotonic, net_factory=None):
     net, img = net or Net(), img or Imaging()
+    workers = max(0, getattr(args, "workers", 0))
     albums = load_albums(paths)
     state = load_json(paths.state, new_state())
     index = load_json(paths.index, {})
     with open(os.path.expanduser(args.file), encoding="utf-8") as f:
         choices = {str(k): v for k, v in json.load(f).items()}
-    got = none = noart = stale = skipped = streak = 0
-    try:
-        for key, al in albums.items():
-            st = state["albums"].get(key)
-            if not st or st.get("outcome") != "review":
-                continue
-            pick = next((choices[str(r)] for r in al["reviews"] if str(r) in choices), None)
-            if not pick:
-                continue
-            if pick == "none":
-                st.update(outcome="none", reason="none-chosen"); none += 1
-            elif pick == "noart":
-                stale += 1  # the old review page could mark an album this way when thumbnails failed to load: ask again
-            else:
+    n = {"got": 0, "none": 0, "noart": 0, "stale": 0, "skipped": 0}
+    jobs = []  # (key, album, picked release group) whose cover has to be downloaded
+    for key, al in albums.items():
+        st = state["albums"].get(key)
+        if not st or st.get("outcome") != "review":
+            continue
+        pick = next((choices[str(r)] for r in al["reviews"] if str(r) in choices), None)
+        if not pick:
+            continue
+        if pick == "none":
+            st.update(outcome="none", reason="none-chosen"); n["none"] += 1
+        elif pick == "noart":
+            n["stale"] += 1  # the old review page could mark an album this way when thumbnails failed to load: ask again
+        else:
+            jobs.append((key, al, pick))
+    out(f"{len(jobs)} chosen cover(s) to fetch"
+        + (f" ({workers} downloads in parallel)." if workers else ".") + (" This can take a while; progress is shown every minute." if jobs else ""))
+
+    img_nets, local = [], threading.local()
+
+    def image_net():
+        if getattr(local, "net", None) is None:
+            local.net = (net_factory or Net)()
+            img_nets.append(local.net)
+        return local.net
+
+    def work(job):
+        return fetch_and_install(image_net() if workers else net, img, paths, job[2], "chosen", job[1]["reviews"])
+
+    pool = concurrent.futures.ThreadPoolExecutor(workers) if workers else None
+    futs, handled, last_error, streak = {}, set(), [None], [0]
+
+    def record(fut, final=False):
+        """Record one finished download (main thread only). Returns True when the run should stop."""
+        handled.add(fut)
+        key, al, pick = futs[fut]
+        st = state["albums"][key]
+        try:
+            entries = fut.result()
+        except ServerTrouble as e:  # left as "still to choose"; the same command fetches it next time
+            n["skipped"] += 1
+            last_error[0] = e
+            streak[0] += 1
+            return streak[0] >= TROUBLE_STREAK and not final
+        except concurrent.futures.CancelledError:
+            return False
+        streak[0] = 0
+        if entries:
+            index.update(entries)
+            st.update(outcome="chosen", mbid=pick); n["got"] += 1
+        else:
+            st.update(outcome="nothing", reason="no-cover-art"); n["noart"] += 1
+        return False
+
+    def finish_workers():
+        if pool:
+            pool.shutdown(wait=True, cancel_futures=True)
+        for fut in futs:
+            if fut not in handled and fut.done() and not fut.cancelled():
                 try:
-                    entries = fetch_and_install(net, img, paths, pick, "chosen", al["reviews"])
-                    streak = 0
-                except ServerTrouble as e:  # left as "still to choose"; the same command fetches it next time
-                    skipped += 1
-                    streak += 1
-                    if streak >= TROUBLE_STREAK:
-                        raise
-                    continue
-                if entries:
-                    index.update(entries)
-                    st.update(outcome="chosen", mbid=pick); got += 1
-                else:
-                    st.update(outcome="nothing", reason="no-cover-art"); noart += 1
-    except (NetworkDown, ServerTrouble) as e:
-        out(f"Stopped: {e}\nRun the same command again; finished albums are kept.")
-        return 2
-    finally:
+                    record(fut, final=True)
+                except NetworkDown:
+                    pass
+
+    def flush():
         save_json(paths.state, state)
         save_json(paths.index, index)
+
+    def done_future(job):
+        f = concurrent.futures.Future()
+        try:
+            f.set_result(work(job))
+        except Exception as e:  # ServerTrouble / NetworkDown, raised again where the result is read
+            f.set_exception(e)
+        return f
+
+    t0 = last_print = last_save = clock()
+    stop = None
+    try:
+        for job in jobs:
+            futs[pool.submit(work, job) if pool else done_future(job)] = job
+        finished = 0
+        for fut in concurrent.futures.as_completed(list(futs)):
+            try:
+                stop_now = record(fut)
+            except NetworkDown as e:
+                stop, stop_now = e, True
+            finished += 1
+            now = clock()
+            if stop_now:
+                stop = stop or last_error[0]
+                break
+            if now - last_save > 30:
+                flush(); last_save = now
+            if now - last_print > 60:
+                eta = (now - t0) / finished * (len(jobs) - finished)
+                out(f"  {finished}/{len(jobs)} done: {n['got']} covers, {n['noart']} without art, {n['skipped']} server errors, "
+                    f"~{int(eta // 60)} min left")
+                out(net_stats("  cover downloads", img_nets or [net]))
+                last_print = now
+    except KeyboardInterrupt:
+        out("\nStopping: saving progress ...")
+        finish_workers()
+        flush()
+        out("Stopped. Run the same command again to continue where it stopped.")
+        return 130
+    except Exception:
+        finish_workers()
+        flush()
+        raise
+    finish_workers()
+    flush()
+    if stop:
+        out(f"Stopped: {stop}\nRun the same command again; finished albums are kept.")
+        return 2
     left = write_page(paths, albums, state)
     nman = sync_manual(paths, albums, state, index)
-    out(f"Covers fetched {got}, 'none' {none}, no cover art {noart}. Still to choose: {left}. Manual list: {nman} reviews.")
-    if stale:
-        out(f"{stale} album(s) in the file were marked 'no cover art' by the old review page, which could be wrong "
+    out(f"Covers fetched {n['got']}, 'none' {n['none']}, no cover art {n['noart']}. Still to choose: {left}. Manual list: {nman} reviews.")
+    if n["stale"]:
+        out(f"{n['stale']} album(s) in the file were marked 'no cover art' by the old review page, which could be wrong "
             f"(thumbnails that failed to load). They were left alone and are still on the review page: choose again.")
-    if skipped:
-        out(f"{skipped} chosen cover(s) could not be downloaded (server errors). Run the same command again later.")
+    if n["skipped"]:
+        out(f"{n['skipped']} chosen cover(s) could not be downloaded (server errors). Run the same command again later.")
+    if jobs:
+        out(net_stats("  cover downloads", img_nets or [net]))
     return 0
 
 
@@ -946,6 +1030,7 @@ def main(argv=None):
     s.add_argument("--workers", type=int, default=WORKERS, help="parallel cover downloads (default %d; 0 = one thing at a time)" % WORKERS)
     f = sub.add_parser("fetch-choices", help="fetch the covers chosen on the review page")
     f.add_argument("file")
+    f.add_argument("--workers", type=int, default=WORKERS, help="parallel downloads (default %d; 0 = one at a time)" % WORKERS)
     sub.add_parser("add-manual", help="pick up covers placed by hand in archive/images-hires/")
     args = ap.parse_args(argv)
     paths = Paths(site=args.site)
