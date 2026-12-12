@@ -102,6 +102,8 @@ Ask these together in ONE AskUserQuestion batch (max 4 questions per call; use t
 
 - Correction after a test on the owner's Mac (10 identical searches 3 s apart: 4 returned 503): MusicBrainz search fails ~40% of the time at random, whatever the pace. So retries are quick (2, 4, 8, 16, 30 s) and 503s no longer lengthen the pause; only 429 ("too many requests", waits 4x longer) and lost connections do, capped at 2.5 s. Simulated: 4.2 s per search vs 15.3 s.
 
+- Review page fixes (2026-12-12): rows were labelled from the album name with every non-ASCII character replaced, so Hebrew albums of equal length shared a label and "only unanswered" hid the wrong rows; rows are now tracked by reference. Thumbnails were all requested at once (~2000 requests to archive.org) and a failed one was treated as "no cover art", which could auto-record 'noart' choices. Now: at most 6 thumbnails load at once, only for rows near the screen; a failed thumbnail is retried (3, 6, 9 s) and then shows "no image loaded" with a retry link, stays selectable, and never decides anything. Stored 'noart' marks are cleared on load, and `fetch-choices` ignores 'noart' entries (left on the page to choose again).
+
 ### Segment 2 notes (build.py)
 - Read `archive/covers-hires.json`; link covers as `covers/<id>-400.jpg` (grid/sleeves) and `covers/<id>-1000.jpg` (review page). The owner uploads the contents of `archive/images-hires/` to `<site>/covers/`. If the folder exists locally, the build may copy it into the output for local preview.
 - Real covers cannot be fetched in Claude's sandbox: check the build with a few dummy images.
