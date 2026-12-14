@@ -1,0 +1,40 @@
+name: Deploy site to DreamHost
+
+# Builds the site and uploads it by SFTP when something changes on main.
+# Never deletes anything on the server, so the covers/ folder (uploaded by hand) is safe.
+on:
+  push:
+    branches: [main]
+    paths: ["data/**", "scripts/build.py", "site-src/**", "deploy/**", "archive/covers-hires.json", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+concurrency: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jinja2
+      - name: Build
+        run: |
+          python3 scripts/build.py --out .out
+          cp deploy/htaccess .out/.htaccess
+          echo "pages: $(find .out -name '*.html' | wc -l)"
+      - name: Upload by SFTP
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          REMOTE_DIR: hasharat.haoneg.com
+        run: |
+          sudo apt-get install -y -qq lftp
+          lftp -u "$SFTP_USER,$SFTP_PASSWORD" "sftp://$SFTP_HOST" -e "
+            set sftp:auto-confirm yes
+            set net:max-retries 5
+            set net:timeout 30
+            mirror -R --only-newer --parallel=4 --verbose=1 --exclude-glob covers/ .out $REMOTE_DIR
+            bye"

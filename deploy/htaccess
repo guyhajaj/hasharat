@@ -1,0 +1,12 @@
+# Hebrew pages are UTF-8
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .json .js .css
+DirectoryIndex index.html
+
+# Cache: covers rarely change
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+</IfModule>
