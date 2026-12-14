@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hasharat – covers without art</title>
+<style>
+:root{--bg:#14121c;--card:#1d1a29;--line:#322d45;--txt:#ecebf3;--dim:#9a96b0;--acc:#ffd54a;--ok:#4ad295;--bad:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+a{color:#8fb7ff}
+header{position:sticky;top:0;z-index:5;background:#0f0d16ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+header h1{font-size:17px;margin:0 8px 0 0}
+button,.btn{background:var(--acc);color:#222;border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;font-size:14px}
+button.sec{background:#2a2640;color:var(--txt);font-weight:500}
+button:disabled{opacity:.45;cursor:default}
+input[type=text],input[type=search]{background:#110f19;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:15px;width:100%}
+input:focus{outline:2px solid #5d5aa8}
+.stat{color:var(--dim);font-size:14px}.stat b{color:var(--txt)}
+.folder{font-size:13px;color:var(--dim)}.folder.on{color:var(--ok)}
+#warn{margin:14px 18px;padding:12px 14px;border:1px solid var(--bad);border-radius:10px;color:#ffd0d0;display:none}
+main{max-width:1100px;margin:0 auto;padding:12px 18px 80px}
+.row{display:grid;grid-template-columns:120px 1fr 300px;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.row.done{border-color:#27664b}
+.row.edited .ed{border-color:var(--acc)}
+.thumb{width:120px;height:120px;border-radius:8px;background:#0e0c14;display:grid;place-items:center;overflow:hidden;color:var(--dim);font-size:12px;text-align:center}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.meta{font-size:13px;color:var(--dim);margin:2px 0 8px}
+.meta span+span::before{content:" · "}
+label{display:block;font-size:12px;color:var(--dim);margin:8px 0 3px}
+.links{display:flex;gap:14px;margin-top:10px;font-size:14px;flex-wrap:wrap}
+.drop{border:2px dashed #46406a;border-radius:12px;padding:10px;text-align:center;color:var(--dim);transition:.15s;outline:0}
+.drop.over,.drop:focus{border-color:var(--acc);background:#2a2640;color:var(--txt)}
+.drop .pick{color:#8fb7ff;cursor:pointer;text-decoration:underline}
+.url{display:flex;gap:6px;margin-top:8px}.url button{padding:8px 10px}
+.status{font-size:13px;margin-top:8px;min-height:18px;color:var(--dim)}.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}.status.warn{color:var(--acc)}
+.small{font-size:12px;color:var(--dim)}
+.rev{font-size:12px;margin-left:8px}
+@media(max-width:820px){.row{grid-template-columns:90px 1fr}.row .right{grid-column:1/-1}.thumb{width:90px;height:90px}}
+</style></head><body>
+<header>
+  <h1>Covers without art</h1>
+  <button id="pick">1. Pick the project folder</button>
+  <span class="folder" id="folder">no folder yet – nothing can be saved</span>
+  <span class="stat" id="stat"></span>
+  <input type="search" id="q" placeholder="Search artist, title or id" style="max-width:240px">
+  <select id="filter" style="background:#110f19;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px">
+    <option value="todo">To do</option><option value="all">All</option><option value="done">Done</option><option value="edited">Edited</option>
+  </select>
+</header>
+<div id="warn"></div>
+<main id="list"></main>
+<script>
+const DATA = /*DATA*/null;
+const KEY = "hasharat-manual-v1", WORK = "covers-manual-work.json", OUT = "covers-to-upload";
+let root = null, outDir = null, state = {edits: {}, covers: {}}, saveTimer = null;
+try { state = Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const $ = (s, el = document) => el.querySelector(s);
+const rowsById = Object.fromEntries(DATA.rows.map(r => [r.id, r]));
+const ui = {};   // id -> {row element refs}
+
+if (!window.showDirectoryPicker) {
+  const w = $("#warn"); w.style.display = "block";
+  w.textContent = "This page needs Chrome (it saves files into your folder). Please open it in Chrome.";
+}
+
+// ---------- saving ----------
+function persist() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  clearTimeout(saveTimer); saveTimer = setTimeout(writeWork, 700);
+}
+async function writeWork() {
+  if (!root) return;
+  const out = {version: 1, saved: new Date().toISOString(), edits: state.edits, covers: state.covers};
+  try {
+    const fh = await root.getFileHandle(WORK, {create: true});
+    const ws = await fh.createWritable(); await ws.write(JSON.stringify(out, null, 1)); await ws.close();
+  } catch (e) { console.error(e); }
+}
+async function pickFolder() {
+  try { root = await window.showDirectoryPicker({mode: "readwrite"}); outDir = await root.getDirectoryHandle(OUT, {create: true}); }
+  catch (e) { root = outDir = null; if (e.name !== "AbortError") $("#folder").textContent = "could not open that folder: " + e.message; return; }
+  try {   // merge an earlier session's work file: what is already there wins over nothing, this session wins over it
+    const f = await (await root.getFileHandle(WORK)).getFile();
+    const old = JSON.parse(await f.text());
+    state.edits = Object.assign({}, old.edits, state.edits);
+    state.covers = Object.assign({}, old.covers, state.covers);
+  } catch (e) {}
+  $("#folder").textContent = "saving into: " + root.name + " / " + OUT; $("#folder").classList.add("on");
+  await writeWork(); for (const id in ui) await refresh(id); updateStat(); applyFilter();
+}
+$("#pick").onclick = pickFolder;
+
+// ---------- image handling ----------
+function scaled(bmp, maxSide) {
+  const s = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+  const w = Math.max(1, Math.round(bmp.width * s)), h = Math.max(1, Math.round(bmp.height * s));
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h);
+  g.imageSmoothingQuality = "high"; g.drawImage(bmp, 0, 0, w, h);
+  return new Promise(res => c.toBlob(b => res({blob: b, w, h}), "image/jpeg", 0.9));
+}
+async function sha1(blob) {
+  try { const d = await crypto.subtle.digest("SHA-1", await blob.arrayBuffer());
+    return [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, "0")).join(""); } catch (e) { return ""; }
+}
+async function writeFile(name, blob) {
+  const fh = await outDir.getFileHandle(name, {create: true});
+  const ws = await fh.createWritable(); await ws.write(blob); await ws.close();
+}
+async function saveCover(id, blob) {
+  if (!outDir) return setStatus(id, "Pick the project folder first (button at the top).", "bad");
+  setStatus(id, "Working…");
+  let bmp;
+  try { bmp = await createImageBitmap(blob); } catch (e) { return setStatus(id, "That is not an image the browser can read.", "bad"); }
+  const big = await scaled(bmp, 1200), mid = await scaled(bmp, 1000), sm = await scaled(bmp, 400);
+  await writeFile(id + ".jpg", big.blob); await writeFile(id + "-1000.jpg", mid.blob); await writeFile(id + "-400.jpg", sm.blob);
+  state.covers[id] = {name: id + ".jpg", w: big.w, h: big.h, size: big.blob.size, sha1: await sha1(big.blob), at: new Date().toISOString()};
+  kept.add(id); persist(); await refresh(id); updateStat(); applyFilter();
+  const small = Math.max(big.w, big.h) < 600, ratio = big.w / big.h, odd = ratio < 0.9 || ratio > 1.1;
+  let msg = "Saved " + big.w + "×" + big.h, cls = "ok";
+  if (small) { msg += " – small image, will look soft"; cls = "warn"; }
+  if (odd) { msg += " – not square"; cls = "warn"; }
+  setStatus(id, msg, cls);
+}
+async function fromUrl(id, url) {
+  url = (url || "").trim(); if (!/^https?:\/\//i.test(url)) return setStatus(id, "Paste a full image address starting with http.", "bad");
+  setStatus(id, "Fetching…");
+  try {
+    const r = await fetch(url, {mode: "cors"}); if (!r.ok) throw new Error(r.status);
+    const b = await r.blob(); if (!b.type.startsWith("image/")) throw new Error("not an image");
+    await saveCover(id, b);
+  } catch (e) {
+    setStatus(id, "That site does not allow fetching. Drag the image from its tab into the box, or save it and use “choose a file”.", "bad");
+  }
+}
+async function fromDrop(id, dt) {
+  const f = [...(dt.files || [])].find(x => x.type.startsWith("image/"));
+  if (f) return saveCover(id, f);
+  let u = (dt.getData("text/uri-list") || "").split("\n").find(l => l && !l.startsWith("#"));
+  if (!u) { const m = /<img[^>]+src="([^"]+)"/i.exec(dt.getData("text/html") || ""); if (m) u = m[1]; }
+  if (u) return fromUrl(id, u);
+  setStatus(id, "Nothing usable in that drop. Try “choose a file”.", "bad");
+}
+async function removeCover(id) {
+  if (!outDir) return;
+  for (const n of [id + ".jpg", id + "-1000.jpg", id + "-400.jpg"]) { try { await outDir.removeEntry(n); } catch (e) {} }
+  delete state.covers[id]; persist(); await refresh(id); updateStat(); applyFilter(); setStatus(id, "Removed.");
+}
+
+// ---------- rows ----------
+function setStatus(id, msg, cls = "") { const s = ui[id].status; s.textContent = msg; s.className = "status " + cls; }
+function cur(id) { const e = state.edits[id] || {}, r = rowsById[id]; return {artist: e.artist ?? r.artist, album: e.album ?? r.album}; }
+function googleUrl(id) { const c = cur(id); return "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent((c.artist + " " + c.album + " album cover").trim()); }
+async function refresh(id) {
+  const u = ui[id], has = !!state.covers[id], r = rowsById[id];
+  u.el.classList.toggle("done", has);
+  u.el.classList.toggle("edited", !!state.edits[id]);
+  u.rm.style.display = has ? "" : "none"; u.revert.style.display = state.edits[id] ? "" : "none";
+  u.google.href = googleUrl(id);
+  let shown = false;
+  if (has && outDir) {
+    try { const f = await (await outDir.getFileHandle(id + "-400.jpg")).getFile();
+      if (u.url_) URL.revokeObjectURL(u.url_); u.url_ = URL.createObjectURL(f); u.thumb.innerHTML = ""; const im = new Image(); im.src = u.url_; u.thumb.append(im); shown = true; } catch (e) {}
+  }
+  if (!shown) u.thumb.textContent = has ? "saved (pick folder to preview)" : "no cover";
+}
+function makeRow(r) {
+  const el = document.createElement("section"); el.className = "row"; el.dataset.id = r.id;
+  el.innerHTML = `
+   <div class="thumb">no cover</div>
+   <div class="mid">
+     <div class="meta"><span>#${r.id}</span>${r.year ? `<span>${r.year}</span>` : ""}<span>${r.genre}</span></div>
+     <label>Artist</label><input class="ed a" type="text" dir="auto">
+     <label>Title</label><input class="ed t" type="text" dir="auto">
+     <div class="links"><a target="_blank" rel="noopener" href="${DATA.site}/reviews/${r.id}.html">Live review ↗</a>
+       <a class="g" target="_blank" rel="noopener">Google Images ↗</a>
+       <a href="#" class="revert small">revert edits</a></div>
+   </div>
+   <div class="right">
+     <div class="drop" tabindex="0">Drop an image here, paste it (⌘V),<br>or <span class="pick">choose a file</span>
+       <input type="file" accept="image/*" hidden></div>
+     <div class="url"><input type="text" class="u" placeholder="…or paste an image address"><button class="sec go">Fetch</button></div>
+     <div class="status"></div>
+     <a href="#" class="rm small" style="display:none">remove this cover</a>
+   </div>`;
+  const u = ui[r.id] = {el, thumb: $(".thumb", el), status: $(".status", el), google: $(".g", el), rm: $(".rm", el), revert: $(".revert", el)};
+  const a = $(".a", el), t = $(".t", el); a.value = cur(r.id).artist; t.value = cur(r.id).album;
+  const onEdit = () => {
+    const e = {}; if (a.value !== r.artist) e.artist = a.value; if (t.value !== r.album) e.album = t.value;
+    if (Object.keys(e).length) state.edits[r.id] = Object.assign({}, e); else delete state.edits[r.id];
+    persist(); refresh(r.id); updateStat();
+  };
+  a.oninput = t.oninput = onEdit;
+  u.revert.onclick = ev => { ev.preventDefault(); a.value = r.artist; t.value = r.album; onEdit(); };
+  u.rm.onclick = ev => { ev.preventDefault(); removeCover(r.id); };
+  const drop = $(".drop", el), file = $("input[type=file]", el);
+  drop.ondragover = ev => { ev.preventDefault(); drop.classList.add("over"); };
+  drop.ondragleave = () => drop.classList.remove("over");
+  drop.ondrop = ev => { ev.preventDefault(); drop.classList.remove("over"); fromDrop(r.id, ev.dataTransfer); };
+  drop.onpaste = ev => { const f = [...ev.clipboardData.files].find(x => x.type.startsWith("image/")); if (f) { ev.preventDefault(); saveCover(r.id, f); } else { const tx = ev.clipboardData.getData("text"); if (/^https?:/i.test(tx)) fromUrl(r.id, tx); } };
+  $(".pick", el).onclick = () => file.click();
+  file.onchange = () => { if (file.files[0]) saveCover(r.id, file.files[0]); file.value = ""; };
+  const ui_ = $(".u", el);
+  $(".go", el).onclick = () => fromUrl(r.id, ui_.value);
+  ui_.onkeydown = ev => { if (ev.key === "Enter") fromUrl(r.id, ui_.value); };
+  return el;
+}
+function updateStat() {
+  const n = DATA.rows.length, d = DATA.rows.filter(r => state.covers[r.id]).length, e = Object.keys(state.edits).length;
+  $("#stat").innerHTML = `<b>${d}</b> of ${n} done · <b>${e}</b> corrected`;
+}
+const kept = new Set();   // rows finished in this view stay visible until the filter changes
+function applyFilter() {
+  const q = $("#q").value.trim().toLowerCase(), f = $("#filter").value;
+  for (const r of DATA.rows) {
+    const c = cur(r.id), has = !!state.covers[r.id];
+    let show = !q || (r.id + " " + c.artist + " " + c.album + " " + r.artist + " " + r.album).toLowerCase().includes(q);
+    if (f === "todo") show = show && (!has || kept.has(r.id));
+    else if (f === "done") show = show && has; else if (f === "edited") show = show && !!state.edits[r.id];
+    ui[r.id].el.style.display = show ? "" : "none";
+  }
+}
+const list = $("#list");
+for (const r of DATA.rows) list.append(makeRow(r));
+(async () => { for (const id in ui) await refresh(id); updateStat(); applyFilter(); })();
+$("#q").oninput = () => applyFilter(); $("#filter").onchange = () => { kept.clear(); applyFilter(); };
+</script></body></html>
