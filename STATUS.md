@@ -1,7 +1,7 @@
 # hasharat.co.il rebuild: status
 
 Read-only static archive of the Hebrew music-review site "The Blind Janitor" (השרת), rebuilt from the Wayback Machine.
-Goal: static HTML + JSON, later hosted on a subdomain at the owner's DreamHost (deploy via GitHub Actions with limited login in repo Secrets; never ask for credentials in chat).
+Goal: static HTML + JSON, hosted on a subdomain at the owner's DreamHost (hasharat.haoneg.com, live). Deploys run via GitHub Actions with a limited login in repo Secrets; never ask for credentials in chat.
 Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews with by-artist and by-reviewer indexes, 2) magazine articles and lists, 3) forum.
 
 ## Working agreement with the owner
@@ -20,15 +20,30 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 - Comments shown with commenter nicknames; a nickname matching a writer links to the writer page. Writer profiles shown on writer pages.
 - Archive download (Actions): reviews 2,290/2,290, letters 48/49, writers 374/498.
 
+## Live site and deployment (READ THIS BEFORE CHANGING THE SITE)
+- The site is LIVE and open to everyone at https://hasharat.haoneg.com (a DreamHost subdomain; https works). It is a static site: plain HTML + JSON, no server code.
+- How a change goes live: edit `site-src/` (templates, CSS, JS), `scripts/build.py` or `data/`, open a pull request, merge it (the owner has allowed Claude to merge PRs in this repo itself). A push to `main` that touches `data/**`, `scripts/build.py`, `site-src/**`, `deploy/**`, `archive/covers-hires.json` or the workflow starts `.github/workflows/deploy.yml`. It builds the site (`python3 scripts/build.py --out .out`, Python 3.12 + jinja2), copies `deploy/htaccess` to `.htaccess`, and uploads by SFTP with `lftp` into the server folder `hasharat.haoneg.com`. It takes a few minutes; the Actions tab shows a green tick when done. Changes to other files (for example this file, `tools/`) do NOT trigger a deploy. `workflow_dispatch` lets the owner run it by hand from the Actions tab.
+- Deploy never deletes anything on the server (`mirror -R --only-newer`, `covers/` excluded), so a page removed from the build stays on the server until the owner deletes it by SFTP. Mention this when removing or renaming pages.
+- Secrets (repo Settings > Secrets): `SFTP_HOST`, `SFTP_USER`, `SFTP_PASSWORD`, a limited SFTP login. Never ask for credentials in chat.
+- Covers: all uploaded by the owner by hand with an SFTP app into `covers/` on the server (upload FINISHED). They are not in git and the deploy never touches that folder. 1,879 of 2,283 reviews have a cover; the rest show the placeholder art. New or replaced covers: the owner uploads the files again by hand.
+- Every deploy uses GitHub Actions minutes. Batch changes into one pull request. `scripts/budget.py` counts ALL runs in the repo (including deploys) against its LIMIT of 800 for the archive download, which is already used up; deploys are not blocked by it.
+- To preview locally: `python3 scripts/build.py --out .out --copy-covers` (needs jinja2, beautifulsoup4).
+- Old-site paths are not redirected. `deploy/htaccess` sets UTF-8 and caching only.
+
+## Open site questions (not decided)
+- Search-engine indexing: whether to let Google index the archive, including the comments (writers and commenters did not consent to a new public archive). No `robots.txt`, sitemap or social-sharing tags exist yet. Ask the owner before adding SEO.
+- About page text (`site-src/templates/about.html` exists), a site description, a takedown-contact note for writers and commenters.
+- Ideas the owner has raised: a website description, SEO, an about page.
+
 ## Running / in progress
 - Cover upgrade, segment 1 BUILT: `tools/covers.py` (scan, `--trial`, fetch-choices, add-manual) + `tools/test_covers.py` (offline, mocked; `python3 tools/test_covers.py`). Trial done on the Mac (63% auto, 93% with a candidate, 30 albums). Segment 1b: review page shows an excerpt (editor's title + standfirst/first paragraph) and a Google search link instead of dead review links; server errors (429/5xx) set an album aside and retry it at the end, and stops name the failing address. Full scan and review done on the Mac: 1879 of 2283 reviews have a cover (`archive/covers-hires.json`, tracked); 390 on the manual list (`tools/covers-manual.csv`), 14 albums never answered. Segment 2 BUILT: `scripts/build.py` reads `archive/covers-hires.json`; grids/rows link `covers/<id>-400.jpg`, review page and review-of-the-day link `covers/<id>-1000.jpg`; no cover (or a file missing on the server) keeps the placeholder art. The images are not in git: the owner uploads the contents of `archive/images-hires/` to the `covers/` folder on the server. `python3 scripts/build.py --out .out --copy-covers` copies them into the output for a local preview. 104 covers are under 400 px (small originals on CAA). Deployed: `.github/workflows/deploy.yml` builds and uploads to hasharat.haoneg.com by SFTP (secrets SFTP_HOST/USER/PASSWORD; never deletes, covers/ is uploaded by hand). Manual-cover page, segment 1 BUILT: `python3 tools/make_manual_page.py` writes `tools/manual-covers.html` (Chrome only; one row per review without a cover; edits to artist/title, live and Google links, drop box + URL field; writes `<id>.jpg`, `-1000`, `-400` into `covers-to-upload/` and progress to `covers-manual-work.json` in the project folder). Segment 2 TODO: the owner attaches `covers-manual-work.json`; merge its covers into `archive/covers-hires.json` and add a corrections override file applied by `scripts/build.py` (original data untouched). Decisions are in `tools/COVERS-PLAN.md` section 13.
 - Side-track, abandoned: `tools/fetch_covers.py` and `tools/covers*.csv/json` fetch the old site's 200 px images from archive.org. They are NOT part of the cover upgrade; ignore them and do not use `archive/images/`.
 
 ## Pending
-1. Cover upgrade: MusicBrainz + Cover Art Archive at 1200 px, completely independent of the old archive images. Full spec: `tools/COVERS-PLAN.md` (read it all).
+1. Cover upgrade: automatic and chosen covers are DONE and live. Still open: covers for the ~390 reviews on the manual list (`tools/covers-manual.csv`) via the manual-cover page, segment 2 (see the Running section). Spec: `tools/COVERS-PLAN.md`.
 2. Download the remaining 124 writer pages + 1 letter page, and writer photos (not via Actions unless the owner raises the cap).
 3. Later downloads: articles, lists, live, magazine, forum.
-4. Deployment to DreamHost (add UTF-8 `.htaccess`; optional redirects from old URLs); a takedown-contact note for writers and commenters.
+4. Site polish: about page, description, SEO/indexing decision, takedown-contact note, optional redirects from old URLs (see the live-site section).
 5. Optional: full-text search; more writer bios.
 
 ## Data notes
@@ -36,5 +51,5 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 
 ## Handy facts
 - `search.json` record: [id, artist, album, editorial title, writer, genre slug, review year, rating, release year, cover file, date ISO, art string, genre label].
-- Today `scripts/build.py` `find_covers()` reads the OLD-image manifest (`archive/manifest.json`); the cover upgrade replaces this with `archive/images-hires/<review_id>.*` (see `tools/COVERS-PLAN.md` section 11).
+- `scripts/build.py` reads covers from `archive/covers-hires.json` (the old-image manifest is unused).
 - The sandbox Claude works in cannot reach archive.org, musicbrainz.org or coverartarchive.org, so downloads cannot be tested there. Python urllib fails certificate checks on the owner's Mac; use system `curl`.
