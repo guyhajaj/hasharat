@@ -67,7 +67,8 @@ def az_groups(ents):
 
 def load_overrides(path):
     """Hand corrections kept apart from the extracted data (data/reviews.json stays untouched).
-    "exclude": review ids not to publish (broken duplicates)."""
+    "exclude": review ids not to publish (broken duplicates).
+    "live": review ids that are live-show reviews, not album reviews (listed on shows.html, kept out of the album indexes)."""
     if not os.path.exists(path):
         return {}
     with open(path, encoding="utf-8") as f:
@@ -205,12 +206,13 @@ def placeholder_art(rid):
 
 
 class Site:
-    def __init__(self, reviews, comments=True, covers=None):
+    def __init__(self, reviews, comments=True, covers=None, live=()):
         self.reviews = {}
         self.artists, self.writers = {}, {}
         self._comment_authors = []
         alias_artist, alias_writer = {}, {}
         for r in sorted(reviews, key=lambda x: x["id"]):
+            r["live"] = r["id"] in live
             a = dict(r["artists"][0])
             a["name"] = title_case(a["name"].strip()) or "ללא אמן מוגדר"
             key = norm(a["name"])
@@ -218,9 +220,14 @@ class Site:
             r["body"] = [fix_quotes(p) for p in r["body"]]
             r["teaser"] = fix_quotes(r["teaser"])
             r["title"] = title_case(fix_quotes((r["title"] or "").strip())) or None
-            ent = self.artists.setdefault(key, {"id": a["id"], "name": a["name"], "reviews": []})
-            ent["id"] = min(ent["id"], a["id"]) if a["id"] else ent["id"]
-            alias_artist[(a["id"], key)] = ent
+            if r["live"]:
+                # a show, not an album: no artist page, no album, the editor's title is the heading
+                r["album"] = None
+                ent = {"id": 0, "name": r["title"] or "הופעה", "reviews": []}
+            else:
+                ent = self.artists.setdefault(key, {"id": a["id"], "name": a["name"], "reviews": []})
+                ent["id"] = min(ent["id"], a["id"]) if a["id"] else ent["id"]
+                alias_artist[(a["id"], key)] = ent
             w = dict(r["writer"] or {"id": 0, "name": ""})
             w["name"] = w["name"].strip() or "כותב לא ידוע"
             wk = norm(w["name"])
@@ -228,12 +235,12 @@ class Site:
             went["id"] = min(went["id"], w["id"]) if w["id"] else went["id"]
             r["artist"], r["writer_ent"] = ent, went
             r["heading"] = ent["name"] + (" \u2013 " + r["album"] if r["album"] else "")
-            r["editorial"] = r["title"] if r["title"] and r["title"].lower() != (r["album"] or "").lower() and r["title"].lower() != ent["name"].lower() else None
+            r["editorial"] = None if r["live"] else r["title"] if r["title"] and r["title"].lower() != (r["album"] or "").lower() and r["title"].lower() != ent["name"].lower() else None
             if r["date"] and r["date"][:4] < "2000":
                 r["date"] = None  # the old site stored a placeholder date for a few pages
             slug = GENRE_SLUG.get(r["genre"], "other")
-            r["gslug"], r["glabel"] = slug, GENRE_LABEL[slug]
-            r["has_cover"] = r["id"] in (covers or ())
+            r["gslug"], r["glabel"] = (("live", "הופעה") if r["live"] else (slug, GENRE_LABEL[slug]))
+            r["has_cover"] = r["id"] in (covers or ()) and not r["live"]
             r["art"] = placeholder_art(r["id"])
             r["art_v"] = r["art"].split(",")[0]
             v, h1, h2, ax, ay = r["art"].split(",")
@@ -258,9 +265,13 @@ class Site:
         self.by_genre = collections.defaultdict(list)
         self.by_year = collections.defaultdict(list)
         self.labels, self.by_release = {}, collections.defaultdict(list)
-        types = collections.Counter(r["type"] for r in self.reviews.values() if r["type"])
+        self.live = sorted((r for r in self.reviews.values() if r["live"]), key=lambda x: (x["date"] or "", x["id"]), reverse=True)
+        albums = [r for r in self.reviews.values() if not r["live"]]
+        for r in self.live:
+            r["label_ent"] = r["type_ent"] = None
+        types = collections.Counter(r["type"] for r in albums if r["type"])
         self.types = {t: {"id": i + 1, "name": t, "reviews": []} for i, (t, _) in enumerate(types.most_common())}
-        for r in sorted(self.reviews.values(), key=lambda x: (x["date"] or "", x["id"]), reverse=True):
+        for r in sorted(albums, key=lambda x: (x["date"] or "", x["id"]), reverse=True):
             if r["label"] and r["label"]["name"].strip():
                 nm = title_case(r["label"]["name"].strip())
                 lab = self.labels.setdefault(norm(nm), {"id": r["label"]["id"], "name": nm, "reviews": []})
@@ -273,7 +284,7 @@ class Site:
                 r["type_ent"]["reviews"].append(r)
             if r.get("year") and r["year"] >= 1920:
                 self.by_release[r["year"]].append(r)
-        for r in sorted(self.reviews.values(), key=lambda x: (x["date"] or "", x["id"]), reverse=True):
+        for r in sorted(albums, key=lambda x: (x["date"] or "", x["id"]), reverse=True):
             self.by_genre[r["gslug"]].append(r)
             self.by_year[(r["date"] or "0000")[:4]].append(r)
 
@@ -315,7 +326,7 @@ def main():
     if os.path.exists(wpath):
         with open(wpath, encoding="utf-8") as f:
             profiles = {w["id"]: w for w in json.load(f)}
-    site = Site(reviews, comments=not args.no_comments, covers=covers)
+    site = Site(reviews, comments=not args.no_comments, covers=covers, live=set(overrides.get("live", [])))
     for w in site.writers.values():
         w["profile"] = profiles.get(w["id"])
     out = args.out
@@ -346,19 +357,19 @@ def main():
     years = sorted(y for y in site.by_year if y != "0000")
     peak = max((len(site.by_year[y]) for y in years), default=1)
 
-    daily = daily_order(list(site.reviews.values()))
+    daily = daily_order([r for r in site.reviews.values() if not r["live"]])
     with open(os.path.join(out, "daily.json"), "w", encoding="utf-8") as f:
         json.dump({"epoch": DAILY_EPOCH.isoformat(), "tz": "Asia/Jerusalem", "ids": daily}, f, separators=(",", ":"))
     today = israel_today()
     featured = site.reviews[daily[(today - DAILY_EPOCH).days % len(daily)]]
-    home_ctx = dict(featured=featured, today=today.isoformat(), initial=allr[:24])
+    home_ctx = dict(featured=featured, today=today.isoformat(), initial=[r for r in allr if not r["live"]][:24], n_live=len(site.live))
     env_home = env.get_template("home.html")
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
         f.write(env_home.render(root="", fragment=args.fragment_home, **home_ctx))
     n_pages += 1
 
     for r in site.reviews.values():
-        more_artist = [x for x in r["artist"]["reviews"] if x["id"] != r["id"]][:4]
+        more_artist = [] if r["live"] else [x for x in r["artist"]["reviews"] if x["id"] != r["id"]][:4]
         more_writer = [x for x in r["writer_ent"]["reviews"] if x["id"] != r["id"]][:4]
         render("review.html", f"reviews/{r['id']}.html", "../", r=r, more_artist=more_artist, more_writer=more_writer)
 
@@ -389,12 +400,14 @@ def main():
     for y, items in site.by_release.items():
         render("list.html", f"released/{y}.html", "../", heading=f"אלבומים שיצאו ב-{y}", kind="שנת הוצאה", items=items, gslug=None,
                crumb=("שנים", "years.html", "years"))
+    render("list.html", "shows.html", "", heading="הופעות", kind="הופעות", items=site.live, gslug=None,
+           crumb=("כל הביקורות", "index.html", "home"), lede="ביקורות על הופעות ופסטיבלים")
     render("search.html", "search.html", "")
     render("about.html", "about.html", "")
 
     records = [[r["id"], r["artist"]["name"], r["album"] or "", r["editorial"] or "", r["writer_ent"]["name"], r["gslug"],
                 int((r["date"] or "0")[:4]), r.get("rating"),
-                r["year"] if r.get("year") and r["year"] >= 1920 else 0, 1 if r.get("has_cover") else 0, r["date"] or "", r["art"], r["glabel"]] for r in allr]
+                r["year"] if r.get("year") and r["year"] >= 1920 else 0, 1 if r.get("has_cover") else 0, r["date"] or "", r["art"], r["glabel"], 1 if r["live"] else 0] for r in allr]
     with open(os.path.join(out, "search.json"), "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, separators=(",", ":"))
     write_seo(out, n_pages)

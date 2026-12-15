@@ -1,4 +1,4 @@
-{% macro work(r) -%}<span class="work" dir="{{ r.artist.name | dirof }}"><bdi>{{ r.artist.name }}</bdi>{% if r.album %} &ndash; <bdi>{{ r.album }}</bdi>{% endif %}</span>{%- endmacro %}
+{% macro work(r) -%}{% if r.live %}<span class="work" dir="rtl"><bdi>{{ r.heading }}</bdi></span>{% else %}<span class="work" dir="{{ r.artist.name | dirof }}"><bdi>{{ r.artist.name }}</bdi>{% if r.album %} &ndash; <bdi>{{ r.album }}</bdi>{% endif %}</span>{% endif %}{%- endmacro %}
 
 {% macro sleeve(r, size='', big=False) -%}
 <span class="sleeve art-{{ r.art_v }}{{ ' ' ~ size if size }}" style="{{ r.art_style }}" aria-hidden="true">{% if r.has_cover %}<img src="{{ root }}covers/{{ r.id }}-{{ 1000 if big else 400 }}.jpg" alt="" loading="lazy" onerror="this.remove()">{% endif %}</span>

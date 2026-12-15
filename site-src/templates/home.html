@@ -36,6 +36,7 @@
       <button type="button" class="sortbtn" data-sort="review" aria-pressed="true" data-dir="desc">שנת הביקורת</button>
     </div>
     <p class="sortnote" id="sortnote" aria-live="polite">הביקורות החדשות ראשונות</p>
+    {% if n_live %}<p class="shows-link">ביקורות על הופעות ופסטיבלים נמצאות בעמוד <a href="{{ root }}shows.html">הופעות</a> ({{ n_live }}).</p>{% endif %}
     <div class="tiles" id="browse-list">
       {% for x in initial %}{{ tile(x, root) }}{% endfor %}
     </div>

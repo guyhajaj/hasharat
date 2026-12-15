@@ -18,6 +18,10 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 - Home: sort by rating / release year / review year with up/down arrows; "Review of the Day" changes at Israel midnight (`daily.json`).
 - Linked genre, type, label, release year and review year on each review; label, type and release-year listing pages. Source data has only one genre per review and no free-form tags.
 - Comments shown with commenter nicknames; a nickname matching a writer links to the writer page. Writer profiles shown on writer pages.
+- Site name "השרת העיוור" with "גרסת הארכיון" (no English); record favicon (`site-src/static/favicon.*`); top menu: אמנים, כותבים, אודות, חיפוש (genres, labels, years pages still exist, linked from reviews); About page text written by the owner; writers page A–Z like the artists page; `robots.txt` (indexing allowed) and `sitemap.xml` written by the build.
+- `data/overrides.json` holds hand corrections applied by `scripts/build.py` (reviews.json untouched): `exclude` (review 0, a broken duplicate of 6667) and `live` (19 live-show reviews: no artist/album/cover, heading is the show title, listed on `shows.html` linked from the home page, kept out of the album wall, artist indexes, genre/year/label lists and review of the day; still on writer pages and in search). To add a live review, add its id to `live`.
+- Covers chosen by hand are recorded in `archive/covers-hires.json` with `"how": "manual"` (e.g. 13526, Secret Love).
+- Stale pages left on the server (deploy never deletes): `reviews/0.html`, `artists/0.html`. The owner may delete them by SFTP.
 - Archive download (Actions): reviews 2,290/2,290, letters 48/49, writers 374/498.
 
 ## Live site and deployment (READ THIS BEFORE CHANGING THE SITE)
@@ -31,8 +35,7 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 - Old-site paths are not redirected. `deploy/htaccess` sets UTF-8 and caching only.
 
 ## Open site questions (not decided)
-- Search-engine indexing: whether to let Google index the archive, including the comments (writers and commenters did not consent to a new public archive). No `robots.txt`, sitemap or social-sharing tags exist yet. Ask the owner before adding SEO.
-- About page text (`site-src/templates/about.html` exists), a site description, a takedown-contact note for writers and commenters.
+- Search-engine indexing: DECIDED, allowed (robots.txt + sitemap). Not yet submitted to Google Search Console; no social-sharing tags yet.
 - Ideas the owner has raised: a website description, SEO, an about page.
 
 ## Running / in progress

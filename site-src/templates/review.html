@@ -15,16 +15,16 @@
   {% endfor %}
 </ol>
 {% endmacro %}
-{% set title = r.heading ~ " | " ~ r.artist.name ~ " | השרת העיוור" %}
+{% set title = r.heading ~ (" | הופעות" if r.live else " | " ~ r.artist.name) ~ " | השרת העיוור" %}
 {% set desc = "ביקורת על " ~ (r.album or r.artist.name) ~ " מאת " ~ r.writer_ent.name %}
 {% block content %}
 <section class="rv-hero">
   <div class="wrap">
-    <p class="rv-back"><a href="{{ root }}index.html">כל הביקורות</a><span class="rv-genre"><i class="gdot g-{{ r.gslug }}"></i><a href="{{ root }}genres/{{ r.gslug }}.html">{{ r.glabel }}</a></span></p>
+    <p class="rv-back"><a href="{{ root }}index.html">כל הביקורות</a><span class="rv-genre"><i class="gdot g-{{ r.gslug }}"></i><a href="{{ root }}{{ 'shows.html' if r.live else 'genres/' ~ r.gslug ~ '.html' }}">{{ 'הופעות' if r.live else r.glabel }}</a></span></p>
     <div class="rv-top">
       <div class="rv-cover">{{ sleeve(r, big=True) }}</div>
       <div>
-        <h1 class="rv-title" dir="rtl"><span class="work" dir="{{ r.artist.name | dirof }}"><a href="{{ root }}artists/{{ r.artist.id }}.html"><bdi>{{ r.artist.name }}</bdi></a>{% if r.album %} &ndash; <bdi>{{ r.album }}</bdi>{% endif %}</span></h1>
+        <h1 class="rv-title" dir="rtl">{% if r.live %}<span class="work" dir="rtl"><bdi>{{ r.heading }}</bdi></span>{% else %}<span class="work" dir="{{ r.artist.name | dirof }}"><a href="{{ root }}artists/{{ r.artist.id }}.html"><bdi>{{ r.artist.name }}</bdi></a>{% if r.album %} &ndash; <bdi>{{ r.album }}</bdi>{% endif %}</span>{% endif %}</h1>
         <p class="rv-by">מאת <a href="{{ root }}writers/{{ r.writer_ent.id }}.html"><bdi>{{ r.writer_ent.name }}</bdi></a>{% if r.date %}, {{ r.date | hdate }}{% endif %}</p>
         <div class="rv-meta">
           {% if r.rating %}
@@ -35,11 +35,16 @@
           {% endif %}
           {% if r.readers %}<p class="readers">דירוג הגולשים: {{ '%g' % r.readers.rating }} ({{ r.readers.votes }} מדרגים)</p>{% endif %}
           <dl class="facts">
+            {% if r.live %}
+            <dt>סוג</dt><dd><a href="{{ root }}shows.html">ביקורת הופעה</a></dd>
+            {% if r.date %}<dt>שנת הביקורת</dt><dd>{{ r.date[:4] }}</dd>{% endif %}
+            {% else %}
             <dt>ז'אנר</dt><dd><a href="{{ root }}genres/{{ r.gslug }}.html">{{ r.glabel }}</a></dd>
             {% if r.type_ent %}<dt>סוג</dt><dd><a href="{{ root }}types/{{ r.type_ent.id }}.html">{{ r.type }}</a></dd>{% endif %}
             {% if r.label_ent %}<dt>לייבל</dt><dd><a href="{{ root }}labels/{{ r.label_ent.id }}.html"><bdi>{{ r.label_ent.name }}</bdi></a></dd>{% endif %}
             {% if r.year and r.year >= 1920 %}<dt>שנת הוצאה</dt><dd><a href="{{ root }}released/{{ r.year }}.html">{{ r.year }}</a></dd>{% endif %}
             {% if r.date %}<dt>שנת הביקורת</dt><dd><a href="{{ root }}years/{{ r.date[:4] }}.html">{{ r.date[:4] }}</a></dd>{% endif %}
+            {% endif %}
           </dl>
         </div>
       </div>
