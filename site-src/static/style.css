@@ -239,3 +239,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .profile p { margin: 0; }
 .profile-home { margin-top: 10px !important; color: var(--muted); overflow-wrap: anywhere; }
 .profile a { color: var(--accent); }
+
+/* live-show reviews */
+.gdot.g-live { background: #E8604F; }
+.shows-link { color: var(--muted); margin: .25rem 0 1rem; }
+.shows-link a { color: var(--accent); }

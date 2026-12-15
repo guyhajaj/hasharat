@@ -16,14 +16,14 @@
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  // records: [id, artist, album, editorial title, writer, genre, review year, rating, release year, has-cover (0/1), date]
+  // records: [id, artist (show title for live reviews), album, editorial title, writer, genre, review year, rating, release year, has-cover (0/1), date, art, genre label, live (0/1)]
   function hdate(iso) {
     if (!iso) return "";
     var d = new Date(iso + "T12:00:00Z");
     try { return d.toLocaleDateString("he-IL", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); } catch (_) { return iso; }
   }
   function dirOf(s) { var m = /[A-Za-z\u0590-\u05ff]/.exec(s || ""); return m && m[0] <= "z" ? "ltr" : "rtl"; }
-  function work(r) { return '<span class="work" dir="' + dirOf(r[1]) + '"><bdi>' + esc(r[1]) + "</bdi>" + (r[2] ? " \u2013 <bdi>" + esc(r[2]) + "</bdi>" : "") + "</span>"; }
+  function work(r) { return '<span class="work" dir="' + (r[13] ? "rtl" : dirOf(r[1])) + '"><bdi>' + esc(r[1]) + "</bdi>" + (r[2] ? " \u2013 <bdi>" + esc(r[2]) + "</bdi>" : "") + "</span>"; }
   function sleeve(r, small, big) {
     var a = (r[11] || "0,200,30,50,40").split(",");
     return '<span class="sleeve art-' + a[0] + (small ? " sm" : "") + '" style="--h1:' + a[1] + ";--h2:" + a[2] + ";--x:" + a[3] + ";--y:" + a[4] + '" aria-hidden="true">' +
@@ -150,7 +150,7 @@
       };
       var apply = function () {
         var k = KEYS[state.key], sign = state.dir === "desc" ? -1 : 1;
-        sorted = records.slice().sort(function (a, b) {
+        sorted = records.filter(function (r) { return !r[13]; }).sort(function (a, b) {
           var x = a[k.f], y = b[k.f], mx = !x, my = !y;           // empty values always go last
           if (mx !== my) return mx ? 1 : -1;
           if (x !== y) return x < y ? -sign : sign;
