@@ -1043,11 +1043,11 @@
   "source": "https://coverartarchive.org/release-group/5f7de2f2-bc5c-3b44-b360-d93eb0bff093/front-1200"
  },
  "13526": {
-  "how": "auto",
-  "mbid": "afb2ce7d-9aff-3c4a-b97c-ad969d24bcd8",
-  "sha1": "7e39db493bb2c73893d8840b1fecdb6611282b87",
+  "mbid": null,
+  "how": "manual",
+  "source": "manual",
   "size": 1200,
-  "source": "https://coverartarchive.org/release-group/afb2ce7d-9aff-3c4a-b97c-ad969d24bcd8/front-1200"
+  "sha1": "3e12e5c0e205dfa1c6d554c71f98c1ff747733ab"
  },
  "13530": {
   "how": "auto",

@@ -1,20 +1,30 @@
 {% extends "base.html" %}
-{% set title = "כותבים | השרת" %}
+{% set title = "כותבים | השרת העיוור" %}
 {% set desc = "כל הכותבים באתר" %}
 {% set current = "writers" %}
 {% block content %}
 <div class="wrap page-head">
   <h1 class="h1">כותבים</h1>
-  <p class="lede">{{ writers | length | format_num }} כותבים, מהפעיל ביותר לפחות פעיל.</p>
+  <p class="lede">{{ groups | map('last') | map('length') | sum | format_num }} כותבים לפי האות הראשונה של שמם.</p>
   <label class="sr" for="filter">סינון לפי שם</label>
-  <input id="filter" class="filter" type="search" placeholder="סינון לפי שם" data-filter="#w-list" autocomplete="off">
+  <input id="filter" class="filter" type="search" placeholder="סינון לפי שם" data-filter="#az-list" autocomplete="off">
+  {% set latin = "ABCDEFGHIJKLMNOPQRSTUVWXYZ" %}
+  <nav class="az" aria-label="קפיצה לאות">
+    <span class="az-group" dir="ltr">{% for letter, items in groups %}{% if letter in latin %}<a href="#L-{{ loop.index }}">{{ letter }}</a>{% endif %}{% endfor %}</span>
+    <span class="az-group" dir="rtl">{% for letter, items in groups %}{% if letter not in latin %}<a href="#L-{{ loop.index }}">{{ letter }}</a>{% endif %}{% endfor %}</span>
+  </nav>
 </div>
-<div class="wrap" id="w-list">
-  <ul class="names wide" data-group>
-    {% for w in writers %}
-    <li data-item="{{ w.name | lower }}"><a href="{{ root }}writers/{{ w.id }}.html" dir="auto">{{ w.name }}</a> <span class="muted n">{{ w.reviews | length | reviews_word }}</span></li>
-    {% endfor %}
-  </ul>
+<div class="wrap" id="az-list">
+  {% for letter, items in groups %}
+  <section class="az-sec" id="L-{{ loop.index }}" data-group>
+    <h2 class="az-h" aria-label="{{ letter }}">{{ letter }}</h2>
+    <ul class="names">
+      {% for a in items %}
+      <li data-item="{{ a.name | lower }}"><a href="{{ root }}writers/{{ a.id }}.html" dir="auto">{{ a.name }}</a> <span class="muted n">{{ a.reviews | length }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
   <p class="empty" hidden data-empty>לא נמצא כותב בשם הזה.</p>
 </div>
 {% endblock %}
