@@ -15,7 +15,7 @@
   {% endfor %}
 </ol>
 {% endmacro %}
-{% set title = r.heading ~ " | " ~ r.artist.name ~ " | השרת" %}
+{% set title = r.heading ~ " | " ~ r.artist.name ~ " | השרת העיוור" %}
 {% set desc = "ביקורת על " ~ (r.album or r.artist.name) ~ " מאת " ~ r.writer_ent.name %}
 {% block content %}
 <section class="rv-hero">

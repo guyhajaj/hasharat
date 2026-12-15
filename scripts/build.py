@@ -55,6 +55,25 @@ def letter_of(name):
     return "#"
 
 
+def az_groups(ents):
+    """Names grouped by first letter: A-Z, then Hebrew alef to tav, then '#' for the rest."""
+    by_letter = collections.defaultdict(list)
+    for a in ents:
+        by_letter[letter_of(a["name"])].append(a)
+    letters_he = [chr(c) for c in range(ord("א"), ord("ת") + 1) if chr(c) not in "ךםןףץ"]
+    order = [chr(c) for c in range(ord("A"), ord("Z") + 1)] + letters_he + ["#"]
+    return [(l, sorted(by_letter[l], key=lambda a: sort_key(a["name"]))) for l in order if by_letter.get(l)]
+
+
+def load_overrides(path):
+    """Hand corrections kept apart from the extracted data (data/reviews.json stays untouched).
+    "exclude": review ids not to publish (broken duplicates)."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
 def choose_sample(reviews, n):
     """A small slice with busy artist and reviewer pages, so the indexes look like the real thing."""
     rnd = random.Random(7)
@@ -283,7 +302,10 @@ def main():
     args = ap.parse_args()
 
     with open(args.data, encoding="utf-8") as f:
-        reviews = [r for r in json.load(f) if r["body"] and r["artists"]]
+        reviews = json.load(f)
+    overrides = load_overrides(os.path.join(ROOT, "data", "overrides.json"))
+    skip = set(overrides.get("exclude", []))
+    reviews = [r for r in reviews if r["body"] and r["artists"] and r["id"] not in skip]
     if args.sample:
         reviews = choose_sample(reviews, args.sample)
 
@@ -323,7 +345,6 @@ def main():
     top = sorted((r for r in allr if r.get("rating")), key=lambda r: (-r["rating"], -r["ncomments"], r["id"]))[:18]
     years = sorted(y for y in site.by_year if y != "0000")
     peak = max((len(site.by_year[y]) for y in years), default=1)
-    writers_sorted = sorted(site.writers.values(), key=lambda w: (-len(w["reviews"]), norm(w["name"])))
 
     daily = daily_order(list(site.reviews.values()))
     with open(os.path.join(out, "daily.json"), "w", encoding="utf-8") as f:
@@ -341,17 +362,11 @@ def main():
         more_writer = [x for x in r["writer_ent"]["reviews"] if x["id"] != r["id"]][:4]
         render("review.html", f"reviews/{r['id']}.html", "../", r=r, more_artist=more_artist, more_writer=more_writer)
 
-    by_letter = collections.defaultdict(list)
-    for a in site.artists.values():
-        by_letter[letter_of(a["name"])].append(a)
-    letters_he = [chr(c) for c in range(ord("א"), ord("ת") + 1) if chr(c) not in "ךםןףץ"]
-    order = [chr(c) for c in range(ord("A"), ord("Z") + 1)] + letters_he + ["#"]
-    groups = [(l, sorted(by_letter[l], key=lambda a: sort_key(a["name"]))) for l in order if by_letter.get(l)]
-    render("artists.html", "artists.html", "", groups=groups)
+    render("artists.html", "artists.html", "", groups=az_groups(site.artists.values()))
     for a in site.artists.values():
         render("artist.html", f"artists/{a['id']}.html", "../", a=a)
 
-    render("writers.html", "writers.html", "", writers=writers_sorted)
+    render("writers.html", "writers.html", "", groups=az_groups(site.writers.values()))
     for w in site.writers.values():
         yrs = sorted((r["date"] or "")[:4] for r in w["reviews"] if r["date"])
         render("writer.html", f"writers/{w['id']}.html", "../", w=w, span=(yrs[0], yrs[-1]) if yrs else None)
@@ -382,7 +397,30 @@ def main():
                 r["year"] if r.get("year") and r["year"] >= 1920 else 0, 1 if r.get("has_cover") else 0, r["date"] or "", r["art"], r["glabel"]] for r in allr]
     with open(os.path.join(out, "search.json"), "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, separators=(",", ":"))
+    write_seo(out, n_pages)
     print(f"{len(site.reviews)} reviews, {len(site.artists)} artists, {len(site.writers)} writers, {n_pages} pages -> {out}/")
+
+
+SITE_URL = "https://hasharat.haoneg.com/"
+
+
+def write_seo(out, _n):
+    """robots.txt (everything may be indexed) and sitemap.xml listing every page in the build."""
+    urls = []
+    for dirpath, _, files in os.walk(out):
+        for fn in sorted(files):
+            if fn.endswith(".html"):
+                rel = os.path.relpath(os.path.join(dirpath, fn), out).replace(os.sep, "/")
+                urls.append(SITE_URL + ("" if rel == "index.html" else rel))
+    urls.sort(key=lambda u: (u.count("/"), u))
+    with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        for u in urls:
+            f.write(f"<url><loc>{u}</loc></url>\n")
+        f.write("</urlset>\n")
+    with open(os.path.join(out, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
+    shutil.copy(os.path.join(out, "assets", "favicon.ico"), os.path.join(out, "favicon.ico"))
 
 
 def find_covers(reviews, archive):

@@ -6,15 +6,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="{{ root }}assets/style.css">
+<link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ root }}favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ root }}assets/apple-touch-icon.png">
 {% endmacro %}
 
 {% macro chrome_top(current='') %}
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="{{ root }}index.html"><span class="brand-he">השרת</span><span class="brand-en" dir="ltr">The Blind Janitor</span></a>
+    <a class="brand" href="{{ root }}index.html"><span class="brand-he">השרת העיוור</span><span class="brand-en">גרסת הארכיון</span></a>
     <nav class="nav" aria-label="ניווט ראשי">
-      {% for href, label, key in [('artists.html','אמנים','artists'),('writers.html','כותבים','writers'),('genres.html',"ז'אנרים",'genres'),('labels.html','לייבלים','labels'),('years.html','שנים','years'),('search.html','חיפוש','search')] %}
+      {% for href, label, key in [('artists.html','אמנים','artists'),('writers.html','כותבים','writers'),('about.html','אודות','about'),('search.html','חיפוש','search')] %}
       <a href="{{ root }}{{ href }}"{% if current == key %} aria-current="page"{% endif %}>{{ label }}</a>
       {% endfor %}
       <button type="button" class="linkish" data-random>ביקורת אקראית</button>
@@ -26,8 +29,8 @@
 {% macro chrome_bottom() %}
 <footer class="foot">
   <div class="wrap">
-    <p>ארכיון לקריאה בלבד של אתר השרת (hasharat.co.il), ביקורות מוזיקה בעברית, 2001–2011. הטקסטים והתמונות נבנו מחדש מהעתקים שנשמרו בארכיון האינטרנט.</p>
-    <p><a href="{{ root }}about.html">על הארכיון</a></p>
+    <p>ארכיון לקריאה בלבד של אתר השרת העיוור (hasharat.co.il), ביקורות מוזיקה בעברית, 2001–2011. הטקסטים והתמונות נבנו מחדש מהעתקים שנשמרו בארכיון האינטרנט.</p>
+    <p><a href="{{ root }}about.html">אודות</a></p>
   </div>
 </footer>
 <script src="{{ root }}assets/app.js" charset="utf-8" defer></script>
