@@ -27,7 +27,7 @@
   function sleeve(r, small, big) {
     var a = (r[11] || "0,200,30,50,40").split(",");
     return '<span class="sleeve art-' + a[0] + (small ? " sm" : "") + '" style="--h1:' + a[1] + ";--h2:" + a[2] + ";--x:" + a[3] + ";--y:" + a[4] + '" aria-hidden="true">' +
-      (r[9] ? '<img src="' + root + "covers/" + r[0] + (big ? "-1000" : "-400") + '.jpg" alt="" loading="lazy" onerror="this.remove()">' : "") + "</span>";
+      (r[9] ? '<img src="' + root + "covers/" + r[0] + (big ? "-1000" : "-400") + '.jpg" alt="" loading="lazy" onerror="this.remove()">' : '<span class="nocover">\u05d0\u05d9\u05df \u05ea\u05de\u05d5\u05e0\u05ea \u05e2\u05d8\u05d9\u05e4\u05d4</span>') + "</span>";
   }
   function tileHtml(r) {
     var href = root + "reviews/" + r[0] + ".html";

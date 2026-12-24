@@ -49,6 +49,10 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 /* placeholder sleeves: ten gradient families, tuned by four numbers per review */
 .sleeve { display: block; position: relative; aspect-ratio: 1 / 1; border-radius: 4px; overflow: hidden; background: #2a2550; box-shadow: 0 22px 30px -16px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.07); transition: transform .2s ease; }
 .sleeve img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.sleeve { container-type: inline-size; }
+/* no cover found: dark band across the middle of the placeholder art; in small rows only the band shows */
+.sleeve .nocover { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); background: rgba(10,8,18,.66); color: #fff; text-align: center; font-weight: 500; font-size: clamp(9px, 9.5cqw, 26px); line-height: 1.25; padding: .55em .3em; direction: rtl; }
+.sleeve.sm .nocover { font-size: 0; padding: .55rem 0; }
 .sleeve.sm { border-radius: 3px; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
 .art-0 { background: radial-gradient(circle at calc(var(--x) * 1%) calc(var(--y) * 1%), hsl(var(--h2) 85% 68%) 0 16%, transparent 17%), linear-gradient(170deg, hsl(var(--h1) 50% 36%), hsl(var(--h1) 55% 13%)); }
 .art-1 { background: conic-gradient(from calc(var(--x) * 3deg) at 50% 58%, hsl(var(--h1) 45% 12%), hsl(var(--h2) 40% 52%), hsl(var(--h1) 45% 12%)); }
