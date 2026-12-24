@@ -19,7 +19,7 @@ BIO = re.compile(r'<td class="boldblue">(.*?)</td>', re.S)
 
 def fetch(url):
     """Bytes, None if this capture is not there; raises dl.NetworkTrouble if the archive cannot be reached."""
-    for attempt in range(3):
+    for attempt in range(6):   # the archive refuses connections for a while when asked too often
         p = subprocess.run(["curl", "-sL", "--compressed", "--globoff", "--max-time", "40", "-A", "hasharat-archive-rebuild",
                             "-w", "\n%{http_code}", url], capture_output=True)
         body, _, code = p.stdout.rpartition(b"\n")
@@ -28,8 +28,8 @@ def fetch(url):
             return body
         if 400 <= status < 500 and status != 429:
             return None
-        if attempt < 2:
-            time.sleep(30 if status == 429 else 5)
+        if attempt < 5:
+            time.sleep(20 * (attempt + 1))
     raise dl.NetworkTrouble(url)
 
 
@@ -52,18 +52,24 @@ def captures(rows):
     return out
 
 
-def search(rows):
+def search(rows, cache):
     caps, got = captures(rows), {}
 
     def has(i):
         if i not in got:
-            body = fetch(dl.raw_url(caps[i]))
-            time.sleep(0.7)
+            path = os.path.join(cache, caps[i]["digest"] + ".html")
+            if os.path.exists(path):
+                with open(path, "rb") as f:
+                    body = f.read()
+            else:
+                body = fetch(dl.raw_url(caps[i])) or b""
+                dl.write(path, body)
+                time.sleep(2)
             got[i] = (bio_of(body), body)
         return bool(got[i][0])
 
     n = len(caps)
-    spread = sorted({0, n // 5, 2 * n // 5, 3 * n // 5, 4 * n // 5, n - 1} & set(range(n)))
+    spread = sorted({0, n // 4, n // 2, 3 * n // 4} & set(range(n)))   # the newest copy is known to have no bio
     for i in spread:
         has(i)
     with_bio = [i for i in got if got[i][0]]
@@ -106,7 +112,7 @@ def main():
         if stop and time.time() > stop:
             break
         try:
-            info, body = search(pages.get(("writers", str(wid)), []))
+            info, body = search(pages.get(("writers", str(wid)), []), os.path.join(a.folder, "cache"))
             down = 0
         except dl.NetworkTrouble as e:
             print("network trouble:", e, flush=True)
