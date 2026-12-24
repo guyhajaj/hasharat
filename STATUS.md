@@ -21,12 +21,12 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 - Site name "השרת העיוור" with "גרסת הארכיון" (no English); record favicon (`site-src/static/favicon.*`); top menu: אמנים, כותבים, אודות, חיפוש (genres, labels, years pages still exist, linked from reviews); About page text written by the owner; writers page A–Z like the artists page; `robots.txt` (indexing allowed) and `sitemap.xml` written by the build.
 - `data/overrides.json` holds hand corrections applied by `scripts/build.py` (reviews.json untouched): `exclude` (review 0, a broken duplicate of 6667) and `live` (19 live-show reviews: no artist/album/cover, heading is the show title, listed on `shows.html` linked from the home page, kept out of the album wall, artist indexes, genre/year/label lists and review of the day; still on writer pages and in search). To add a live review, add its id to `live`.
 - Covers chosen by hand are recorded in `archive/covers-hires.json` with `"how": "manual"` (e.g. 13526, Secret Love).
-- Stale pages left on the server (deploy never deletes): `reviews/0.html`, `artists/0.html`. The owner may delete them by SFTP.
+- Stale pages `reviews/0.html` and `artists/0.html`: deleted from the server by the owner (2026-12-24).
 - Archive download (Actions): reviews 2,290/2,290, letters 48/49, writers 374/498.
 
 ## Live site and deployment (READ THIS BEFORE CHANGING THE SITE)
 - The site is LIVE and open to everyone at https://hasharat.haoneg.com (a DreamHost subdomain; https works). It is a static site: plain HTML + JSON, no server code.
-- How a change goes live: edit `site-src/` (templates, CSS, JS), `scripts/build.py` or `data/`, open a pull request, merge it (the owner has allowed Claude to merge PRs in this repo itself). A push to `main` that touches `data/**`, `scripts/build.py`, `site-src/**`, `deploy/**`, `archive/covers-hires.json` or the workflow starts `.github/workflows/deploy.yml`. It builds the site (`python3 scripts/build.py --out .out`, Python 3.12 + jinja2), copies `deploy/htaccess` to `.htaccess`, and uploads by SFTP with `lftp` into the server folder `hasharat.haoneg.com`. It takes a few minutes; the Actions tab shows a green tick when done. Changes to other files (for example this file, `tools/`) do NOT trigger a deploy. `workflow_dispatch` lets the owner run it by hand from the Actions tab.
+- How a change goes live: edit `site-src/` (templates, CSS, JS), `scripts/build*.py` or `data/`, open a pull request, merge it (the owner has allowed Claude to merge PRs in this repo itself). A push to `main` that touches `data/**`, `scripts/build.py`, `site-src/**`, `deploy/**`, `archive/covers-hires.json` or the workflow starts `.github/workflows/deploy.yml`. It builds the site (`python3 scripts/build.py --out .out`, Python 3.12 + jinja2), copies `deploy/htaccess` to `.htaccess`, and uploads by SFTP with `lftp` into the server folder `hasharat.haoneg.com`. It takes a few minutes; the Actions tab shows a green tick when done. Changes to other files (for example this file, `tools/`) do NOT trigger a deploy. `workflow_dispatch` lets the owner run it by hand from the Actions tab.
 - Deploy never deletes anything on the server (`mirror -R --only-newer`, `covers/` excluded), so a page removed from the build stays on the server until the owner deletes it by SFTP. Mention this when removing or renaming pages.
 - Secrets (repo Settings > Secrets): `SFTP_HOST`, `SFTP_USER`, `SFTP_PASSWORD`, a limited SFTP login. Never ask for credentials in chat.
 - Covers: all uploaded by the owner by hand with an SFTP app into `covers/` on the server (upload FINISHED). They are not in git and the deploy never touches that folder. 1,879 of 2,283 reviews have a cover; the rest show the placeholder art. New or replaced covers: the owner uploads the files again by hand.
@@ -35,7 +35,7 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 - Old-site paths are not redirected. `deploy/htaccess` sets UTF-8 and caching only.
 
 ## Open site questions (not decided)
-- Search-engine indexing: DECIDED, allowed (robots.txt + sitemap). Not yet submitted to Google Search Console; no social-sharing tags yet.
+- Search-engine indexing: DECIDED, allowed (robots.txt + sitemap). Sitemap submitted to Google Search Console (2026-12-24); no social-sharing tags yet.
 - Ideas the owner has raised: a website description, SEO, an about page.
 
 ## Running / in progress
@@ -45,9 +45,10 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 ## Pending
 1. Covers: DONE and live (checked 2026-12-23: all 2,226 published reviews with a cover have all three sizes on the server, including the 354 manual ones). Optional: 37 album reviews still have no cover. Still to upload: the hand-picked Secret Love cover (13526); the server has the old files.
 2. Writer pages and photos: DONE (see the end of this file).
-3. Later downloads: articles, lists, live, magazine, forum.
-4. Site polish: submit the sitemap to Google Search Console; optional social-sharing tags and redirects from old URLs; optional deletion of stale `reviews/0.html` and `artists/0.html` on the server.
-5. Optional: full-text search; more writer bios.
+3. Later downloads: single articles, forum (magazine, specials and guides are done and live).
+4. Optional: social-sharing tags. Redirects from old URLs: decided against.
+5. Full-text search: DONE (see the end of this file).
+6. NEXT: writer bios. For the 64 writers with 5+ reviews and no bio, look for older Wayback captures (download on the owner's Mac); every other writer without a bio gets a factual line: review count, years, main genres.
 
 ## Data notes
 11 artist names merged; 14 reviews without an artist; review 2077 excluded (no body); 948 reviews without a critic rating; 40 without a genre.
@@ -72,3 +73,9 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 - Owner feedback round 1 done (2026-12-24): jump buttons, byline pictures/links, original colors and sizes, RTL blurbs, audio links to Wayback copies (`tools/check_audio.py` -> `data/mag-audio.json`; missing ones get a note). No explanations for specials found in the old pages or news archive (`tools/search_news.py`).
 - עשרה שצריך guides: (46 guides, 460 albums, third button on the כתבות page, `guides/<id>.html`). Source pages `10uneed_M.php`, order and logos from `all10uneed.php` (its intro is not used). 67 album thumbnails and some logos are not in the archive.
 Single articles still wait.
+
+## Full-text search (built 2026-12-24)
+- `scripts/build_search.py` (called by build.py) writes `search/manifest.json` (magazine/specials/guides records + first word of every piece) and `search/p000.json`... (about 143 pieces, ~95 KB each, 13 MB in all, made at build time, not in git). The browser loads only the one or two pieces that hold the searched words. Covers reviews, magazine, specials and guides; NOT reader comments.
+- All words must match (in names or text). Name matches come first, then text by relevance. Hebrew prefixes (ו ה ב ל מ ש כ) are handled at build time; words of 3+ letters also match as beginnings of longer words. `norm()` in `build_search.py` and in `app.js` must stay identical.
+- The passage under each result is cut from the result's own HTML page, fetched when the row scrolls into view (so there are no extra text files). If the index fails to load, search falls back to names only.
+- `app.js`, `style.css` and the JSON files are requested with `?v=<stamp>` (computed in build.py) because the server lets browsers cache them for days. JSON is gzipped through `deploy/htaccess`.

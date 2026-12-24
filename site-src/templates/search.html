@@ -1,17 +1,19 @@
 {% extends "base.html" %}
 {% set title = "חיפוש | השרת העיוור" %}
-{% set desc = "חיפוש אמן, אלבום או כותב" %}
+{% set desc = "חיפוש בביקורות, במגזין, בספיישלים ובמדריכי עשרה שצריך" %}
 {% set current = "search" %}
 {% block content %}
 <div class="wrap page-head">
   <h1 class="h1">חיפוש</h1>
   <form class="bigsearch" role="search" data-live-search>
-    <label class="sr" for="q">חיפוש אמן, אלבום או כותב</label>
-    <input id="q" name="q" type="search" placeholder="אמן, אלבום, שם הביקורת או כותב" autocomplete="off" autofocus>
+    <label class="sr" for="q">חיפוש בכל האתר</label>
+    <input id="q" name="q" type="search" placeholder="אמן, אלבום, כותב או מילים מהטקסט" autocomplete="off" autofocus>
   </form>
-  <p class="lede" id="search-status" aria-live="polite">מחפש בשמות האמנים, האלבומים, כותרות הביקורות והכותבים. חיפוש בתוך הטקסט המלא עדיין לא זמין.</p>
+  <div class="sortbar kinds" id="search-kinds" role="group" aria-label="סינון התוצאות" hidden></div>
+  <p class="lede" id="search-status" aria-live="polite">מחפש בשמות האמנים, האלבומים והכותבים, ובטקסט המלא של הביקורות, המגזין, הספיישלים ומדריכי עשרה שצריך.</p>
 </div>
 <div class="wrap">
-  <ul class="rows" id="results" data-root="{{ root }}"></ul>
+  <ul class="rows found" id="results"></ul>
+  <p class="more-row"><button type="button" class="more-btn" id="search-more" hidden>תוצאות נוספות</button></p>
 </div>
 {% endblock %}
