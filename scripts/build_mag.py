@@ -1,0 +1,92 @@
+"""The כתבות section: magazine issues and specials, from data/magazine.json (scripts/extract_mag.py)."""
+import json, os, re, shutil
+
+LINK = re.compile(r'<a href="([^"]*)">(.*?)</a>', re.S)
+IMG = re.compile(r'<img src="file:([^"]+)"')
+TOKEN = re.compile(r"(review|artist|writer|magart|issuefile|special|file):(.+)")
+
+
+def build(root_dir, out, site, render):
+    path = os.path.join(root_dir, "data", "magazine.json")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    issues, specials = data["issues"], data["specials"]
+    writers = {i: w["id"] for w in site.writers.values() for i in w["ids"] if i and w["id"]}
+    artists = {r["artists"][0]["id"]: r["artist"]["id"] for r in site.reviews.values() if not r["live"] and r["artists"][0]["id"]}
+    arts = {a["id"] for i in issues for a in i["articles"]}
+    files = {i["file"]: i["n"] for i in issues}
+    special_ids = {s["id"] for s in specials}
+
+    def address(to, root):
+        """Real address for a stored link; None if the target is not part of the site."""
+        m = TOKEN.fullmatch(to)
+        if not m:
+            return to
+        kind, v = m[1], m[2]
+        if kind == "file":
+            return f"{root}mag-files/{v}"
+        v = int(v)
+        if kind == "review" and v in site.reviews:
+            return f"{root}reviews/{v}.html"
+        if kind == "artist" and v in artists:
+            return f"{root}artists/{artists[v]}.html"
+        if kind == "writer" and v in writers:
+            return f"{root}writers/{writers[v]}.html"
+        if kind == "magart" and v in arts:
+            return f"{root}mag/{v}.html"
+        if kind == "issuefile" and v in files:
+            return f"{root}articles.html#issue-{files[v]}"
+        if kind == "special" and v in special_ids:
+            return f"{root}specials/{v}.html"
+        return None
+
+    def resolve(html, root):
+        def one(m):
+            to = address(m[1], root)
+            if to is None:
+                return m[2]
+            rel = ' rel="nofollow noopener"' if to.startswith("http") else ""
+            return f'<a href="{to}"{rel}>{m[2]}</a>'
+        return IMG.sub(lambda m: f'<img src="{root}mag-files/{m[1]}"', LINK.sub(one, html))
+
+    def comment_tree(items):
+        tree = site.tree(items)
+
+        def nicks(level):
+            for c in level:
+                w = site.writers.get(" ".join(c["nick"].lower().split())) if c.get("nick") else None
+                c["writer_ent"] = w if w and w["id"] else None
+                nicks(c["replies"])
+        nicks(tree)
+        return tree
+
+    def src(token):
+        return token[5:] if token else None
+
+    for d in ("mag", "specials"):
+        os.makedirs(os.path.join(out, d), exist_ok=True)
+    shutil.copytree(os.path.join(root_dir, "data", "mag-files"), os.path.join(out, "mag-files"), dirs_exist_ok=True)
+
+    for issue in issues:
+        issue["cover_file"] = src(issue["cover"])
+        for a in issue["articles"]:
+            a["thumb_file"] = src(a["thumb"])
+            a["writer_id"] = writers.get(a["author"]["id"]) if a["author"] else None
+    render("articles.html", "articles.html", "", issues=issues, specials=sorted(specials, key=lambda s: (-year_of(s), -s["id"])))
+    for issue in issues:
+        for n, a in enumerate(issue["articles"]):
+            render("mag_article.html", f"mag/{a['id']}.html", "../", issue=issue, a=a, body=resolve(a["body"], "../"),
+                   prev=issue["articles"][n - 1] if n else None,
+                   next=issue["articles"][n + 1] if n + 1 < len(issue["articles"]) else None,
+                   tree=comment_tree(a["comments"]), ncomments=len(a["comments"]))
+    for s in specials:
+        items = [dict(it, r=site.reviews.get(it["review"])) for it in s["items"]]
+        render("special.html", f"specials/{s['id']}.html", "../", s=s, items=items, intro=resolve(s["intro"], "../"),
+               tree=comment_tree(s["comments"]), ncomments=len(s["comments"]))
+
+
+def year_of(s):
+    m = re.search(r"(20\d\d)$", s["title"])
+    return int(m[1]) if m else 0

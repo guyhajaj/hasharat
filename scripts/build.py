@@ -6,6 +6,7 @@
 """
 import argparse, collections, datetime, json, os, random, re, shutil, unicodedata
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+import build_mag
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -419,6 +420,7 @@ def main():
                crumb=("שנים", "years.html", "years"))
     render("list.html", "shows.html", "", heading="הופעות", kind="הופעות", items=site.live, gslug=None,
            crumb=("כל הביקורות", "index.html", "home"), lede="ביקורות על הופעות ופסטיבלים")
+    build_mag.build(ROOT, out, site, render)
     render("search.html", "search.html", "")
     render("about.html", "about.html", "")
 

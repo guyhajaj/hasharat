@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""Turn the downloaded magazine and special pages (tools/fetch_mag.py) into data/magazine.json,
+and copy the pictures and documents they use into data/mag-files/.
+
+    python3 scripts/extract_mag.py [folder]        # default folder: mag-download
+
+Links are stored as tokens (review:123, artist:5, writer:7, magart:1092, issue:19, special:12,
+file:<name>) that scripts/build.py turns into real addresses.
+"""
+import json, os, re, shutil, sys, urllib.parse
+from bs4 import BeautifulSoup, Comment, NavigableString, Tag
+
+sys.path[:0] = ["scripts", "tools"]
+import extract as ex
+import fetch_mag as fm
+
+SRC = sys.argv[1] if len(sys.argv) > 1 else "mag-download"
+OUT, FILES = "data/magazine.json", "data/mag-files"
+# The other special_N pages are empty placeholders or junk typed in by intruders.
+SPECIALS = [9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 21, 23, 24, 29, 30]
+MONTHS = "ינואר פברואר מרץ אפריל מאי יוני יולי אוגוסט ספטמבר אוקטובר נובמבר דצמבר".split()
+AUDIO = re.compile(r"\.(mp3|wav|wma|wmv|ram|zip|rar|m3u)$", re.I)
+
+status = json.load(open(f"{SRC}/status.json", encoding="utf-8"))
+stored = {}                      # picture/document key -> (path on disk, file name)
+for kind in ("images", "files"):
+    for key, info in status.get(kind, {}).items():
+        rel = info["file"].split("/", 1)[1]
+        stored[key] = (f"{SRC}/{rel}", os.path.basename(rel))
+used = set()
+
+
+def load(key):
+    with open(f"{SRC}/pages/{key}.html", "rb") as f:
+        raw = f.read().decode("cp1255", "replace")
+    soup = BeautifulSoup(raw, "lxml")
+    for x in soup(["embed", "iframe"]):   # video players become plain links
+        m = re.search(r"youtube(?:-nocookie)?\.com/(?:v|embed)/([\w-]{11})", x.get("src", ""))
+        if m:
+            a = soup.new_tag("a", href=f"https://www.youtube.com/watch?v={m[1]}")
+            a.string = "צפייה בסרטון ב-YouTube"
+            outer = x.find_parent("object")
+            (outer or x).insert_before(a)
+    for x in soup(["script", "style", "form", "object", "embed", "iframe", "input", "select", "textarea"]):
+        x.decompose()
+    for x in soup.find_all(string=lambda s: isinstance(s, Comment)):
+        x.extract()
+    return raw, soup, status["pages"][key]["original"]
+
+
+def file_token(url):
+    key = fm.image_key(url)
+    if key not in stored:
+        return None
+    used.add(key)
+    return "file:" + stored[key][1]
+
+
+def link(href, base):
+    """Token or outside address for a link; None = show the words without a link."""
+    href = (href or "").strip()
+    if not href or href.startswith(("#", "javascript:", "mailto:")) or "@" in href.split("?")[0].rsplit("/", 1)[-1]:
+        return None
+    try:
+        url = urllib.parse.urljoin(base, href)
+        u = urllib.parse.urlsplit(url)
+    except ValueError:
+        return None
+    if u.scheme not in ("http", "https"):
+        return None
+    if (u.hostname or "").removeprefix("www.") != "hasharat.co.il":
+        return url.replace('"', "%22")
+    if AUDIO.search(u.path):
+        return None
+    path = re.sub(r"/+", "/", u.path).removeprefix("/demo")
+    q = urllib.parse.parse_qs(u.query)
+    for pattern, token in ((r"/html/article_(\d+)\.php", "review"), (r"/html/mag\d+sec(\d+)\.php", "magart"),
+                           (r"/html/mag_(\d+)\.php", "issuefile"), (r"/html/special_(\d+)\.php", "special")):
+        m = re.fullmatch(pattern, path)
+        if m:
+            return f"{token}:{m[1]}"
+    for page, key, token in (("/html/artist.php", "id", "artist"), ("/html/writer.php", "writerid", "writer")):
+        if path == page and q.get(key, [""])[0].isdigit():
+            return f"{token}:{q[key][0]}"
+    return file_token(url)
+
+
+def esc(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def clean(node, base):
+    """Sanitised HTML of a node's children: text, a few tags, pictures we have, rewritten links."""
+    out = []
+    for c in node.children:
+        if isinstance(c, NavigableString):
+            out.append(esc(str(c)))
+            continue
+        n = c.name.lower()
+        if n == "br":
+            out.append("<br>")
+        elif n == "hr":
+            out.append("<hr>")
+        elif n == "img":
+            try:
+                token = file_token(urllib.parse.urljoin(base, c.get("src", "")))
+            except ValueError:
+                token = None
+            if token:
+                out.append(f'<img src="{token}" alt="" loading="lazy">')
+        elif n == "a":
+            inner, to = clean(c, base), link(c.get("href"), base)
+            out.append(f'<a href="{to}">{inner}</a>' if to and inner.strip() else inner)
+        elif n in ("b", "strong", "i", "em", "u", "strike", "blockquote"):
+            out.append(f"<{n}>{clean(c, base)}</{n}>")
+        elif n in ("table", "tr", "td"):
+            inner = clean(c, base)
+            if re.sub(r"<br>|<hr>|\s", "", inner):
+                out.append(f'<div class="m-{n}">{inner}</div>')
+        elif n in ("p", "div", "center", "li"):
+            inner = clean(c, base)
+            if inner.strip():
+                out.append(f"<div>{inner}</div>")
+        else:
+            out.append(clean(c, base))
+    return "".join(out)
+
+
+def tidy(html):
+    html = re.sub(r"[ \t\r\n\xa0]+", " ", html)
+    html = re.sub(r"(?:<br> ?){3,}", "<br><br>", html)
+    html = re.sub(r"^(?:\s|<br>|<hr>)+|(?:\s|<br>|<hr>)+$", "", html)
+    return ex.redact(html)
+
+
+def text(el):
+    return ex.redact(ex.txt(el)) if el else ""
+
+
+def comments(raw, sec):
+    out = []
+    for a in ex.js_calls(raw):
+        if len(a) >= 7 and isinstance(a[0], int):   # the 5th value is an email address: never published
+            out.append({"id": a[0], "parent": a[1] if a[1] != sec else None, "title": ex.plain(a[2]),
+                        "nick": ex.plain(a[3]), "text": ex.comment_html(a[5]), "date": ex.date_iso(str(a[6]), True)})
+    return out
+
+
+def article(sec, key):
+    raw, soup, base = load(key)
+    head = soup.select_one("span.headline_maroon")
+    cell = head.find_parent("td")
+    a = {"id": sec, "title": text(head)}
+    sub = cell.select_one("span.sub_headline_blue")
+    a["subtitle"] = text(sub)
+    by = cell.select_one("span.bold_medium")
+    stand = by.find_previous("span") if by else None
+    while stand is not None and stand.name == "span" and stand.get("class"):
+        stand = None
+    a["standfirst"] = text(stand)
+    wl = by.select_one("a[href*='writer.php']") if by else None
+    a["author"] = {"id": ex.qs(wl.get("href"), "writerid"), "name": text(wl)} if wl else None
+    if by and not wl:
+        name = re.sub(r"^מאת\s*:?\s*", "", text(by))
+        a["author"] = {"id": None, "name": name} if name else None
+    hrs = sub.find_all_previous("hr", limit=1) + sub.find_all_next("hr", limit=1) if sub else []
+    for el in [head, sub, stand, by] + hrs:
+        if el is not None and cell in el.parents:
+            el.decompose()
+    if a["author"] and not a["author"]["name"]:
+        a["author"] = None
+    a["body"] = tidy(clean(cell, base))
+    a["comments"] = comments(raw, sec)
+    return a
+
+
+def issue(n):
+    raw, soup, base = load(f"mag_{n}")
+    label = text(soup.select_one("span.magazine_num"))
+    m = re.search(r"(\d+)\s*,\s*(\S+)\s+(\d{4})", label)
+    if not m or int(m[1]) == 0:
+        return None
+    it = {"n": int(m[1]), "file": n, "when": f"{m[2]} {m[3]}", "cover": None, "articles": []}
+    num = soup.select_one("span.magazine_num")
+    cover = num.find_previous("img") if num else None
+    if cover:
+        it["cover"] = file_token(urllib.parse.urljoin(base, cover.get("src", "")))
+    seen = {}
+    for a in soup.select("a[href]"):
+        m = re.search(r"mag%dsec(\d+)\.php" % n, a["href"])
+        if not m:
+            continue
+        sec = int(m[1])
+        seen.setdefault(sec, None)
+        img = a.find("img")
+        if img and not seen[sec]:
+            seen[sec] = file_token(urllib.parse.urljoin(base, img.get("src", "")))
+    for k in status["pages"]:        # any article the issue page does not link
+        m = re.fullmatch(r"mag%dsec(\d+)" % n, k)
+        if m:
+            seen.setdefault(int(m[1]), None)
+    for sec, thumb in seen.items():
+        key = f"mag{n}sec{sec}"
+        if key in status["pages"]:
+            it["articles"].append(article(sec, key) | {"thumb": thumb})
+    return it
+
+
+def special(n):
+    raw, soup, base = load(f"special_{n}")
+    head = soup.select_one("div.headline")
+    cell = head.parent
+    s = {"id": n, "title": text(head), "items": []}
+    for table in cell.find_all("table"):
+        note = table.select_one("td.textbold")
+        first = True
+        for a in table.select("a.urlheadline"):
+            m = re.search(r"article_(\d+)\.php", a.get("href", ""))
+            s["items"].append({"review": int(m[1]) if m else None, "heading": text(a),
+                               "note": text(note) if first else ""})
+            first = False
+    for el in cell.find_all("table"):
+        el.decompose()
+    head.decompose()
+    s["intro"] = tidy(clean(cell, base))
+    s["intro"] = re.sub(r"(?:<div>(?:\s|<br>)*</div>|<br>|\s)+$", "", s["intro"])
+    s["comments"] = comments(raw, n)
+    return s
+
+
+def main():
+    issues = [issue(int(k[4:])) for k in status["pages"] if re.fullmatch(r"mag_\d+", k)]
+    issues = sorted((i for i in issues if i), key=lambda i: -i["n"])
+    specials = [special(n) for n in SPECIALS]
+    shutil.rmtree(FILES, ignore_errors=True)
+    os.makedirs(FILES)
+    for key in sorted(used):
+        path, name = stored[key]
+        shutil.copy(path, f"{FILES}/{name}")
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump({"issues": issues, "specials": specials}, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"{len(issues)} issues, {sum(len(i['articles']) for i in issues)} articles, {len(specials)} specials, "
+          f"{sum(len(s['items']) for s in specials)} special items, {len(used)} files")
+
+
+if __name__ == "__main__":
+    main()

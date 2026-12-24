@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_macros.html" import thread, sleeve, work with context %}
+{% set title = s.title ~ " | ספיישל | השרת העיוור" %}
+{% set desc = "ספיישל: " ~ s.title %}
+{% set current = "articles" %}
+{% block content %}
+<div class="wrap page-head">
+  <p class="crumbs"><a href="{{ root }}articles.html">כתבות</a> · <a href="{{ root }}articles.html#specials">ספיישלים</a></p>
+  <h1 class="h1" dir="auto">{{ s.title }}</h1>
+</div>
+<div class="wrap rv-body">
+  {% if intro %}<article class="sheet"><div class="sheet-in"><div class="prose mag-body" dir="rtl">{{ intro | safe }}</div></div></article>{% endif %}
+  <ul class="picks">
+    {% for it in items %}
+    <li class="pick">
+      {% if it.r %}<a class="pick-cover" href="{{ root }}reviews/{{ it.r.id }}.html" tabindex="-1">{{ sleeve(it.r) }}</a>{% else %}<span></span>{% endif %}
+      <div>
+        {% if it.r %}<a class="row-title" href="{{ root }}reviews/{{ it.r.id }}.html">{{ work(it.r) }}</a>{% else %}<span class="row-title" dir="auto">{{ it.heading }}</span>{% endif %}
+        {% if it.note %}<p class="pick-note" dir="auto">{{ it.note }}</p>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% if tree %}
+  <section class="discuss" aria-labelledby="cm-h">
+    <h2 class="sec-h" id="cm-h">תגובות <span class="muted">{{ ncomments }}</span></h2>
+    {{ thread(tree) }}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
