@@ -10,3 +10,8 @@ DirectoryIndex index.html
   ExpiresByType text/css "access plus 1 day"
   ExpiresByType application/javascript "access plus 1 day"
 </IfModule>
+
+# Compress the JSON files (search) too
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE application/json
+</IfModule>

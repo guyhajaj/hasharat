@@ -5,7 +5,7 @@ name: Deploy site to DreamHost
 on:
   push:
     branches: [main]
-    paths: ["data/**", "scripts/build.py", "scripts/build_mag.py", "site-src/**", "deploy/**", "archive/covers-hires.json", "archive/writer-photos.json", ".github/workflows/deploy.yml"]
+    paths: ["data/**", "scripts/build.py", "scripts/build_mag.py", "scripts/build_search.py", "site-src/**", "deploy/**", "archive/covers-hires.json", "archive/writer-photos.json", ".github/workflows/deploy.yml"]
   workflow_dispatch:
 
 concurrency: deploy

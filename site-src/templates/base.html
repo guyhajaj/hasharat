@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="{{ root }}assets/style.css">
+<link rel="stylesheet" href="{{ root }}assets/style.css?v={{ ver }}">
 <link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{{ root }}favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="{{ root }}assets/apple-touch-icon.png">
@@ -33,13 +33,13 @@
     <p><a href="{{ root }}about.html">אודות</a></p>
   </div>
 </footer>
-<script src="{{ root }}assets/app.js" charset="utf-8" defer></script>
+<script src="{{ root }}assets/app.js?v={{ ver }}" charset="utf-8" defer></script>
 {% endmacro %}
 
 {% set content_html %}{% block content %}{% endblock %}{% endset %}
 {% if fragment %}
 {{ page_head(title, desc) }}
-<div class="page" dir="rtl" lang="he" data-root="{{ root }}">
+<div class="page" dir="rtl" lang="he" data-root="{{ root }}" data-v="{{ ver }}">
 {{ chrome_top(current) }}
 <main id="main">{{ content_html | safe }}</main>
 {{ chrome_bottom() }}
@@ -52,7 +52,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {{ page_head(title, desc) }}
 </head>
-<body data-root="{{ root }}" class="page">
+<body data-root="{{ root }}" data-v="{{ ver }}" class="page">
 {{ chrome_top(current) }}
 <main id="main">{{ content_html | safe }}</main>
 {{ chrome_bottom() }}

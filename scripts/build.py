@@ -4,9 +4,9 @@
     python3 scripts/build.py                      # full site into site/
     python3 scripts/build.py --sample 80 --out preview --fragment-home
 """
-import argparse, collections, datetime, json, os, random, re, shutil, unicodedata
+import argparse, collections, datetime, hashlib, json, os, random, re, shutil, unicodedata
 from jinja2 import Environment, FileSystemLoader, select_autoescape
-import build_mag
+import build_mag, build_search
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -358,7 +358,7 @@ def main():
     env = Environment(loader=FileSystemLoader(os.path.join(SRC, "templates")), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
     env.filters.update(dirof=dirof, hdate=hdate, reviews_word=reviews_word, format_num=lambda n: f"{n:,}")
-    env.globals.update(genre_label=GENRE_LABEL, genres=GENRES, site_stats={
+    env.globals.update(ver=version(args.data), genre_label=GENRE_LABEL, genres=GENRES, site_stats={
         "reviews": len(site.reviews), "artists": len(site.artists), "writers": len(site.writers),
         "comments": sum(r["ncomments"] for r in site.reviews.values())})
     n_pages = 0
@@ -421,6 +421,7 @@ def main():
     render("list.html", "shows.html", "", heading="הופעות", kind="הופעות", items=site.live, gslug=None,
            crumb=("כל הביקורות", "index.html", "home"), lede="ביקורות על הופעות ופסטיבלים")
     build_mag.build(ROOT, out, site, render)
+    build_search.build(ROOT, out, site)
     render("search.html", "search.html", "")
     render("about.html", "about.html", "")
 
@@ -431,6 +432,21 @@ def main():
         json.dump(records, f, ensure_ascii=False, separators=(",", ":"))
     write_seo(out, n_pages)
     print(f"{len(site.reviews)} reviews, {len(site.artists)} artists, {len(site.writers)} writers, {n_pages} pages -> {out}/")
+
+
+def version(data):
+    """Short stamp of everything the scripts, styles and search files depend on. Added to their addresses (?v=...),
+    because the server lets browsers keep those files for a day or two."""
+    h = hashlib.sha1()
+    paths = [data] + [os.path.join(ROOT, "data", n) for n in ("magazine.json", "overrides.json")] + \
+            [os.path.join(ROOT, "archive", "covers-hires.json")] + \
+            [os.path.join(HERE, n) for n in ("build.py", "build_mag.py", "build_search.py")] + \
+            [os.path.join(SRC, "static", n) for n in ("app.js", "style.css")]
+    for p in paths:
+        if os.path.exists(p):
+            with open(p, "rb") as f:
+                h.update(f.read())
+    return h.hexdigest()[:8]
 
 
 SITE_URL = "https://hasharat.haoneg.com/"

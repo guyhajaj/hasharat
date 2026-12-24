@@ -1,15 +1,16 @@
 /* Search, name filters and the random-review button. No dependencies. */
 (function () {
   var root = (document.querySelector("[data-root]") || document.body).getAttribute("data-root") || "";
+  var ver = "?v=" + (document.querySelector("[data-v]") || document.body).getAttribute("data-v");  // new files after every change of the site
   var records = null;
 
   function load() {
     if (records) return Promise.resolve(records);
-    return fetch(root + "search.json").then(function (r) { return r.json(); }).then(function (d) { records = d; return d; });
+    return fetch(root + "search.json" + ver).then(function (r) { return r.json(); }).then(function (d) { records = d; return d; });
   }
-  function norm(s) {
-    return String(s || "").toLowerCase()
-      .replace(/[\u0591-\u05C7]/g, "")                 // Hebrew vowel and cantillation marks
+  function norm(s) {   // must stay identical to norm() in scripts/build_search.py
+    return String(s || "").toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f\u0591-\u05C7]/g, "")    // accents, Hebrew vowel and cantillation marks
       .replace(/["'\u05F3\u05F4\u2018\u2019\u201C\u201D`]/g, "")  // quotes and gershayim
       .replace(/[\u05DA\u05DD\u05DF\u05E3\u05E5]/g, function (c) { return { "\u05DA": "\u05DB", "\u05DD": "\u05DE", "\u05DF": "\u05E0", "\u05E3": "\u05E4", "\u05E5": "\u05E6" }[c]; })  // final letters
       .replace(/\s+/g, " ").trim();
@@ -62,35 +63,210 @@
     location.href = root + "search.html?q=" + encodeURIComponent(q);
   });
 
-  // search page
+  // search page: names (search.json) and full text (search/*.json, only the pieces that hold the searched words)
   var form = document.querySelector("[data-live-search]");
   if (form) {
     var out = document.getElementById("results"), status = document.getElementById("search-status"), input = form.q;
-    var intro = status.textContent;
-    var fromUrl = new URLSearchParams(location.search).get("q");
-    if (fromUrl == null) { try { fromUrl = sessionStorage.getItem("q"); } catch (_) {} }
-    input.value = fromUrl || "";
-    var run = function () {
-      var tokens = norm(input.value).split(" ").filter(Boolean);
-      if (!tokens.length) { out.innerHTML = ""; status.textContent = intro; return; }
-      load().then(function (d) {
-        var hits = [];
-        d.forEach(function (r) {
-          var f = [norm(r[1]), norm(r[2]), norm(r[3]), norm(r[4])], score = 0, ok = true;
-          tokens.forEach(function (t) {
-            var s = 0;
-            if (f[0].indexOf(t) > -1) s = 4; else if (f[1].indexOf(t) > -1) s = 3; else if (f[2].indexOf(t) > -1) s = 2; else if (f[3].indexOf(t) > -1) s = 1;
-            if (!s) ok = false; score += s;
-          });
-          if (ok) hits.push([score, r]);
+    var kindsBar = document.getElementById("search-kinds"), moreBtn = document.getElementById("search-more");
+    var intro = status.textContent, STEP = 30, WORD = /[\u05D0-\u05EA]+|[a-z0-9]+/g;
+    var KINDS = [["r", "ביקורות"], ["m", "מגזין"], ["s", "ספיישלים"], ["g", "עשרה שצריך"]];
+    var FOLDER = { r: "reviews/", m: "mag/", s: "specials/", g: "guides/" };
+    var ONE = { m: "מגזין", s: "ספיישל", g: "עשרה שצריך" };
+    var hits = [], kind = "", limit = STEP, terms = [], turn = 0, timer = null;
+    var pieces = {}, entries = null, base = null;
+
+    var getJson = function (path) {
+      return fetch(root + path + ver).then(function (r) { if (!r.ok) throw new Error(path); return r.json(); });
+    };
+    // every document: {n: number, k: kind, id, f: [normalized names, most important first], r: record}
+    var loadBase = function () {
+      if (!base) base = Promise.all([load(), getJson("search/manifest.json")]).then(function (d) {
+        entries = {};
+        d[0].forEach(function (r) { entries[r[0]] = { n: r[0], k: "r", id: r[0], f: [norm(r[1]), norm(r[2]), norm(r[3]), norm(r[4])], r: r }; });
+        d[1].docs.forEach(function (r) {
+          entries[r[0]] = { n: r[0], k: " msg".charAt(Math.floor(r[0] / 100000)), id: r[0] % 100000, f: [norm(r[1]), "", norm(r[2]), norm(r[3])], r: r };
         });
-        hits.sort(function (a, b) { return b[0] - a[0] || (b[1][7] || 0) - (a[1][7] || 0) || b[1][6] - a[1][6]; });
-        status.textContent = hits.length ? (hits.length + " תוצאות" + (hits.length > 60 ? ", מוצגות 60 הראשונות" : "")) : "לא נמצאו ביקורות. כדאי לנסות שם אחר או פחות מילים.";
-        out.innerHTML = hits.slice(0, 60).map(function (h) { return rowHtml(h[1], false); }).join("");
+        return d[1].first;
+      });
+      base.catch(function () { base = null; });
+      return base;
+    };
+    // numbers of the pieces that can hold words starting with t (the words are sorted across the pieces)
+    var piecesFor = function (first, t) {
+      var list = [];
+      for (var i = 0; i < first.length; i++) {
+        if (first[i] > t && first[i].lastIndexOf(t, 0) !== 0) break;
+        if (i + 1 === first.length || first[i + 1] > t) list.push(i);
+      }
+      return list;
+    };
+    var loadPiece = function (i) {
+      if (!pieces[i]) {
+        pieces[i] = getJson("search/p" + ("00" + i).slice(-3) + ".json");
+        pieces[i].catch(function () { delete pieces[i]; });
+      }
+      return pieces[i];
+    };
+    // document number -> weight, for one searched word; words of two letters must match whole
+    var lookup = function (first, t) {
+      return Promise.all(piecesFor(first, t).map(loadPiece)).then(function (ps) {
+        var found = {}, count = 0;
+        ps.forEach(function (p) {
+          Object.keys(p).forEach(function (w) {
+            if (w !== t && (t.length < 3 || w.lastIndexOf(t, 0) !== 0)) return;
+            var nums = p[w], n = 0, part = w === t ? 1 : 0.5;
+            for (var i = 0; i < nums.length; i += 2) {
+              n += nums[i];
+              if (!found[n]) { found[n] = 0; count++; }
+              found[n] = Math.max(found[n], nums[i + 1] * part);
+            }
+          });
+        });
+        return { found: found, rare: Math.log(1 + 2500 / (1 + count)) };
       });
     };
-    input.addEventListener("input", run);
-    form.addEventListener("submit", function (e) { e.preventDefault(); run(); });
+
+    var stripped = function (w) { return /^[והבלמשכ]/.test(w) ? [w, w.slice(1), w.slice(2), w.slice(3)] : [w]; };
+    var matches = function (w) {
+      return stripped(w).some(function (x, i) {
+        // letters are dropped only while they are all prefix letters
+        if (i && !/^[והבלמשכ]+$/.test(w.slice(0, i))) return false;
+        return terms.some(function (t) { return t.length > 1 && (x === t || (t.length > 2 && x.lastIndexOf(t, 0) === 0)); });
+      });
+    };
+    // text of a page -> a short passage around the first (and densest) match, with the words marked
+    var passage = function (text) {
+      var re = /[A-Za-z0-9\u00C0-\u024F]+(?:['\u2019][A-Za-z]+)*|[\u05D0-\u05EA\u0591-\u05C7]+(?:["'\u05F3\u05F4\u2019\u201D][\u05D0-\u05EA]+)*/g, m, at = [];
+      while ((m = re.exec(text))) if (matches(norm(m[0]))) at.push([m.index, m.index + m[0].length]);
+      if (!at.length) return "";
+      var best = 0, top = 0;
+      at.forEach(function (a, i) {
+        var seen = {}, c = 0;
+        for (var j = i; j < at.length && at[j][1] - a[0] < 170; j++) {
+          var w = norm(text.slice(at[j][0], at[j][1]));
+          if (!seen[w]) { seen[w] = 1; c++; }
+        }
+        if (c > top) { top = c; best = i; }
+      });
+      var from = Math.max(0, at[best][0] - 60), to = Math.min(text.length, from + 230);
+      if (from) from = text.indexOf(" ", from) + 1 || from;
+      if (from > at[best][0]) from = at[best][0];
+      if (to < text.length) to = Math.max(text.lastIndexOf(" ", to), at[best][1]);
+      var html = from ? "… " : "", pos = from;
+      at.forEach(function (a) {
+        if (a[0] < pos || a[1] > to) return;
+        html += esc(text.slice(pos, a[0])) + "<mark>" + esc(text.slice(a[0], a[1])) + "</mark>";
+        pos = a[1];
+      });
+      return html + esc(text.slice(pos, to)) + (to < text.length ? " …" : "");
+    };
+    var texts = {};
+    var pageText = function (href) {
+      if (!texts[href]) {
+        texts[href] = fetch(href).then(function (x) { if (!x.ok) throw new Error(href); return x.text(); }).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, "text/html");
+          doc.querySelectorAll("br, p, div, li").forEach(function (e) { e.after(" "); });
+          return [].map.call(doc.querySelectorAll(".standfirst, .editorial, .prose, .picks"), function (e) { return e.textContent; }).join(" ").replace(/\s+/g, " ");
+        });
+        texts[href].catch(function () { delete texts[href]; });
+      }
+      return texts[href];
+    };
+    var fill = function (li) {
+      var box = li.querySelector(".snip"), mine = turn;
+      if (!box) return;
+      pageText(li.querySelector(".row-title").href).then(function (t) { if (mine === turn) box.innerHTML = passage(t); }).catch(function () {});
+    };
+    // passages are fetched only for rows that come into view
+    var watcher = "IntersectionObserver" in window ? new IntersectionObserver(function (list) {
+      list.forEach(function (e) { if (e.isIntersecting) { watcher.unobserve(e.target); fill(e.target); } });
+    }, { rootMargin: "200px" }) : null;
+
+    var otherRow = function (e) {
+      var r = e.r, href = root + FOLDER[e.k] + e.id + ".html";
+      return '<li class="row"><a class="row-cover" tabindex="-1" aria-hidden="true" href="' + href + '">' +
+        (r[5] ? '<img class="row-pic" src="' + root + "mag-files/" + esc(r[5]) + '" alt="" loading="lazy" onerror="this.remove()">' : "") + "</a>" +
+        '<div class="row-main"><a class="row-title" href="' + href + '"><bdi>' + esc(r[1]) + "</bdi></a>" +
+        '<div class="row-sub">' + (r[4] ? esc(r[4]) : ONE[e.k]) + (r[3] ? ", מאת <bdi>" + esc(r[3]) + "</bdi>" : "") + "</div></div></li>";
+    };
+    var draw = function (failed) {
+      var by = {}, shown = hits.filter(function (h) { by[h.e.k] = (by[h.e.k] || 0) + 1; return !kind || h.e.k === kind; });
+      if (kind && !by[kind]) { kind = ""; shown = hits; }
+      kindsBar.hidden = Object.keys(by).length < 2;
+      kindsBar.innerHTML = [["", "הכל"]].concat(KINDS).filter(function (k) { return !k[0] || by[k[0]]; }).map(function (k) {
+        return '<button type="button" class="sortbtn" data-kind="' + k[0] + '" aria-pressed="' + (k[0] === kind) + '">' + k[1] + " " + (k[0] ? by[k[0]] : hits.length).toLocaleString("he-IL") + "</button>";
+      }).join("");
+      status.textContent = (shown.length === 1 ? "תוצאה אחת" : shown.length ? shown.length.toLocaleString("he-IL") + " תוצאות" : "לא נמצאו תוצאות. כדאי לנסות מילה אחרת או פחות מילים.") +
+        (failed ? ". החיפוש בטקסט המלא לא נטען, אלה תוצאות לפי שמות בלבד." : "");
+      out.innerHTML = shown.slice(0, limit).map(function (h) { return h.e.k === "r" ? rowHtml(h.e.r, false) : otherRow(h.e); }).join("");
+      [].forEach.call(out.children, function (li, i) {
+        if (!shown[i].text) return;
+        li.querySelector(".row-main").insertAdjacentHTML("beforeend", '<p class="snip" dir="rtl"></p>');
+        if (watcher) watcher.observe(li); else fill(li);
+      });
+      moreBtn.hidden = shown.length <= limit;
+    };
+    // every searched word must be found, in the names or in the text; matches by name alone come first
+    var rank = function (list, words, found) {
+      var res = [];
+      list.forEach(function (e) {
+        var names = 0, text = 0, inNames = true, inText = !!found;
+        for (var i = 0; i < words.length; i++) {
+          var t = words[i], s = 0, x = found ? (found[i].found[e.n] || 0) * found[i].rare : 0;
+          for (var j = 0; j < 4 && !s; j++) if (t.length > 2 ? e.f[j].indexOf(t) > -1 : (" " + e.f[j]).indexOf(" " + t) > -1) s = 4 - j;  // short words: only at the start of a word
+          if (!s && !x) return;
+          if (!s) inNames = false;
+          if (!x) inText = false;
+          names += s; text += x + s * 8;
+        }
+        res.push({ e: e, first: inNames, names: names, score: text, text: inText || !inNames });
+      });
+      return res.sort(function (a, b) {
+        if (a.first !== b.first) return a.first ? -1 : 1;
+        if (!a.first) return b.score - a.score;
+        var x = a.e.k === "r" ? a.e.r : [], y = b.e.k === "r" ? b.e.r : [];
+        return b.names - a.names || (y[7] || 0) - (x[7] || 0) || (y[6] || 0) - (x[6] || 0);
+      });
+    };
+    var run = function () {
+      var mine = ++turn, all = norm(input.value).match(WORD) || [];
+      var words = all.filter(function (w, i) { return all.indexOf(w) === i; });
+      if (words.some(function (w) { return w.length > 1; })) words = words.filter(function (w) { return w.length > 1; });
+      try { history.replaceState(null, "", location.pathname + (words.length ? "?q=" + encodeURIComponent(input.value.trim()) : "")); } catch (_) {}
+      limit = STEP; terms = words;
+      if (!words.length) { hits = []; kind = ""; kindsBar.hidden = moreBtn.hidden = true; out.innerHTML = ""; status.textContent = intro; return; }
+      if (!entries) status.textContent = "מחפש…";
+      loadBase().then(function (first) {
+        if (words[0].length < 2) return null;
+        return Promise.all(words.map(function (t) { return lookup(first, t); }));
+      }).then(function (found) {
+        if (mine !== turn) return;
+        hits = rank(Object.keys(entries).map(function (n) { return entries[n]; }), words, found);
+        draw(false);
+      }).catch(function () {
+        // no full text (offline, or a missing file): fall back to names only
+        load().then(function (d) {
+          if (mine !== turn) return;
+          hits = rank(d.map(function (r) { return { n: r[0], k: "r", id: r[0], f: [norm(r[1]), norm(r[2]), norm(r[3]), norm(r[4])], r: r }; }), words, null);
+          draw(true);
+        }).catch(function () { if (mine === turn) status.textContent = "החיפוש לא נטען. כדאי לרענן את הדף."; });
+      });
+    };
+
+    var fromUrl = new URLSearchParams(location.search).get("q");
+    if (fromUrl == null) { try { fromUrl = sessionStorage.getItem("q"); } catch (_) {} }
+    try { sessionStorage.removeItem("q"); } catch (_) {}
+    input.value = fromUrl || "";
+    input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 180); });
+    form.addEventListener("submit", function (e) { e.preventDefault(); clearTimeout(timer); run(); });
+    kindsBar.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-kind]");
+      if (!b) return;
+      kind = b.getAttribute("data-kind"); limit = STEP; draw(false);
+      var again = kindsBar.querySelector('[data-kind="' + kind + '"]');
+      if (again) again.focus();
+    });
+    moreBtn.addEventListener("click", function () { limit += STEP; draw(false); });
     run();
   }
 
@@ -105,7 +281,7 @@
     var dayNumber = function (iso) { var p = iso.split("-"); return Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000); };
 
     if (card) {
-      fetch(root + "daily.json").then(function (r) { return r.json(); }).then(function (daily) {
+      fetch(root + "daily.json" + ver).then(function (r) { return r.json(); }).then(function (daily) {
         var today = ISRAEL_DAY();
         var n = daily.ids.length, idx = ((dayNumber(today) - dayNumber(daily.epoch)) % n + n) % n;
         var id = daily.ids[idx];
