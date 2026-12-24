@@ -65,10 +65,10 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 - 2026-12-23: first work file merged: 354 manual covers (index now 2,233 of 2,282 published reviews) and 14 corrections in `data/overrides.json` `fix`. The 354 cover sets are in `covers-to-upload/` on the owner's Mac for SFTP upload to `covers/`.
 - 2026-12-24: all remaining writer pages and the letter index fetched with `tools/fetch_writers.py` (run on the owner's Mac); `data/writers.json` re-extracted. Writer pages show bio, link and photo. The 300 photos are in `writer-photos/` in the owner's `~/hasharat` (not in git; index `archive/writer-photos.json`); the owner uploads them by SFTP to `photos/` on the server (deploy never touches it). A missing file is simply hidden.
 
-## כתבות section (magazine + specials): BUILT on branch `kitvot`, awaiting owner's preview and go-ahead
+## כתבות section (magazine, specials, עשרה שצריך): LIVE (PR #20, 2026-12-24)
 - `tools/fetch_mag.py` (run on the Mac; resumable; downloads into `mag-download/`, not in git) -> `python3 scripts/extract_mag.py <folder>` -> `data/magazine.json` + `data/mag-files/` -> `scripts/build_mag.py` (called by build.py): `articles.html`, `mag/<id>.html`, `specials/<id>.html`.
 - 20 issues (file mag_N is not issue N from #17 on), 156 articles, 15 specials (other special_N pages are empty or intruder junk). Audio left out. Some linked pictures/documents are not in the archive.
 - Deploy workflow uploads `mag-files/` by size only (`--ignore-time`), so it is not re-sent on every deploy.
 - Owner feedback round 1 done (2026-12-24): jump buttons, byline pictures/links, original colors and sizes, RTL blurbs, audio links to Wayback copies (`tools/check_audio.py` -> `data/mag-audio.json`; missing ones get a note). No explanations for specials found in the old pages or news archive (`tools/search_news.py`).
-- עשרה שצריך guides: BUILT on the same branch (46 guides, 460 albums, third button on the כתבות page, `guides/<id>.html`). Source pages `10uneed_M.php`, order and logos from `all10uneed.php` (its intro is not used). 67 album thumbnails and some logos are not in the archive.
-NEXT: owner previews, then merge `kitvot` into main (deploys) only on his go-ahead.
+- עשרה שצריך guides: (46 guides, 460 albums, third button on the כתבות page, `guides/<id>.html`). Source pages `10uneed_M.php`, order and logos from `all10uneed.php` (its intro is not used). 67 album thumbnails and some logos are not in the archive.
+Single articles still wait.
