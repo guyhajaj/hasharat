@@ -64,3 +64,22 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 - The owner uploads the contents of `covers-to-upload/` to the server's `covers/` folder by SFTP (not in git, not touched by the deploy).
 - 2026-12-23: first work file merged: 354 manual covers (index now 2,233 of 2,282 published reviews) and 14 corrections in `data/overrides.json` `fix`. The 354 cover sets are in `covers-to-upload/` on the owner's Mac for SFTP upload to `covers/`.
 - 2026-12-24: all remaining writer pages and the letter index fetched with `tools/fetch_writers.py` (run on the owner's Mac); `data/writers.json` re-extracted. Writer pages show bio, link and photo. The 300 photos are in `writer-photos/` in the owner's `~/hasharat` (not in git; index `archive/writer-photos.json`); the owner uploads them by SFTP to `photos/` on the server (deploy never touches it). A missing file is simply hidden.
+
+## Next task: כתבות section, magazine + specials (planned with the owner 2026-12-24, NOT built yet)
+Decided by the owner:
+- A new top-level menu item "כתבות" (the menu becomes artists, writers, כתבות, about, search). It leads to an index page with separate lists. Magazine issues are collapsible.
+- Do the magazine and the specials FIRST (each bundles several pieces). Single articles (old כתבות section) wait. The "עשרה שצריך" genre guides were chosen earlier but not named for this first step: treat as later unless the owner says otherwise.
+- Eventual index layout: separate lists for magazine (collapsible issues), articles, lists. For now build only what is downloaded.
+
+Captured in `survey/captures.csv.gz` (counts are captured URLs, completeness not yet checked):
+- Magazine: issue pages `html/mag_N.php` (21), article pages `html/magNsecM.php` (156), issues up to #21 (e.g. #10 = April 2005, #16 = March 2007).
+- Specials: `html/special_N.php` (25): "הגיבור הלא מושר" yearly, "האלבום הראשון שלי", "שורשים", "ביקורות שיכורות", "12''", "מחלקת פרומו", Nana forum competitions. Check whether they link to sub-pages or review pages.
+- Later: genre guides `html/Nuneed_M.php` (46), single articles `html/articleK.php?id=N` (51; index `articleindex.php`), live `live_N.php` (~110), newsletter `mlist_N.php`, news archive.
+- Pages include pictures that need downloading. Leave out audio (e.g. Polaroid compilations) unless the artists agree.
+
+How to download (no Actions minutes, no Terminal for the owner):
+- Run it yourself on the owner's Mac through the device bridge shell (`~/hasharat` is a connected folder; curl there reaches web.archive.org). Follow `tools/fetch_writers.py`: resumable, curl only, time budget argument, each call max 180 s, about 8 s per page.
+- The Wayback Machine sometimes answers 503 "Internet Archive services are temporarily offline": retry later, never record those as unavailable.
+- Use the capture timestamps from the survey (guessed timestamps often give 404).
+- The Mac's `~/hasharat` clone is far behind GitHub and has untracked files; do not `git pull` there without handling that. Stage files back to the sandbox and commit from there.
+- Images uploaded by hand go in their own server folder by SFTP (like `covers/` and `photos/`); the owner needs step-by-step instructions.
