@@ -1,4 +1,18 @@
 {
+ "0": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "cba352da1b28eb224d391175a33e557e09b76c6a",
+  "size": 1024,
+  "source": "manual"
+ },
+ "10003": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "4c256704d02847eabe300ea4c4666ea60fe47031",
+  "size": 250,
+  "source": "manual"
+ },
  "10046": {
   "how": "auto",
   "mbid": "d18d4a89-8da6-3b5d-b1c7-3910e4c0f12c",
@@ -55,6 +69,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/b06e2c8a-246c-3908-9f30-4af6b79aaf2d/front-1200"
  },
+ "10210": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "16d35dce9b282fde1f6d4241126f8eba086bbe94",
+  "size": 1200,
+  "source": "manual"
+ },
  "10220": {
   "how": "auto",
   "mbid": "213197b2-1439-328c-984c-3216e9c97ff4",
@@ -90,6 +111,20 @@
   "size": 750,
   "source": "https://coverartarchive.org/release-group/355ed2eb-2b61-335c-b3e4-10ca26a17c88/front-1200"
  },
+ "10420": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "7ec85c3e6562b8a20d2475241b06c503e7bc761b",
+  "size": 300,
+  "source": "manual"
+ },
+ "10440": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "363451fed0edc9d1cb269b5b5cd251cda8f59197",
+  "size": 300,
+  "source": "manual"
+ },
  "10443": {
   "how": "auto",
   "mbid": "b1997134-1073-4066-958a-7dc6f26fcb62",
@@ -117,6 +152,13 @@
   "sha1": "f798259c87733c8a169fca16557a1baf978e27a8",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/b2d16a29-8953-3e14-bc76-4c775b3d8afd/front-1200"
+ },
+ "10530": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "0cd9f50936915d6fce90720408cd40dcf255eaea",
+  "size": 640,
+  "source": "manual"
  },
  "10561": {
   "how": "auto",
@@ -188,12 +230,26 @@
   "size": 943,
   "source": "https://coverartarchive.org/release-group/11cdf8e5-6ff5-351c-82ab-7971ae8b468b/front-1200"
  },
+ "10846": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "eb6e098edb8dab0d7cc2ffcdc08e136d7c2aa7ce",
+  "size": 700,
+  "source": "manual"
+ },
  "10900": {
   "how": "auto",
   "mbid": "30fef5ef-b1d4-36b5-8f75-f45b8e76c545",
   "sha1": "1cecfa5826e94187bb066561db97d9f0a0390aab",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/30fef5ef-b1d4-36b5-8f75-f45b8e76c545/front-1200"
+ },
+ "10902": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "b23d357b4b818593389a0de1b2e81aecbeac11ba",
+  "size": 300,
+  "source": "manual"
  },
  "10905": {
   "how": "auto",
@@ -279,6 +335,13 @@
   "size": 750,
   "source": "https://coverartarchive.org/release-group/84912454-818f-35b6-8790-483c0f7f3ed2/front-1200"
  },
+ "11144": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "fefa0d00bb5645a3f011ceb8742a34ce26622838",
+  "size": 353,
+  "source": "manual"
+ },
  "11264": {
   "how": "auto",
   "mbid": "1e6bc5dc-afcf-39aa-96af-ffb1b34d17ce",
@@ -335,6 +398,13 @@
   "size": 1000,
   "source": "https://coverartarchive.org/release-group/e179dc23-7db6-3506-a01c-ae70210134f0/front-1200"
  },
+ "11411": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "e606b3bf919baa87e273a2677f7c2f59773ee135",
+  "size": 354,
+  "source": "manual"
+ },
  "11419": {
   "how": "auto",
   "mbid": "e6960f09-7b61-370e-9f42-71bb4be41af1",
@@ -376,6 +446,13 @@
   "sha1": "f2e3dc45a7e5b9e64f9fae6e5b7340f35c4636a1",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/17d13708-d267-3e28-9f7a-dc27eaaf2eb1/front-1200"
+ },
+ "11492": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "e4d0048815067f5694c28875a1ad936461f7d415",
+  "size": 1200,
+  "source": "manual"
  },
  "11496": {
   "how": "auto",
@@ -433,12 +510,26 @@
   "size": 1000,
   "source": "https://coverartarchive.org/release-group/c4b68591-5d85-393e-9c97-d42a0d89900c/front-1200"
  },
+ "11713": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "9a26ee3169f0c1e5a16023831774f3fe2d3bb5e3",
+  "size": 599,
+  "source": "manual"
+ },
  "11726": {
   "how": "auto",
   "mbid": "78b95d1b-47b5-3247-a10f-c46318354e05",
   "sha1": "25a51ef5adeb79f9da6cc008bd198b7b1725a6ce",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/78b95d1b-47b5-3247-a10f-c46318354e05/front-1200"
+ },
+ "11739": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "b0eec29c30ef02cbf2ab4542d2217f12c7d8e361",
+  "size": 446,
+  "source": "manual"
  },
  "11757": {
   "how": "auto",
@@ -524,6 +615,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/b3182ea5-381d-3678-bd44-3499c5b29247/front-1200"
  },
+ "12026": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "115b550fe5167b1cfe480e529cddbb3d8bda9f59",
+  "size": 700,
+  "source": "manual"
+ },
  "12040": {
   "how": "chosen",
   "mbid": "5006dde8-ad2b-47f0-8f9b-d127dd5b2d8a",
@@ -600,6 +698,13 @@
   "sha1": "b67eaecbda00cc985e5066bf269db35e80f7f279",
   "size": 300,
   "source": "https://coverartarchive.org/release-group/f24511d0-f164-3164-92fa-d762d962e769/front-1200"
+ },
+ "12220": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "59828f682ef494a0b94cf06b826ea860f64b7a5c",
+  "size": 634,
+  "source": "manual"
  },
  "12221": {
   "how": "auto",
@@ -741,6 +846,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/0f97f908-b285-3629-83b6-10992fd0d568/front-1200"
  },
+ "12769": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "0e8c9658fb114aabc460948f91203ad67feb3729",
+  "size": 700,
+  "source": "manual"
+ },
  "12777": {
   "how": "auto",
   "mbid": "ae446997-5355-3b5d-9dce-8a48ee1044ac",
@@ -754,6 +866,13 @@
   "sha1": "434391ab1473f88fb5593540ed893e832abcc0e0",
   "size": 1000,
   "source": "https://coverartarchive.org/release-group/85766188-9484-333e-b8ae-a5cab5e5167b/front-1200"
+ },
+ "12811": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "fe0c390d2a4e9c2fe371c11ec6006197b0f760d4",
+  "size": 1000,
+  "source": "manual"
  },
  "12824": {
   "how": "chosen",
@@ -839,6 +958,20 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/c601a592-e700-4687-85e4-85b0a600c4b7/front-1200"
  },
+ "13095": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "6bc9de0bfb1b6d2d2909b73d2e1c5e92c581ffd3",
+  "size": 295,
+  "source": "manual"
+ },
+ "13102": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "36c9bb6585f978c16aefcfbf8a08a8f16131a2e0",
+  "size": 250,
+  "source": "manual"
+ },
  "13116": {
   "how": "auto",
   "mbid": "1660fb72-3d87-3a7f-b26f-c411de0babaf",
@@ -859,6 +992,13 @@
   "sha1": "192ae39ab956d3461350015dc9e3a6547a1dc72d",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/02525917-fe51-3d52-9b42-9faefb352b3e/front-1200"
+ },
+ "13188": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "8e6635bb65b20bf844f02d0bc059f6192088923a",
+  "size": 700,
+  "source": "manual"
  },
  "13195": {
   "how": "auto",
@@ -881,6 +1021,20 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/2be4dfa0-a043-3733-9723-e4c21b6e53b1/front-1200"
  },
+ "13215": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "09325ad1aac6b0502f1c85dca5343d8a23cba44c",
+  "size": 998,
+  "source": "manual"
+ },
+ "13220": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "e509d18e26051a3216846797ebd29a69f98fefc5",
+  "size": 1063,
+  "source": "manual"
+ },
  "13238": {
   "how": "chosen",
   "mbid": "367f455f-78ad-3d6d-8ad5-0652bcb07490",
@@ -902,6 +1056,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/e2db6d09-2710-3ec9-b34e-d1a167a62ff1/front-1200"
  },
+ "13248": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "ce06d02575ac2f668aabb6151b1dad0207e8943b",
+  "size": 300,
+  "source": "manual"
+ },
  "13255": {
   "how": "auto",
   "mbid": "280715c6-17d7-3458-8ac1-d0dadb1ee087",
@@ -916,12 +1077,33 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/2d7b621f-7243-353f-86fd-100ff54d071d/front-1200"
  },
+ "13277": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "294139b4ba998d5dac258f32e22ebcc2e89e3e4c",
+  "size": 600,
+  "source": "manual"
+ },
  "13281": {
   "how": "chosen",
   "mbid": "b72da647-d165-3761-b310-f55744ee5521",
   "sha1": "6e7450fddaee78bf793adb0c675a46f891a23c5a",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/b72da647-d165-3761-b310-f55744ee5521/front-1200"
+ },
+ "13288": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "59455bb8008f469ecb074ac31aad9ec68a5c4506",
+  "size": 398,
+  "source": "manual"
+ },
+ "13314": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "eb24e499fa184028f263005205866c98d81b1f69",
+  "size": 250,
+  "source": "manual"
  },
  "13317": {
   "how": "chosen",
@@ -937,12 +1119,26 @@
   "size": 599,
   "source": "https://coverartarchive.org/release-group/2f3aa511-3270-3bb0-9661-0a7ed7e04be0/front-1200"
  },
+ "13366": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "92ca093d0e50472085fa73890ae661e0e3ef84ab",
+  "size": 640,
+  "source": "manual"
+ },
  "13367": {
   "how": "auto",
   "mbid": "382e0294-9489-44d6-9b79-a3dd931734cf",
   "sha1": "aa2f3dc68403206f5e5ec10d48f2e3e790f4e6f1",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/382e0294-9489-44d6-9b79-a3dd931734cf/front-1200"
+ },
+ "13368": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "8321593fbf42988aaf5035ad6999a5ee87aefd3e",
+  "size": 295,
+  "source": "manual"
  },
  "13369": {
   "how": "chosen",
@@ -985,6 +1181,13 @@
   "sha1": "00191a86140424f6896999dbf63fcb098d31dec3",
   "size": 800,
   "source": "https://coverartarchive.org/release-group/b051e987-b145-38a9-839e-1886ab88868d/front-1200"
+ },
+ "13473": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "66d11a97f170dc8f45e92705f912568545d77c9a",
+  "size": 700,
+  "source": "manual"
  },
  "13508": {
   "how": "auto",
@@ -1043,11 +1246,18 @@
   "source": "https://coverartarchive.org/release-group/5f7de2f2-bc5c-3b44-b360-d93eb0bff093/front-1200"
  },
  "13526": {
-  "mbid": null,
   "how": "manual",
-  "source": "manual",
+  "mbid": null,
+  "sha1": "3e12e5c0e205dfa1c6d554c71f98c1ff747733ab",
   "size": 1200,
-  "sha1": "3e12e5c0e205dfa1c6d554c71f98c1ff747733ab"
+  "source": "manual"
+ },
+ "13527": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "bab642ce390db8b83d9597e1d83965083eea9d1f",
+  "size": 700,
+  "source": "manual"
  },
  "13530": {
   "how": "auto",
@@ -1062,6 +1272,13 @@
   "sha1": "a84a9ae9a594ec2c02655c9e2f56d7cab7324027",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/6f28794c-8b00-3d21-8e06-9bb6ce55975f/front-1200"
+ },
+ "13770": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "461b16f7ffd61b972e3e820f8d0e89e0801897eb",
+  "size": 1008,
+  "source": "manual"
  },
  "13771": {
   "how": "auto",
@@ -1119,6 +1336,20 @@
   "size": 800,
   "source": "https://coverartarchive.org/release-group/3e761708-0121-3929-b2cd-1e0f53e2e499/front-1200"
  },
+ "14101": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "f68e0b2dbd27015b285bfe6cf47523485dc28271",
+  "size": 600,
+  "source": "manual"
+ },
+ "14123": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "e1ba06656a31a5240cfea02df10cd7ccb1d61da6",
+  "size": 640,
+  "source": "manual"
+ },
  "14126": {
   "how": "chosen",
   "mbid": "0430d8c5-7417-3c4c-9f2a-b7d02ef7d164",
@@ -1174,6 +1405,20 @@
   "sha1": "2147caa6e8ff3e5dd08f7177ae3077fe82b4c162",
   "size": 1000,
   "source": "https://coverartarchive.org/release-group/47d8e9e2-dc13-3d94-afee-1f8c38cec091/front-1200"
+ },
+ "14243": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "b58dba64e917410ce36b4f7c97780f84130e35d5",
+  "size": 300,
+  "source": "manual"
+ },
+ "14247": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "e8d9b455a1237fd9c9784507d7a4469f639e76eb",
+  "size": 884,
+  "source": "manual"
  },
  "14282": {
   "how": "auto",
@@ -1377,6 +1622,13 @@
   "sha1": "74356901bd1e8cd164115029565bccac4d15beb5",
   "size": 500,
   "source": "https://coverartarchive.org/release-group/e1902671-6c8b-32f8-9a7b-0b5ff4fc3c62/front-1200"
+ },
+ "14783": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "4fa4720009efe827d7b515d5949178b2e7b0b523",
+  "size": 446,
+  "source": "manual"
  },
  "14799": {
   "how": "auto",
@@ -1588,6 +1840,13 @@
   "size": 599,
   "source": "https://coverartarchive.org/release-group/a094de41-518b-3e71-8f67-cb20b51065bd/front-1200"
  },
+ "15274": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "8c063e6b5d724319af686d1958d6c6f6746a212d",
+  "size": 640,
+  "source": "manual"
+ },
  "15275": {
   "how": "auto",
   "mbid": "ecfd0a01-57c8-3949-990a-1a950942e0e0",
@@ -1601,6 +1860,13 @@
   "sha1": "12f059a11ea725ebcd0c6a5f95c4b59db100dfdd",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/f9e32a65-82f2-373d-91ce-1b3ae1181625/front-1200"
+ },
+ "15327": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "e850ff4b90ec374edf8640b8d3bc0c21028b6c1d",
+  "size": 900,
+  "source": "manual"
  },
  "15352": {
   "how": "auto",
@@ -1651,6 +1917,13 @@
   "size": 1000,
   "source": "https://coverartarchive.org/release-group/880334fc-8365-36b9-b212-6cafa92879e5/front-1200"
  },
+ "15489": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "eddfc9b529e12b2614892679616def5619666609",
+  "size": 640,
+  "source": "manual"
+ },
  "15505": {
   "how": "auto",
   "mbid": "b2896060-c317-32d7-9224-d530ce503871",
@@ -1679,12 +1952,26 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/753800c0-7595-3967-b9a7-b0cbaa21d952/front-1200"
  },
+ "15605": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "2cc18ae3b24d81332024f9b9599c59a426bdb17b",
+  "size": 300,
+  "source": "manual"
+ },
  "15608": {
   "how": "auto",
   "mbid": "eb15aa23-9f7e-37f2-ab30-49fabdbbfc73",
   "sha1": "84269556c4efbf6fbe63dd4494002c1132976482",
   "size": 500,
   "source": "https://coverartarchive.org/release-group/eb15aa23-9f7e-37f2-ab30-49fabdbbfc73/front-1200"
+ },
+ "15614": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "531bb105082224e0e6ee466d3f0a54c0e6d1c69f",
+  "size": 700,
+  "source": "manual"
  },
  "15629": {
   "how": "chosen",
@@ -1798,6 +2085,20 @@
   "size": 599,
   "source": "https://coverartarchive.org/release-group/d3968c22-4730-4d4f-a2e1-90090e4e762e/front-1200"
  },
+ "15914": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "a5fb7b76a0b80551aa7716f034cc451322f988fe",
+  "size": 500,
+  "source": "manual"
+ },
+ "15916": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "fa453e136b726bcc0745ba81af13b7532deb83d1",
+  "size": 1200,
+  "source": "manual"
+ },
  "15998": {
   "how": "auto",
   "mbid": "16a2a513-5b4d-4d63-baa5-4fa82047bedf",
@@ -1839,6 +2140,13 @@
   "sha1": "69d42ab7be724e67894e24dc1b852fda7c02bcc9",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/aa881868-5718-3879-b198-df04ee1b3ef8/front-1200"
+ },
+ "16194": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "088604e88f294e0b4ce9fb276a920ede8fea148f",
+  "size": 500,
+  "source": "manual"
  },
  "16208": {
   "how": "auto",
@@ -1945,6 +2253,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/1457700d-f0aa-377c-a25d-2b47e7c4b951/front-1200"
  },
+ "16616": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "bab642ce390db8b83d9597e1d83965083eea9d1f",
+  "size": 700,
+  "source": "manual"
+ },
  "16618": {
   "how": "chosen",
   "mbid": "401bc572-414c-3cb2-b2b8-fbef17eb9ab0",
@@ -2015,12 +2330,33 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/19e7c9f3-7c4c-3a56-ba50-4156b39f76ca/front-1200"
  },
+ "16754": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "35e11571fd171aa93639034534a05e439083d392",
+  "size": 600,
+  "source": "manual"
+ },
  "16798": {
   "how": "auto",
   "mbid": "4f8bb33f-9e2d-34dc-8852-5d591cc104d8",
   "sha1": "2077c460e87217eab9deac8d49718242ac8420c1",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/4f8bb33f-9e2d-34dc-8852-5d591cc104d8/front-1200"
+ },
+ "16821": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "a5599ee76ec89d76ea05bd66405f4f0ecef04d69",
+  "size": 1200,
+  "source": "manual"
+ },
+ "16830": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "c94e0b7a613f19f4de64c8e107e6c81b6e519d3e",
+  "size": 300,
+  "source": "manual"
  },
  "16840": {
   "how": "auto",
@@ -2091,6 +2427,13 @@
   "sha1": "0350dc7079dca3aab4b92de786b1bd0c9506ab2a",
   "size": 953,
   "source": "https://coverartarchive.org/release-group/0f025d54-ab97-3e83-8360-efa6999f6e7a/front-1200"
+ },
+ "17024": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "8fe4cad573dda857cebb6120691f1b0bfef8f95c",
+  "size": 1200,
+  "source": "manual"
  },
  "17026": {
   "how": "auto",
@@ -2197,6 +2540,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/e13854d2-da35-3d22-beb5-f48bcc3304e4/front-1200"
  },
+ "17283": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "0e888c48068af187a2ef24029f6356dc726f782d",
+  "size": 640,
+  "source": "manual"
+ },
  "17289": {
   "how": "auto",
   "mbid": "cc58c02f-ad27-3fca-9222-743e0944cd20",
@@ -2232,6 +2582,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/ca6cd72f-796f-3f41-9e07-55f2659712e6/front-1200"
  },
+ "17362": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "da4773a87ab8d068ced075eca105fdcb25d0a0e5",
+  "size": 998,
+  "source": "manual"
+ },
  "17373": {
   "how": "auto",
   "mbid": "d037a527-2794-38d5-8f67-3730903bd7be",
@@ -2253,6 +2610,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/e73c84f5-8d7f-3518-901f-e345296ce59a/front-1200"
  },
+ "17414": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "bf37b4d70c9a395fc03ab2d0156f13e66893a2f3",
+  "size": 586,
+  "source": "manual"
+ },
  "17419": {
   "how": "auto",
   "mbid": "4eacd95b-675a-3c6b-9d83-5d9360719f37",
@@ -2266,6 +2630,13 @@
   "sha1": "72503279eae043fbc4fae8c224f3516852c42fa9",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/46a3a9dc-510e-3765-81dd-536ced41819a/front-1200"
+ },
+ "17435": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "0c44af58ee9ce283cf41ddd8079d8ceaed93d713",
+  "size": 700,
+  "source": "manual"
  },
  "17446": {
   "how": "chosen",
@@ -2316,6 +2687,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/25a0a8c3-86bd-37a5-b65f-1ed45d10c2b5/front-1200"
  },
+ "17547": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "34f870ed76234a447f80a32bd446bfd06c69c765",
+  "size": 640,
+  "source": "manual"
+ },
  "17554": {
   "how": "auto",
   "mbid": "36e322f4-89b7-3ee6-9bdd-d680271273ca",
@@ -2323,12 +2701,33 @@
   "size": 601,
   "source": "https://coverartarchive.org/release-group/36e322f4-89b7-3ee6-9bdd-d680271273ca/front-1200"
  },
+ "17567": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "6a484fb856d533f41b40fca117d7923085f1560a",
+  "size": 600,
+  "source": "manual"
+ },
+ "17569": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "5731a0f7747c34b3417ee608a7d26cdde24f5a6f",
+  "size": 1200,
+  "source": "manual"
+ },
  "17570": {
   "how": "auto",
   "mbid": "8ddce71a-59fd-3cf5-8f31-72ffe6dc3d0b",
   "sha1": "58086484b6267f467dd0b9b9585038678d1506b4",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/8ddce71a-59fd-3cf5-8f31-72ffe6dc3d0b/front-1200"
+ },
+ "17642": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "4b677f74291e54e03d6bd2e2c135a6ac102197a3",
+  "size": 640,
+  "source": "manual"
  },
  "17668": {
   "how": "chosen",
@@ -2365,12 +2764,33 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/00b70bb7-25c6-354d-b3d8-f72ca97d8a90/front-1200"
  },
+ "17776": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "ff5ef46fd02131ed67a7a69bcde1c0d493afbc9c",
+  "size": 300,
+  "source": "manual"
+ },
  "17778": {
   "how": "auto",
   "mbid": "af11e225-96a0-3b42-8645-54d9e8906054",
   "sha1": "9ff742fc99a5feee8947e968f15acc0d2b444b05",
   "size": 250,
   "source": "https://coverartarchive.org/release-group/af11e225-96a0-3b42-8645-54d9e8906054/front-1200"
+ },
+ "17799": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "5e53bb855688de39be6ce08a736c487826146768",
+  "size": 640,
+  "source": "manual"
+ },
+ "17823": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "de78561f7aeecd1e9156950cb31e63137885ba87",
+  "size": 599,
+  "source": "manual"
  },
  "17861": {
   "how": "auto",
@@ -2385,6 +2805,13 @@
   "sha1": "4521c0dceefd2eb16b870c597c092918323093da",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/9d3d7f6d-9468-3807-9bfc-43166741898a/front-1200"
+ },
+ "17923": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "c89927e889977d83e995bc5499aa4ea816341f61",
+  "size": 400,
+  "source": "manual"
  },
  "17934": {
   "how": "auto",
@@ -2407,12 +2834,26 @@
   "size": 953,
   "source": "https://coverartarchive.org/release-group/c15315d4-5202-368d-9a18-2a65da3f1241/front-1200"
  },
+ "17985": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "e5aa8c0329073d60edcb08bd9abcc74b75301c8b",
+  "size": 1200,
+  "source": "manual"
+ },
  "18004": {
   "how": "auto",
   "mbid": "6672561c-d92f-4cac-86f3-30a370751d44",
   "sha1": "3a259e1992994ec6f1873ddc7d2c33e317b591fe",
   "size": 500,
   "source": "https://coverartarchive.org/release-group/6672561c-d92f-4cac-86f3-30a370751d44/front-1200"
+ },
+ "18029": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "495d84de8a402e7d9c437d2a8636a687c5302906",
+  "size": 1088,
+  "source": "manual"
  },
  "18049": {
   "how": "auto",
@@ -2435,12 +2876,33 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/c144889d-d22a-303d-a04c-74f22f36675d/front-1200"
  },
+ "18080": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "1e64895912a69a6a2f35c9a0c18d46fe66a5e754",
+  "size": 618,
+  "source": "manual"
+ },
  "18117": {
   "how": "auto",
   "mbid": "89b3d8eb-dcab-3472-aafe-660c275e38a2",
   "sha1": "cbb7f7bdf8c86cbe6ee6e892b30fb7e0d6a67a5b",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/89b3d8eb-dcab-3472-aafe-660c275e38a2/front-1200"
+ },
+ "18119": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "ad085f1c56e2ca6b4511f88a20086cec5310ec27",
+  "size": 600,
+  "source": "manual"
+ },
+ "18132": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "6c0c4f2fddb3f832e4e101f49b07faa33446d91a",
+  "size": 700,
+  "source": "manual"
  },
  "18195": {
   "how": "auto",
@@ -2470,12 +2932,26 @@
   "size": 599,
   "source": "https://coverartarchive.org/release-group/1c4bc172-e355-4f0a-a64b-e2ed3707c368/front-1200"
  },
+ "18257": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "8d927e143900a25ee5bd8646fbc1fc0fc2f1eaa0",
+  "size": 640,
+  "source": "manual"
+ },
  "18269": {
   "how": "auto",
   "mbid": "137cabc3-7a80-36aa-81d0-00fc440b63d6",
   "sha1": "7cc781368d71cbb83fa326566f7e52851c38cff8",
   "size": 1000,
   "source": "https://coverartarchive.org/release-group/137cabc3-7a80-36aa-81d0-00fc440b63d6/front-1200"
+ },
+ "18289": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "cb3dec38a0f94990f4f592478ccdf8f6c12d0a31",
+  "size": 640,
+  "source": "manual"
  },
  "18299": {
   "how": "auto",
@@ -2511,6 +2987,13 @@
   "sha1": "3a502b14ded88e4c721907224622f885ce2a7a58",
   "size": 602,
   "source": "https://coverartarchive.org/release-group/1c205925-2cfe-35c0-81de-d7ef17df9658/front-1200"
+ },
+ "18346": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "d43c547a2161e4193604c20737a535abb5a6cf6c",
+  "size": 1200,
+  "source": "manual"
  },
  "18375": {
   "how": "auto",
@@ -2561,6 +3044,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/5f8079b6-2085-3b07-9c6f-3f9d8e064e6e/front-1200"
  },
+ "18449": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "5139bd3695213adce0aa314270cdd5005ea0b91e",
+  "size": 700,
+  "source": "manual"
+ },
  "1845": {
   "how": "auto",
   "mbid": "8732e29c-5cb9-39de-aac5-007b5e2d3b04",
@@ -2595,6 +3085,20 @@
   "sha1": "5eaae877d4faf69ef12e47a9a5832c6863f45577",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/029b167e-c13a-3d6f-84ad-4611afc2123e/front-1200"
+ },
+ "1847": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "352c61e5b251f20b411c660d32185337c640c5c4",
+  "size": 990,
+  "source": "manual"
+ },
+ "1848": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "deabf01c836a97fca5b7188573ac2ed850ce92d2",
+  "size": 600,
+  "source": "manual"
  },
  "1849": {
   "how": "auto",
@@ -2806,6 +3310,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/2cecb2c0-cac3-3c55-8083-577308746230/front-1200"
  },
+ "1866": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "4f6ca4ce72055dc8dbb7b3e68ceb28fa48eef730",
+  "size": 1200,
+  "source": "manual"
+ },
  "1867": {
   "how": "auto",
   "mbid": "8f341430-85b9-3a66-875f-ed1202868393",
@@ -2819,6 +3330,13 @@
   "sha1": "f9ed2f7fbfb352f701e9088b29aa9c6829d7d828",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/686b98d0-96cb-32eb-bdb5-e115a54c6505/front-1200"
+ },
+ "1868": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "556704d0786c1a2fe224476561cb7fb4eed69e95",
+  "size": 447,
+  "source": "manual"
  },
  "18687": {
   "how": "auto",
@@ -3030,6 +3548,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/b90f3f30-fef5-3079-9167-9f6b5e8d739e/front-1200"
  },
+ "18828": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "c3040c4abac1929ec9f2e4a227a7a2af72534ee9",
+  "size": 700,
+  "source": "manual"
+ },
  "18829": {
   "how": "auto",
   "mbid": "6bb3b093-b197-348e-9d9c-8a73734d99a7",
@@ -3065,6 +3590,13 @@
   "size": 1080,
   "source": "https://coverartarchive.org/release-group/44d2e03d-97ce-3644-83bb-c2abb7d0279e/front-1200"
  },
+ "18837": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "359ed0af85b301b574fa38a5ee39aa665fa3e985",
+  "size": 350,
+  "source": "manual"
+ },
  "18838": {
   "how": "chosen",
   "mbid": "2757f033-589f-36c8-b4d9-1027fe3fac68",
@@ -3085,6 +3617,13 @@
   "sha1": "594d2720cdae57e0f6ce1c2d624f71f5079c8a3f",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/75b103aa-94b5-34bd-8dc6-1fa032cdc982/front-1200"
+ },
+ "18840": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "76d39266bd3f2b4fb542e1cb2e42dc979868a754",
+  "size": 300,
+  "source": "manual"
  },
  "18841": {
   "how": "auto",
@@ -3113,6 +3652,20 @@
   "sha1": "6ed2f2884eab3c8f1a918b74677691a661b4580e",
   "size": 500,
   "source": "https://coverartarchive.org/release-group/8f236790-6863-3694-80b0-8cff27dac22e/front-1200"
+ },
+ "18847": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "2f0a4ca91a955cc84d18e6c77dc3648046a02d18",
+  "size": 1200,
+  "source": "manual"
+ },
+ "18848": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "124645f2755f8d59ae3001ee73f966f5a087e954",
+  "size": 1073,
+  "source": "manual"
  },
  "1885": {
   "how": "auto",
@@ -3219,6 +3772,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/11a0b981-d6bf-31d0-aefd-cf5c3814c0b0/front-1200"
  },
+ "1894": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "5bfc5ccb612d01944869df565e28a501d815de2d",
+  "size": 1200,
+  "source": "manual"
+ },
  "1895": {
   "how": "auto",
   "mbid": "44410403-45d3-30fa-ba48-d16664bf6fb3",
@@ -3274,6 +3834,13 @@
   "sha1": "8fa33c2a3167eeb901733f13f9f3175ba474301a",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/0a969444-de45-3611-baac-ddbde18cc3a4/front-1200"
+ },
+ "18997": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "a0545a298858d97b1cbaa80f69aa060a1db12dbd",
+  "size": 296,
+  "source": "manual"
  },
  "1900": {
   "how": "auto",
@@ -3394,12 +3961,26 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/a0394996-0923-324b-a176-cc1a572cb9e4/front-1200"
  },
+ "19080": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "db7eb74ff4c1d1c34802d1c8b6fe16856861d1e0",
+  "size": 300,
+  "source": "manual"
+ },
  "1909": {
   "how": "auto",
   "mbid": "bca9280e-28b4-327f-8fe0-fd918579e486",
   "sha1": "ee72da2377ae87ac06b2df17833978c5c22b99e2",
   "size": 1000,
   "source": "https://coverartarchive.org/release-group/bca9280e-28b4-327f-8fe0-fd918579e486/front-1200"
+ },
+ "19091": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "61b337e6dda85a5cc2451f8ad1c98f22c9188a22",
+  "size": 1200,
+  "source": "manual"
  },
  "1910": {
   "how": "auto",
@@ -3611,6 +4192,13 @@
   "size": 500,
   "source": "https://coverartarchive.org/release-group/cbe4172b-b416-4ab0-96fb-736a60fe90a0/front-1200"
  },
+ "19259": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "8857a9acab10342bed33933dba26d6ae0aa2bc15",
+  "size": 596,
+  "source": "manual"
+ },
  "1926": {
   "how": "chosen",
   "mbid": "2cd0a4d2-ec35-35dd-bcae-8310a6fff168",
@@ -3638,6 +4226,13 @@
   "sha1": "c2b1be9205877b3bb0d05d9f84cdb3237f82fd7b",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/0c9bc273-a9e9-3290-b423-c61b9f8d20bc/front-1200"
+ },
+ "19283": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "df85fb05f52fbb7ed47c48ba15ded6a8f702766b",
+  "size": 996,
+  "source": "manual"
  },
  "19284": {
   "how": "auto",
@@ -3751,12 +4346,47 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/1261929a-1bc1-3d31-9a1e-21ef1bed40d9/front-1200"
  },
+ "1937": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "15658bb62d8d358cfaca1ae3cd6089bf4f52e116",
+  "size": 290,
+  "source": "manual"
+ },
+ "1938": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "bc0cc63189578b8cd10a1a02ecd33f9ce29a138b",
+  "size": 500,
+  "source": "manual"
+ },
  "19380": {
   "how": "auto",
   "mbid": "ee5890af-2c01-3daa-810b-f7ebb93dd915",
   "sha1": "b29c4e107f70e706003106ae545b4510f6a56c6f",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/ee5890af-2c01-3daa-810b-f7ebb93dd915/front-1200"
+ },
+ "1939": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "76c89d3a4706551a864358b3f1aab400feb6777b",
+  "size": 540,
+  "source": "manual"
+ },
+ "19391": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "10915325757238cb837b133b47ed0d84423e1efc",
+  "size": 640,
+  "source": "manual"
+ },
+ "1940": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "01297ba25c9b4b265887406a28ed990650eedcb8",
+  "size": 1191,
+  "source": "manual"
  },
  "19400": {
   "how": "chosen",
@@ -3772,6 +4402,13 @@
   "size": 300,
   "source": "https://coverartarchive.org/release-group/315364c9-525d-369d-adce-8e9526e72d24/front-1200"
  },
+ "19413": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "1bd196fe93ba0315cb73aacf380bc0392de138c9",
+  "size": 982,
+  "source": "manual"
+ },
  "1942": {
   "how": "chosen",
   "mbid": "8cf5e0fc-2728-3269-9ab9-64e9e38f5633",
@@ -3785,6 +4422,13 @@
   "sha1": "983ea9e370bce98c66879039301c3977d873df00",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/ef03fe86-b54c-3667-8768-029833e7e1cd/front-1200"
+ },
+ "19431": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "7fe34e72d9af2004d092942d1674987fe519a47e",
+  "size": 640,
+  "source": "manual"
  },
  "19437": {
   "how": "auto",
@@ -3827,6 +4471,20 @@
   "sha1": "8bc43d8e290c462806b869176d174ed057627acc",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/9e55d1fe-fd9d-3ead-838d-676aec275267/front-1200"
+ },
+ "1947": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "df8fd8f3a76c136b84164f41e0ecdec2a9eb3f11",
+  "size": 500,
+  "source": "manual"
+ },
+ "19475": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "772b8400156bca25488cf9730fc48016dc0d2382",
+  "size": 700,
+  "source": "manual"
  },
  "19478": {
   "how": "auto",
@@ -3905,6 +4563,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/a1084754-8bb5-3ebc-bbd2-6a27d48e798a/front-1200"
  },
+ "1955": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "2293dea51b3b4d09287a4fa1c61221061d1d0c7c",
+  "size": 1000,
+  "source": "manual"
+ },
  "1956": {
   "how": "chosen",
   "mbid": "005909de-978b-3450-a820-c89b7dae787a",
@@ -3918,6 +4583,13 @@
   "sha1": "e96e85e28844157cc828a55cbeafa7e6256951d4",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/14c5e04e-c2eb-3437-b3d3-9dd42c297e09/front-1200"
+ },
+ "1957": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "fc64532b82475b4d9c8e62a6a40db00aaa6c1d22",
+  "size": 1200,
+  "source": "manual"
  },
  "1958": {
   "how": "chosen",
@@ -3953,6 +4625,13 @@
   "sha1": "a936d8466586eb27064d97102789b136d6eaa1a7",
   "size": 605,
   "source": "https://coverartarchive.org/release-group/24cfe4c3-06c4-3148-9e32-b88dd2aebdb3/front-1200"
+ },
+ "19605": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "fd1c5afe0dccd11975967123132bdb4cef9edba8",
+  "size": 640,
+  "source": "manual"
  },
  "1961": {
   "how": "auto",
@@ -4087,6 +4766,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/1134696c-1078-3c38-bcaa-4ee7c320670a/front-1200"
  },
+ "1970": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "5db466dd0d5695fcd6e04afa1af2ad19d4f90784",
+  "size": 978,
+  "source": "manual"
+ },
  "19708": {
   "how": "auto",
   "mbid": "aa7762d3-fc74-3344-ad2f-c59f8c986466",
@@ -4129,6 +4815,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/4e78704a-2ab1-3352-b7e0-3a3b355ca6b7/front-1200"
  },
+ "19749": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "2d42aac1c5f8752861a7011975e3e82f348ddaa3",
+  "size": 700,
+  "source": "manual"
+ },
  "1975": {
   "how": "auto",
   "mbid": "f4bda911-aeec-30fc-9eae-75d7c2694620",
@@ -4150,12 +4843,26 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/dfc9abdd-b9b8-3cea-b760-cb620e20825e/front-1200"
  },
+ "1977": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "d1a9800e1795bec67b73322d85d91c9bb787791a",
+  "size": 988,
+  "source": "manual"
+ },
  "19779": {
   "how": "auto",
   "mbid": "c9cf80df-db8f-34b4-9b86-012edfa6180f",
   "sha1": "9be656434c47cb77304b000e980ece4c76344a9d",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/c9cf80df-db8f-34b4-9b86-012edfa6180f/front-1200"
+ },
+ "1978": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "958822f8d55f5e87d47fa0c1d25290e27a6175b3",
+  "size": 1198,
+  "source": "manual"
  },
  "1979": {
   "how": "auto",
@@ -4177,6 +4884,20 @@
   "sha1": "527e6752f67d3703f3d0f0a823b8e68a4478d75b",
   "size": 500,
   "source": "https://coverartarchive.org/release-group/6f9f6899-c0d3-311d-ae87-a10ae6bc53a9/front-1200"
+ },
+ "19801": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "8db302ee6973bc4d2ae69f0aabc42e2a5780e00b",
+  "size": 790,
+  "source": "manual"
+ },
+ "19808": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "ab783c4ad3cd1dc713fcc4aa278339a77ea3e7ab",
+  "size": 600,
+  "source": "manual"
  },
  "1981": {
   "how": "auto",
@@ -4219,6 +4940,13 @@
   "sha1": "c4fb2733e9d49500a0c6fcbb1865a1e6a7f74981",
   "size": 500,
   "source": "https://coverartarchive.org/release-group/008e02ac-c1ec-32e1-ab1a-62851dd185b9/front-1200"
+ },
+ "19851": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "3901b2b82a8b972d46c7935ed5aa4414c525e5b0",
+  "size": 700,
+  "source": "manual"
  },
  "19856": {
   "how": "auto",
@@ -4311,6 +5039,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/54ab6153-7be3-4af4-a335-219aabdfd8b2/front-1200"
  },
+ "1992": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "51ed1d08c1c9f13b02c6d2a3b7ac7389c9f7afef",
+  "size": 299,
+  "source": "manual"
+ },
  "19921": {
   "how": "auto",
   "mbid": "13081627-5418-300c-af24-f65875ab61b7",
@@ -4332,6 +5067,13 @@
   "size": 614,
   "source": "https://coverartarchive.org/release-group/0f3566a5-f14c-3a93-9966-33a9028eb3f5/front-1200"
  },
+ "1994": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "29752fa999878e92ef62d18318ebe7895a09f661",
+  "size": 350,
+  "source": "manual"
+ },
  "19948": {
   "how": "auto",
   "mbid": "3e63aa06-0538-3680-8d11-800f5950b9b3",
@@ -4352,6 +5094,13 @@
   "sha1": "e4c27f7044e2673ef8ebc42a6ad32fd28e98d038",
   "size": 500,
   "source": "https://coverartarchive.org/release-group/18037a41-2695-3a8f-a732-f6653a7f125b/front-1200"
+ },
+ "19966": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "5e9dab73dfde5a43c54bdf1ec27bb89222f5f23c",
+  "size": 537,
+  "source": "manual"
  },
  "1997": {
   "how": "auto",
@@ -4402,6 +5151,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/35cf28a7-13e1-4ed9-97d2-feb990854420/front-1200"
  },
+ "1999": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "e62dfea54fd14f459535f8467507a2554d6c69da",
+  "size": 630,
+  "source": "manual"
+ },
  "2000": {
   "how": "auto",
   "mbid": "387b9488-0b76-369e-a7a4-ab38dad00675",
@@ -4415,6 +5171,13 @@
   "sha1": "042a61986debc706434d2656f302d3391e9c2621",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/f0d042e6-6f09-4860-ae7c-d6c70cd613db/front-1200"
+ },
+ "2001": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "78a3d9fb4472f28f4872e1c598a6669c22fa5536",
+  "size": 500,
+  "source": "manual"
  },
  "20017": {
   "how": "auto",
@@ -4444,6 +5207,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/b3c83c83-4280-363f-8ecc-9cb453a8ea18/front-1200"
  },
+ "20038": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "cf2f828608cfb1caadfe7e1158f82f18aca189bb",
+  "size": 300,
+  "source": "manual"
+ },
  "2004": {
   "how": "auto",
   "mbid": "b53623c2-266f-393f-9bc5-71eaac3b5a31",
@@ -4465,6 +5235,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/f7cb51cd-10d1-3d11-b878-c6a059c0ac36/front-1200"
  },
+ "2006": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "2a79772b01f986a90f760606a530bba8294bb59d",
+  "size": 1048,
+  "source": "manual"
+ },
  "2007": {
   "how": "auto",
   "mbid": "7ad131fd-3fd9-3506-a95d-fd8946844056",
@@ -4478,6 +5255,13 @@
   "sha1": "3774a9dca46082a582d97ef16e9ec2afaf082061",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/88b86fe0-26f5-3949-817a-8082145e704d/front-1200"
+ },
+ "2008": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "69110a589897d331e229b1f3e91a282f13020ac3",
+  "size": 992,
+  "source": "manual"
  },
  "2009": {
   "how": "auto",
@@ -4591,6 +5375,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/31e226a2-1359-356a-b39d-4ebcf9a87eec/front-1200"
  },
+ "2016": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "c9186cd55235ad4eb3e2baff2ca0d83172a147f3",
+  "size": 960,
+  "source": "manual"
+ },
  "20161": {
   "how": "auto",
   "mbid": "71640e66-4765-368d-b602-2e1bd7bdd226",
@@ -4668,6 +5459,13 @@
   "size": 1000,
   "source": "https://coverartarchive.org/release-group/052a5c1c-60a7-3df4-a187-76b12bcc3317/front-1200"
  },
+ "2018": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "a48d7230c0f4ae4666392a5fc12f3c1b51f4e1f4",
+  "size": 636,
+  "source": "manual"
+ },
  "20181": {
   "how": "auto",
   "mbid": "5a2d1be3-c9be-4045-9c68-ba6e326a7a58",
@@ -4709,6 +5507,13 @@
   "sha1": "311bd04cc1981586cfcb26513790e3fc16990608",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/58f7487a-c669-3fff-ad44-2d174b7d7af9/front-1200"
+ },
+ "2024": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "e29bec71491659c0492a6c63718768ddd23815c4",
+  "size": 600,
+  "source": "manual"
  },
  "2025": {
   "how": "auto",
@@ -4766,6 +5571,13 @@
   "size": 500,
   "source": "https://coverartarchive.org/release-group/aa1a7b07-cea2-3a86-a7f6-2951e38475e2/front-1200"
  },
+ "20296": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "fe185cab89e550d5f12018d1b239fdc1680cb488",
+  "size": 1200,
+  "source": "manual"
+ },
  "2030": {
   "how": "auto",
   "mbid": "77938682-926f-332a-8dbd-4bb174b6ef71",
@@ -4800,6 +5612,13 @@
   "sha1": "027bbc67ea681eaa93b6ed0b30eee7a981d3d92b",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/e11eb706-19a4-378c-8645-038a6b5ec5e6/front-1200"
+ },
+ "2034": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "2a3195847c587d148ba7f62a6abb1e8ad3ca7bdf",
+  "size": 537,
+  "source": "manual"
  },
  "2035": {
   "how": "auto",
@@ -4892,6 +5711,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/47ba2d59-5544-34a4-b108-dc08c0956298/front-1200"
  },
+ "2042": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "e9cd2f7acc7a5b2bf8f497dec1f1b0089c60d269",
+  "size": 500,
+  "source": "manual"
+ },
  "20422": {
   "how": "auto",
   "mbid": "4d62b717-64c8-3c0e-b566-75c816dfa697",
@@ -4926,6 +5752,20 @@
   "sha1": "6007c3689eb50ab23c49bc77d03e11758f1c43e1",
   "size": 500,
   "source": "https://coverartarchive.org/release-group/e6cfaa82-c021-3c49-afba-578bcf205b6b/front-1200"
+ },
+ "20454": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "f7b7a6c6b3111f9d60837f7880609e22df879d5d",
+  "size": 467,
+  "source": "manual"
+ },
+ "2046": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "02d4a1eb3d75ff54deeb43e33f91e434f4dba53b",
+  "size": 372,
+  "source": "manual"
  },
  "20464": {
   "how": "chosen",
@@ -4969,6 +5809,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/8f762d58-6aef-379a-9e7a-dca102b9a1d3/front-1200"
  },
+ "2050": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "ca01d17f9845f575000a771dbab84b805885a6e6",
+  "size": 300,
+  "source": "manual"
+ },
  "20507": {
   "how": "auto",
   "mbid": "2a976d93-1131-3821-9bcb-6c79542d93aa",
@@ -4997,6 +5844,13 @@
   "size": 1080,
   "source": "https://coverartarchive.org/release-group/afc4280d-9c04-36e1-9921-987e4dee0b9d/front-1200"
  },
+ "2054": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "a00eb781391366eba409d99ac08068a6b228dbad",
+  "size": 600,
+  "source": "manual"
+ },
  "20541": {
   "how": "chosen",
   "mbid": "cb688885-74b2-4e9b-a18c-6102866151f2",
@@ -5024,6 +5878,13 @@
   "sha1": "df5a3900421a544c61d20ad6aa44a6f6d341fae6",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/9d40dee7-fa3e-3c65-9c88-8d48bb4eaf88/front-1200"
+ },
+ "2056": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "98efff4d93b4b5e75eb24b8235d7e0dd0bc4d197",
+  "size": 200,
+  "source": "manual"
  },
  "2057": {
   "how": "auto",
@@ -5109,6 +5970,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/96895019-83d8-3add-9145-851c8fcb5c34/front-1200"
  },
+ "2063": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "12df7b66e0d507ee56aa47afd0587f83722015fa",
+  "size": 1181,
+  "source": "manual"
+ },
  "2064": {
   "how": "auto",
   "mbid": "e78c5bf3-c3ae-3577-a379-5ebaa86a5836",
@@ -5186,6 +6054,13 @@
   "size": 700,
   "source": "https://coverartarchive.org/release-group/16db6943-c165-46df-9ff0-c8e629b60fb1/front-1200"
  },
+ "2069": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "4a19a4ec93f12188095ceaf0ae3c2de9ceccaa8c",
+  "size": 300,
+  "source": "manual"
+ },
  "20690": {
   "how": "auto",
   "mbid": "82badda6-e137-4c06-a884-57fb67b23515",
@@ -5199,6 +6074,27 @@
   "sha1": "a5c61498a28dfaf3269d4eb8187d969648c5d69c",
   "size": 1080,
   "source": "https://coverartarchive.org/release-group/4471ce10-5b50-37e8-86d4-9dc7ac333956/front-1200"
+ },
+ "20707": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "c94a288a4fbabdede72fbdc0b33ce27b4a50a55c",
+  "size": 600,
+  "source": "manual"
+ },
+ "20708": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "56cbcc288a1ebb1fc81bff94de4603003d6ec001",
+  "size": 700,
+  "source": "manual"
+ },
+ "20709": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "b264af2dfd11ced9d397b2d0995ab3e6d85e6c31",
+  "size": 593,
+  "source": "manual"
  },
  "2071": {
   "how": "chosen",
@@ -5277,6 +6173,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/451dca98-c118-32e1-9244-c47ca9c3c0f9/front-1200"
  },
+ "2076": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "f2f3caf4b49bcd2c6aa3829a29372a8a4f0d70cf",
+  "size": 592,
+  "source": "manual"
+ },
  "20770": {
   "how": "auto",
   "mbid": "5e53fed6-a262-42f5-ae26-58a7b6cae852",
@@ -5291,12 +6194,26 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/e6a580bd-5d29-3acd-a959-0bfab002ee6f/front-1200"
  },
+ "2079": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "b280042b0f65f2f571b3acd0d7ba5e390d2938ce",
+  "size": 500,
+  "source": "manual"
+ },
  "2081": {
   "how": "auto",
   "mbid": "5448512a-ba51-3783-8ca9-8c46760e56a5",
   "sha1": "62b4e5670f74fab21c155e46f5560540493f52fb",
   "size": 250,
   "source": "https://coverartarchive.org/release-group/5448512a-ba51-3783-8ca9-8c46760e56a5/front-1200"
+ },
+ "20817": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "afda699b51f0670f44f2a1937620fb65399d5943",
+  "size": 700,
+  "source": "manual"
  },
  "2082": {
   "how": "auto",
@@ -5326,6 +6243,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/50177617-cbef-3792-a2c7-268e0ace3db9/front-1200"
  },
+ "2084": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "1f7abcfa1f807270426c08c108f0fb6586ec4062",
+  "size": 700,
+  "source": "manual"
+ },
  "2085": {
   "how": "auto",
   "mbid": "e53310bf-8ccc-3d7f-a0b7-5ca4dbababcb",
@@ -5339,6 +6263,13 @@
   "sha1": "34db4fdf3bccdff1152eb23571217a770dfb5e5e",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/7919a5c3-db81-39ec-8ab3-5a84a0f96e45/front-1200"
+ },
+ "2086": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "6c2eedb985b493d86cbbae8ac75fdb5b550d0c49",
+  "size": 1177,
+  "source": "manual"
  },
  "20866": {
   "how": "auto",
@@ -5459,12 +6390,26 @@
   "size": 300,
   "source": "https://coverartarchive.org/release-group/39233c0b-5571-3197-824b-5da9de4b6407/front-1200"
  },
+ "2099": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "471f14a8610bcc8241d66cc3469916536a080f38",
+  "size": 1024,
+  "source": "manual"
+ },
  "2100": {
   "how": "auto",
   "mbid": "98e59d65-f790-34a4-9880-c82f9921fbf1",
   "sha1": "ba95a656da108d7f042a6cc80813eae610c776ec",
   "size": 717,
   "source": "https://coverartarchive.org/release-group/98e59d65-f790-34a4-9880-c82f9921fbf1/front-1200"
+ },
+ "2101": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "453d191fb984e3beff7fabd7468b469c986e6fd9",
+  "size": 1200,
+  "source": "manual"
  },
  "21013": {
   "how": "auto",
@@ -5508,12 +6453,26 @@
   "size": 599,
   "source": "https://coverartarchive.org/release-group/db8caf69-323e-3183-ad1a-9c8ffce30ca0/front-1200"
  },
+ "2106": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "37177f409f6e364835781319d7fbf6aa16db7a42",
+  "size": 590,
+  "source": "manual"
+ },
  "2107": {
   "how": "chosen",
   "mbid": "a6afac1f-5366-3c0f-8594-860342060c11",
   "sha1": "8c37d05686d2f12eafc866b2f07a85543058d252",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/a6afac1f-5366-3c0f-8594-860342060c11/front-1200"
+ },
+ "2108": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "2a296d548aa33b7bbe77c12e40be8dea890dd688",
+  "size": 896,
+  "source": "manual"
  },
  "21088": {
   "how": "auto",
@@ -5571,6 +6530,13 @@
   "size": 713,
   "source": "https://coverartarchive.org/release-group/7c3431fb-97a4-34ac-ad07-2314d6f04cef/front-1200"
  },
+ "2112": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "8cf233bf40f491042be61c36ee45ec2796d6d801",
+  "size": 1200,
+  "source": "manual"
+ },
  "2113": {
   "how": "auto",
   "mbid": "f63a7c53-571f-3d4a-a942-053f56590605",
@@ -5626,6 +6592,13 @@
   "sha1": "f3b41f90be871da2e259d31a1f50cee0cbd3c311",
   "size": 1000,
   "source": "https://coverartarchive.org/release-group/207cda66-480e-356c-b34a-adbb940e2c87/front-1200"
+ },
+ "21185": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "453dd58af7c1991c74e701674f7e2464acd391f8",
+  "size": 700,
+  "source": "manual"
  },
  "2119": {
   "how": "chosen",
@@ -5774,6 +6747,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/6075a004-e983-3a00-8a13-50af32f0e200/front-1200"
  },
+ "21317": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "c81cddd6ed4d93abaae784af7e75b960c0859f5c",
+  "size": 597,
+  "source": "manual"
+ },
  "2132": {
   "how": "auto",
   "mbid": "b7f5ed97-bb72-31fb-acd8-4bad86d95a58",
@@ -5787,6 +6767,13 @@
   "sha1": "2d804465bbd6db84c7c55aa48e784709ef9ce2ec",
   "size": 599,
   "source": "https://coverartarchive.org/release-group/31a5632f-6511-3de2-ba4f-e3c11d579ae3/front-1200"
+ },
+ "2133": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "e69882ff1cbd23a5e7afb887a8955dd39b93e959",
+  "size": 600,
+  "source": "manual"
  },
  "2134": {
   "how": "auto",
@@ -5858,6 +6845,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/4218e879-c04f-3b5f-89fc-1473e8f6abd2/front-1200"
  },
+ "21393": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "0800f0a60dc75e3557e6bb4f63f0a836c4ee9e81",
+  "size": 1196,
+  "source": "manual"
+ },
  "21399": {
   "how": "auto",
   "mbid": "afcf1710-40aa-3614-85e4-ab2cf12a7a5a",
@@ -5921,6 +6915,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/5e9318ae-4670-3907-8c3b-19f9bc4be886/front-1200"
  },
+ "2145": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "bb66d53dfea4723288f19c28aaa52921f18c4d8b",
+  "size": 640,
+  "source": "manual"
+ },
  "21454": {
   "how": "auto",
   "mbid": "7e927100-017c-4151-853f-17566e0d8387",
@@ -5977,12 +6978,26 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/de810153-6e24-421f-a743-0b51bfc9d6da/front-1200"
  },
+ "2149": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "c576b7941f11404bf6037e1a925d821268371dc8",
+  "size": 350,
+  "source": "manual"
+ },
  "2150": {
   "how": "auto",
   "mbid": "549a45d4-4a2a-34b0-b355-4b7854ddc567",
   "sha1": "371fcbf863ecde994de0c3e394fcaa8d6aa66208",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/549a45d4-4a2a-34b0-b355-4b7854ddc567/front-1200"
+ },
+ "21500": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "a44e6e7d7762c872fac1dfd0686b85ac897d3db6",
+  "size": 700,
+  "source": "manual"
  },
  "2151": {
   "how": "auto",
@@ -6012,6 +7027,13 @@
   "size": 470,
   "source": "https://coverartarchive.org/release-group/6e9e4ffa-6ce8-4a40-af94-8fa2af35e196/front-1200"
  },
+ "2154": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "86548c3113ce9c69af54d5b731da2310503a1912",
+  "size": 350,
+  "source": "manual"
+ },
  "2155": {
   "how": "chosen",
   "mbid": "d8b82e88-aee1-3708-b613-26edd87ec32d",
@@ -6040,6 +7062,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/b6a3952b-9977-351c-a80a-73e023143858/front-1200"
  },
+ "21579": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "12d0db29c7ad94a3f6bc8e847d007900447a8163",
+  "size": 640,
+  "source": "manual"
+ },
  "2158": {
   "how": "auto",
   "mbid": "cf5aa33c-1017-3c4c-936f-9ce150f6ce1e",
@@ -6053,6 +7082,20 @@
   "sha1": "e04e488f96f4bc46c358663e8ac395512bf0e102",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/f9cefa21-9602-447b-8eea-eef29c3ec351/front-1200"
+ },
+ "2159": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "ef9f43ff5ba6f61da87928aab6ce750e763b62d2",
+  "size": 1199,
+  "source": "manual"
+ },
+ "21598": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "63c7018120386bc59d5142d8b00d79091ca4d0c3",
+  "size": 587,
+  "source": "manual"
  },
  "2160": {
   "how": "auto",
@@ -6131,6 +7174,27 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/7d5a684e-73a3-325c-a59c-34c9a941d8d6/front-1200"
  },
+ "2168": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "edac50d48616809ad6d750c7165cb0b1aa476eb6",
+  "size": 1057,
+  "source": "manual"
+ },
+ "21680": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "5ea99a362c5441040cda89d2327e3fd188e2945e",
+  "size": 700,
+  "source": "manual"
+ },
+ "2169": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "da5f5b2049e54361503ba4608b65a1bcd34a41df",
+  "size": 200,
+  "source": "manual"
+ },
  "2170": {
   "how": "auto",
   "mbid": "df0bfd42-78a9-40c3-a45f-a12e10d446f8",
@@ -6145,12 +7209,26 @@
   "size": 706,
   "source": "https://coverartarchive.org/release-group/f0365d8d-19e3-36fb-8d99-dae52a82b60a/front-1200"
  },
+ "21717": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "9756d79cacd00e8bb60de81b2caa20c52223484f",
+  "size": 700,
+  "source": "manual"
+ },
  "2173": {
   "how": "auto",
   "mbid": "c7c6f36a-2a3d-3594-99d5-6033fd5d5fb4",
   "sha1": "c7a6868559e130828dc54fd7bd8b7cca6d938f5c",
   "size": 160,
   "source": "https://coverartarchive.org/release-group/c7c6f36a-2a3d-3594-99d5-6033fd5d5fb4/front-1200"
+ },
+ "21731": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "21562693ba0405ec9dca498066d456cfcfb83b3f",
+  "size": 300,
+  "source": "manual"
  },
  "2174": {
   "how": "auto",
@@ -6243,6 +7321,13 @@
   "size": 500,
   "source": "https://coverartarchive.org/release-group/994cdad1-0365-3439-89ed-6686bd563503/front-1200"
  },
+ "2180": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "d599f882628148b94534438d20d814f0f5822561",
+  "size": 453,
+  "source": "manual"
+ },
  "2181": {
   "how": "auto",
   "mbid": "7b33b808-c0df-366a-9d17-ee55d61a9c4e",
@@ -6285,6 +7370,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/ab570ccb-b06b-3746-8147-4903163ba895/front-1200"
  },
+ "2183": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "e2a242c7fb8a5baefd815b41dde198d766f82ba7",
+  "size": 700,
+  "source": "manual"
+ },
  "21834": {
   "how": "chosen",
   "mbid": "7be633bd-d1f6-3d89-8939-803ae0ed0de8",
@@ -6319,6 +7411,20 @@
   "sha1": "0d87af222cb43f6a81d47b704d0df3b0e03f222a",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/1bdbbbcd-6380-3726-b039-86fe0559f273/front-1200"
+ },
+ "21861": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "a384a96334e8d9b504eabccbb30723bc558d9240",
+  "size": 646,
+  "source": "manual"
+ },
+ "2187": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "44498f91652c5b23aace7705f1af4ad438dc9798",
+  "size": 500,
+  "source": "manual"
  },
  "21870": {
   "how": "chosen",
@@ -6368,6 +7474,13 @@
   "sha1": "5a7dc9269158fa09dfbf3e8225999ba0dda700f5",
   "size": 939,
   "source": "https://coverartarchive.org/release-group/e3757d7c-77e2-41a1-b0d5-3a934c0dc7fb/front-1200"
+ },
+ "2190": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "89998b5954eb5065f739075851655c3563ac48e6",
+  "size": 1000,
+  "source": "manual"
  },
  "21903": {
   "how": "auto",
@@ -6460,12 +7573,26 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/5ed697c6-32fe-3ef1-a4ba-adc295304a13/front-1200"
  },
+ "2196": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "b17b70301d0183ec663dce0866522f77ad844ade",
+  "size": 354,
+  "source": "manual"
+ },
  "21960": {
   "how": "auto",
   "mbid": "8e6d79f5-1e09-4c96-9b12-e3c41064bb6a",
   "sha1": "ae7f595bbb5a3e1e0da55e7379a8b844c002a03d",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/8e6d79f5-1e09-4c96-9b12-e3c41064bb6a/front-1200"
+ },
+ "21961": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "6b3c01f861acf09ab246186f5c9a2956b5898193",
+  "size": 700,
+  "source": "manual"
  },
  "21962": {
   "how": "auto",
@@ -6481,6 +7608,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/58b473e2-5bc0-4f9f-bde3-8615b6ba72a7/front-1200"
  },
+ "21968": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "d8026d5c1bfd9c7576651b14d335bd821e067c70",
+  "size": 700,
+  "source": "manual"
+ },
  "21969": {
   "how": "auto",
   "mbid": "9decbf39-4421-49f1-a326-b1396121f839",
@@ -6494,6 +7628,13 @@
   "sha1": "7828e095a569c53c06389c3f613a541eaf086509",
   "size": 500,
   "source": "https://coverartarchive.org/release-group/fbcbd0e0-ab86-3fa5-b504-2f8b87e649b2/front-1200"
+ },
+ "21970": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "1827cdda1a2d0fcbc5d220b8d3c79fbdba0923d1",
+  "size": 1000,
+  "source": "manual"
  },
  "21971": {
   "how": "chosen",
@@ -6530,6 +7671,13 @@
   "size": 410,
   "source": "https://coverartarchive.org/release-group/51a0854c-63da-4658-bb66-65b97c494ebd/front-1200"
  },
+ "2199": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "2019b93fc75cb14512b17aeca3856712a246b0a8",
+  "size": 594,
+  "source": "manual"
+ },
  "21990": {
   "how": "auto",
   "mbid": "8e8c0843-a856-38f6-ab37-71d54a277687",
@@ -6543,6 +7691,13 @@
   "sha1": "4fbbdde6433a1302a744be2824d224e244b1c66c",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/4dffa9f5-6945-43d8-9aed-19f624bef0a1/front-1200"
+ },
+ "2200": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "d96f150cf59fb3a1b59f679f8a3db8380cd556bd",
+  "size": 526,
+  "source": "manual"
  },
  "22000": {
   "how": "auto",
@@ -6585,6 +7740,13 @@
   "sha1": "84f50b49e4233fab6077cca54b242ead4452e2d7",
   "size": 1000,
   "source": "https://coverartarchive.org/release-group/e0e938bc-f370-3e43-b991-bd0679f72052/front-1200"
+ },
+ "22045": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "1380cb8d8e828da7b90d6445cb9d8b94d976f542",
+  "size": 894,
+  "source": "manual"
  },
  "22046": {
   "how": "auto",
@@ -6635,6 +7797,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/564ebe39-4d24-32c7-982d-416149393780/front-1200"
  },
+ "22082": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "79f9fc7cd5897dd1bbf6777475fb603b1b35f74e",
+  "size": 1200,
+  "source": "manual"
+ },
  "2209": {
   "how": "auto",
   "mbid": "b4db0136-f2c7-44ce-b234-52e2ed8528e2",
@@ -6670,6 +7839,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/63c5d191-b8c8-3cbc-b706-e5a6ad23bcea/front-1200"
  },
+ "22112": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "e9becf4ec4a5c2f6fbeaf15d22dca7e433a11b98",
+  "size": 1200,
+  "source": "manual"
+ },
  "22115": {
   "how": "auto",
   "mbid": "9702e207-9efa-42e0-810f-042adc23cbf9",
@@ -6697,6 +7873,13 @@
   "sha1": "81cc2d7d8be1dc3aa6e6e74386730708747701af",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/5ef7ef5c-f9aa-3800-9f55-ec58130846ba/front-1200"
+ },
+ "22132": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "1b3074b657c51385b4dee309c56996b0f99af062",
+  "size": 640,
+  "source": "manual"
  },
  "22138": {
   "how": "auto",
@@ -6754,6 +7937,13 @@
   "size": 800,
   "source": "https://coverartarchive.org/release-group/c99ccdc8-f464-32ab-a711-a98da62f1ba0/front-1200"
  },
+ "22178": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "e47d9ea080cb38a6ea022e5b60ab57590636e720",
+  "size": 640,
+  "source": "manual"
+ },
  "2218": {
   "how": "auto",
   "mbid": "0539b843-2228-36f5-965d-f370d05f66c3",
@@ -6768,6 +7958,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/9584e28b-66a7-3846-8d52-b3008a283539/front-1200"
  },
+ "2219": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "cc06336a8d420ba9206d0fe463737ba89a9bdf4f",
+  "size": 1024,
+  "source": "manual"
+ },
  "22197": {
   "how": "auto",
   "mbid": "c27c4bc3-98da-33ea-ad7a-5a765ccf9580",
@@ -6781,6 +7978,13 @@
   "sha1": "5600b472ff47bbd22f1fbade8773a447f0ae8523",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/2f1501d2-290e-3e0b-8e4f-85db2b91e757/front-1200"
+ },
+ "22203": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "1b04c270636c6680dbf19777a4a6f0c8e1339ea0",
+  "size": 1200,
+  "source": "manual"
  },
  "2221": {
   "how": "auto",
@@ -6908,6 +8112,13 @@
   "size": 1024,
   "source": "https://coverartarchive.org/release-group/5bd8a009-8991-37a1-adef-ed820c4ff06e/front-1200"
  },
+ "2232": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "ab3817b468bdfe1643143afcafe72633685f1209",
+  "size": 700,
+  "source": "manual"
+ },
  "2233": {
   "how": "auto",
   "mbid": "7882cea8-bd15-3ff7-a62a-f22f49c6a0c1",
@@ -6957,6 +8168,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/5a676824-18cd-4f7f-89f0-df21623e2042/front-1200"
  },
+ "2238": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "5544846a7aef1a651e10511a92944b3fdd75782a",
+  "size": 640,
+  "source": "manual"
+ },
  "2239": {
   "how": "auto",
   "mbid": "1cf3d29d-e17d-3a68-bc94-49fded9db385",
@@ -6977,6 +8195,27 @@
   "sha1": "0afa6a7b51a2926e929aee9f14f9271ffe2a0a47",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/ab646815-8c2b-3cd9-bf9c-98e6853c1be7/front-1200"
+ },
+ "22402": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "2cf36b2ffa6ec0e8bc7c38429030c062ff4a8cd7",
+  "size": 1200,
+  "source": "manual"
+ },
+ "2241": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "85534d7d9179dc46f6b55edbfd59674e9b37a9d7",
+  "size": 583,
+  "source": "manual"
+ },
+ "22416": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "3914f21293a4509b4144ad2b91dd6f0f145e50ae",
+  "size": 640,
+  "source": "manual"
  },
  "2242": {
   "how": "auto",
@@ -7026,6 +8265,13 @@
   "sha1": "14d0119e55b76c2e09f92cdd923aa5904401fc0a",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/1d5c9a17-7ac4-4e84-9ada-0fa9884ec6fe/front-1200"
+ },
+ "22455": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "15a2e594a494c8763845d0f7242a54d0e4dc0d6e",
+  "size": 1200,
+  "source": "manual"
  },
  "2246": {
   "how": "auto",
@@ -7082,6 +8328,13 @@
   "sha1": "f4d433c575c1081087fe1e81480e16ad3103b7bc",
   "size": 1024,
   "source": "https://coverartarchive.org/release-group/9d62494c-3035-39d7-b423-49adaf1d5504/front-1200"
+ },
+ "22508": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "79f777ea98b00ce312b59de1d26ec4d00a0dac02",
+  "size": 640,
+  "source": "manual"
  },
  "2251": {
   "how": "chosen",
@@ -7181,6 +8434,13 @@
   "size": 520,
   "source": "https://coverartarchive.org/release-group/c595fc36-e198-37cb-8eb7-3f948cbf0454/front-1200"
  },
+ "2259": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "0572d1af2fe58157faac4df2b635e3120ac95424",
+  "size": 640,
+  "source": "manual"
+ },
  "22597": {
   "how": "auto",
   "mbid": "23b7e9e9-8820-4a49-b44f-a7a60e0a7e81",
@@ -7201,6 +8461,13 @@
   "sha1": "59a71ef52bd7cc36db98484533001d830fba7996",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/4b71f77f-06d8-32ac-ae9c-5dc6995223b3/front-1200"
+ },
+ "22606": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "eccdc3d8935041c9b9a972ecba5976bbb5811f2a",
+  "size": 1200,
+  "source": "manual"
  },
  "2261": {
   "how": "chosen",
@@ -7264,6 +8531,13 @@
   "sha1": "2d01c7eacebe1920641c58c2abe3423d61adeb4a",
   "size": 900,
   "source": "https://coverartarchive.org/release-group/b7d1b94c-0837-3bb8-a3bb-c23c2a2ff54b/front-1200"
+ },
+ "2265": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "0da2c5663fea7397fca570e4859b34edc8784cfe",
+  "size": 549,
+  "source": "manual"
  },
  "2266": {
   "how": "auto",
@@ -7356,6 +8630,13 @@
   "size": 800,
   "source": "https://coverartarchive.org/release-group/cb5d08d3-e7bd-31a4-87c4-2bae64572faa/front-1200"
  },
+ "22717": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "c304a030bc0ad4622e5d24f4f93982ec08349a66",
+  "size": 1200,
+  "source": "manual"
+ },
  "2272": {
   "how": "chosen",
   "mbid": "d730bee5-5d67-343e-99e5-7297d0459747",
@@ -7377,6 +8658,13 @@
   "size": 599,
   "source": "https://coverartarchive.org/release-group/76856533-ccfc-4114-a5c5-08001989fb76/front-1200"
  },
+ "2273": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "0767c7958fea9432421dc8e3077a640240c47c6a",
+  "size": 1200,
+  "source": "manual"
+ },
  "2274": {
   "how": "auto",
   "mbid": "618f013f-640f-3a69-8d2c-227f73766e28",
@@ -7397,6 +8685,13 @@
   "sha1": "7b67aa0f2a2d37ebf1c4d3c1883aad5b5c5863a4",
   "size": 961,
   "source": "https://coverartarchive.org/release-group/9690caf8-c0b9-3ce9-877c-67940cf3b949/front-1200"
+ },
+ "22758": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "aec0a39884b7f417343e7a7464fc3da3abfd2975",
+  "size": 700,
+  "source": "manual"
  },
  "2276": {
   "how": "auto",
@@ -7433,6 +8728,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/a0b94d0a-210b-4b15-bd1d-93be2196c14a/front-1200"
  },
+ "22780": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "ff3619fe3ef1eb9f9e2de764dda14de3b7c194e2",
+  "size": 1200,
+  "source": "manual"
+ },
  "22783": {
   "how": "auto",
   "mbid": "23ba7d49-2821-4bea-9c7c-78d180a27a79",
@@ -7468,6 +8770,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/3c06ec78-508f-3282-876d-a029794bab85/front-1200"
  },
+ "22821": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "a06bfe5ace710bee068f0f19474e92924c21f6d9",
+  "size": 700,
+  "source": "manual"
+ },
  "2283": {
   "how": "auto",
   "mbid": "494bf606-d2f7-36d0-8340-eadad8601d2b",
@@ -7502,6 +8811,13 @@
   "sha1": "2e983b08ace696f33aa1f818fd47ffbbbb5b800d",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/89bc97c8-921a-3758-8481-3b39c564e297/front-1200"
+ },
+ "22861": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "9736e9211d97f4e4164d2da1bbf02c3c74010709",
+  "size": 1200,
+  "source": "manual"
  },
  "2287": {
   "how": "auto",
@@ -7629,6 +8945,13 @@
   "size": 800,
   "source": "https://coverartarchive.org/release-group/73a959e2-b993-3eb8-87ed-f94238e04847/front-1200"
  },
+ "2297": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "355ef0ea615e2eadc9f77708f32e5b501c2360cd",
+  "size": 1200,
+  "source": "manual"
+ },
  "2298": {
   "how": "auto",
   "mbid": "6afc5188-5b64-3f5a-9600-3c8cdbbd5608",
@@ -7698,6 +9021,13 @@
   "sha1": "9cb0d213d31338df3505ddd6902a2047dbba3323",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/d03a3ae3-4a33-4c50-8501-00710070549c/front-1200"
+ },
+ "23027": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "0baf506b018f49983c6e0d651c6d3ddd7c26f3c1",
+  "size": 1200,
+  "source": "manual"
  },
  "23028": {
   "how": "chosen",
@@ -7769,6 +9099,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/ea9427c5-45db-401e-8804-b7057cd9e3d3/front-1200"
  },
+ "23079": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "3053950dd552a7bd7788b4e069894ccc7cc55345",
+  "size": 640,
+  "source": "manual"
+ },
  "2308": {
   "how": "auto",
   "mbid": "469b4890-9304-3f8e-a187-e1e1a19727ab",
@@ -7776,12 +9113,26 @@
   "size": 1000,
   "source": "https://coverartarchive.org/release-group/469b4890-9304-3f8e-a187-e1e1a19727ab/front-1200"
  },
+ "2309": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "06375aacf7e77b19fd18966bb58c098edd39e980",
+  "size": 1200,
+  "source": "manual"
+ },
  "23092": {
   "how": "auto",
   "mbid": "e171597d-e6d5-36c8-8d0e-63daf79796b8",
   "sha1": "6c2e662c7b73df121864cc0a35386bfdafa481cd",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/e171597d-e6d5-36c8-8d0e-63daf79796b8/front-1200"
+ },
+ "23098": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "077a1aacffc540d5979a567f076ea8c943d60f18",
+  "size": 484,
+  "source": "manual"
  },
  "2311": {
   "how": "auto",
@@ -7796,6 +9147,13 @@
   "sha1": "a4867f8f7e725cf2ca3a0682c58f1f44591b5001",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/953e1348-daaa-4a78-a102-0f6af7293292/front-1200"
+ },
+ "2312": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "ac09b815c9796231ef5529fc266bf96c117fa186",
+  "size": 997,
+  "source": "manual"
  },
  "2313": {
   "how": "auto",
@@ -7874,6 +9232,13 @@
   "size": 599,
   "source": "https://coverartarchive.org/release-group/e01e0c7a-fb5d-3331-b6bd-0ffd25cc4ced/front-1200"
  },
+ "2320": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "952e1cd20b9d5a79050b752204d8d31cbee11bc3",
+  "size": 1200,
+  "source": "manual"
+ },
  "23206": {
   "how": "auto",
   "mbid": "385260ae-c9fb-39ca-90ea-a0cc037a61ae",
@@ -7888,6 +9253,20 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/6f285675-2ae8-3a6c-883a-0e29f8a6d1c6/front-1200"
  },
+ "2322": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "36de84e2d27ea92dcd29d9bf55efeb740d5f8099",
+  "size": 522,
+  "source": "manual"
+ },
+ "23221": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "6c7be4ec5427c1f8b423c6709dfa90c3585c587f",
+  "size": 700,
+  "source": "manual"
+ },
  "23222": {
   "how": "auto",
   "mbid": "1fadec3d-7451-32e8-9194-ad7e5312cb9b",
@@ -7901,6 +9280,13 @@
   "sha1": "33873685b1371070d63f15bdcc2c3c28bb83be0b",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/5f84e8b9-b8e5-3fbf-b514-0192a62d88b6/front-1200"
+ },
+ "23235": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "d2c147c391784d17d0b4053b5e2fe6c0bc12afa0",
+  "size": 700,
+  "source": "manual"
  },
  "2324": {
   "how": "auto",
@@ -7930,6 +9316,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/30a4b3be-e5e2-354f-840d-c0794a0065ce/front-1200"
  },
+ "23263": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "bd34d6783c9ecdb7d1148825e690bea78d4b481c",
+  "size": 350,
+  "source": "manual"
+ },
  "2327": {
   "how": "auto",
   "mbid": "1fa9181e-91a9-3f29-8f4f-d73b18199da0",
@@ -7951,6 +9344,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/56d7dcc5-2c78-3518-b8c2-b7964a758144/front-1200"
  },
+ "2328": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "b970720c83dddff571ea2842a3f661c63b9bdf52",
+  "size": 700,
+  "source": "manual"
+ },
  "23286": {
   "how": "auto",
   "mbid": "3007bae5-86b7-4387-b290-0b23299c46be",
@@ -7965,12 +9365,26 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/ef1e8130-dd5f-336a-85fa-4936a47342bd/front-1200"
  },
+ "2329": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "ff92b4504c1269160a47407994aae17a7efe54ea",
+  "size": 1183,
+  "source": "manual"
+ },
  "23293": {
   "how": "auto",
   "mbid": "c9a222eb-044f-48a4-b0e6-8887a79f374a",
   "sha1": "bb9a4552732110a87cd221498dd06f3baf300a0b",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/c9a222eb-044f-48a4-b0e6-8887a79f374a/front-1200"
+ },
+ "23294": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "49dc0ce28781a17a46df7dc380974e2de2c16fb7",
+  "size": 700,
+  "source": "manual"
  },
  "23299": {
   "how": "auto",
@@ -7986,12 +9400,26 @@
   "size": 500,
   "source": "https://coverartarchive.org/release-group/3ed2e3ed-e87d-3f1c-b393-85c7d336fc9b/front-1200"
  },
+ "23304": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "b06c7cdb95487801f8fd8c0e9013a59243d3b361",
+  "size": 700,
+  "source": "manual"
+ },
  "23305": {
   "how": "chosen",
   "mbid": "8174aafc-ca0f-4eea-9791-9c2a78482266",
   "sha1": "976b0023cb0f4511fd4b55f3d2d1160274e4dad2",
   "size": 471,
   "source": "https://coverartarchive.org/release-group/8174aafc-ca0f-4eea-9791-9c2a78482266/front-1200"
+ },
+ "2331": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "3ee914d3c16f9844954f6af3f1579e6fd3cbef11",
+  "size": 1200,
+  "source": "manual"
  },
  "23314": {
   "how": "chosen",
@@ -8013,6 +9441,13 @@
   "sha1": "1233b267d0f827cbe972964e7dcd61fe7c342277",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/469571c1-7a0c-325d-a8b7-88589a689e5e/front-1200"
+ },
+ "23320": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "42978d69c07050d155d4da90808720c7a76f7c35",
+  "size": 700,
+  "source": "manual"
  },
  "23329": {
   "how": "auto",
@@ -8063,12 +9498,26 @@
   "size": 472,
   "source": "https://coverartarchive.org/release-group/6c153d3a-cf36-37ea-8409-0e48b428315f/front-1200"
  },
+ "2335": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "edd39b8b588631c87eda699e3aa44cbaaf51bf79",
+  "size": 223,
+  "source": "manual"
+ },
  "23350": {
   "how": "auto",
   "mbid": "5e686e07-ab79-3dec-bff6-b66450c055f4",
   "sha1": "25c82092377f7e1a9d77aac8647e7c00d8b3c122",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/5e686e07-ab79-3dec-bff6-b66450c055f4/front-1200"
+ },
+ "23356": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "f8554e015c5723d26f8f6e1681b06b02151efa7b",
+  "size": 640,
+  "source": "manual"
  },
  "2336": {
   "how": "auto",
@@ -8105,12 +9554,26 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/bf089f8e-3259-46e7-b2a1-95d7f167e940/front-1200"
  },
+ "23374": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "bf37b4d70c9a395fc03ab2d0156f13e66893a2f3",
+  "size": 586,
+  "source": "manual"
+ },
  "23377": {
   "how": "auto",
   "mbid": "cd27ba91-162e-3d8a-8042-9451b84aa78e",
   "sha1": "450ad34e4e2ddcd116bf15089492fab79bc58f51",
   "size": 500,
   "source": "https://coverartarchive.org/release-group/cd27ba91-162e-3d8a-8042-9451b84aa78e/front-1200"
+ },
+ "2338": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "4cd27818853b7d3e6d950f14330e6b182d9c63a0",
+  "size": 552,
+  "source": "manual"
  },
  "23384": {
   "how": "auto",
@@ -8168,6 +9631,13 @@
   "size": 800,
   "source": "https://coverartarchive.org/release-group/1bdbee32-2410-304e-92d5-463e8e89d639/front-1200"
  },
+ "23411": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "040db465bbe6f85743b8a34e0c17db9df79285a2",
+  "size": 640,
+  "source": "manual"
+ },
  "23417": {
   "how": "chosen",
   "mbid": "d0a52f62-e66d-34a0-9ff1-c4fce47f517f",
@@ -8188,6 +9658,13 @@
   "sha1": "bbaaa8c2a2ce7a1427a31fcc03231c599160ad96",
   "size": 1189,
   "source": "https://coverartarchive.org/release-group/a52f3e6e-d1d9-3c82-abce-564373ca8d9a/front-1200"
+ },
+ "2343": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "5051bbedbc8394422136db4dd89d5e7dc8ebd2cf",
+  "size": 700,
+  "source": "manual"
  },
  "23432": {
   "how": "auto",
@@ -8301,6 +9778,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/47fe1efe-2f2b-4b84-b234-d58bb1e00453/front-1200"
  },
+ "2352": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "8717e3e7c74c087a98da930a06fa7e685079869e",
+  "size": 1200,
+  "source": "manual"
+ },
  "23521": {
   "how": "auto",
   "mbid": "f37b5f59-d876-346e-a088-b5384fbe0db0",
@@ -8343,6 +9827,27 @@
   "size": 800,
   "source": "https://coverartarchive.org/release-group/8f46c5e3-3b92-4845-ac43-f54ef15713f0/front-1200"
  },
+ "23545": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "64e5832fdc3a4d2a18328dd5bc760bdc90ec8139",
+  "size": 700,
+  "source": "manual"
+ },
+ "2355": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "ae1f57e2f5412c36e03323d1526f9f8c3de72ee6",
+  "size": 300,
+  "source": "manual"
+ },
+ "23555": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "31071025c26c4621a979466c762882d7d05a0840",
+  "size": 700,
+  "source": "manual"
+ },
  "2356": {
   "how": "auto",
   "mbid": "209427d3-424f-31f6-80f2-b5452b41b6a1",
@@ -8357,6 +9862,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/416bb5e5-c7d1-3977-8fd7-7c9daf6c2be6/front-1200"
  },
+ "23575": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "b7cc1cb0515137e875bbc38d92a5c6212e139587",
+  "size": 600,
+  "source": "manual"
+ },
  "23578": {
   "how": "auto",
   "mbid": "1a3d0d0c-38bd-3662-9e27-e507fc949aa6",
@@ -8364,12 +9876,26 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/1a3d0d0c-38bd-3662-9e27-e507fc949aa6/front-1200"
  },
+ "2358": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "f99b6f604d15b07a700b8630567256b26b5f2bba",
+  "size": 700,
+  "source": "manual"
+ },
  "23587": {
   "how": "auto",
   "mbid": "126e574c-f7b5-4247-82aa-994f0ba4a618",
   "sha1": "85b3109c7db2ae5d0ec7aae1fe77cb44dd2159a9",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/126e574c-f7b5-4247-82aa-994f0ba4a618/front-1200"
+ },
+ "2359": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "d96075525094b64494540fd95218b23f22722dce",
+  "size": 1200,
+  "source": "manual"
  },
  "2360": {
   "how": "auto",
@@ -8391,6 +9917,13 @@
   "sha1": "92e09ab375401d26bc13ebe352b2c70e8422629e",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/434d4068-8404-359a-9585-3376d3d1680d/front-1200"
+ },
+ "2361": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "92da776d48cba76c3050089b88553fd734d83558",
+  "size": 300,
+  "source": "manual"
  },
  "23612": {
   "how": "auto",
@@ -8434,6 +9967,20 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/9b5660b9-5e8e-403b-aede-451631f083c0/front-1200"
  },
+ "2364": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "5c095cde122efbf16124fe9ef8f1a1d7113e9840",
+  "size": 700,
+  "source": "manual"
+ },
+ "23644": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "dadcc39e84cf0ab301af50d329e68fd0eb1375f5",
+  "size": 700,
+  "source": "manual"
+ },
  "23646": {
   "how": "auto",
   "mbid": "01563e9f-b706-4845-ac34-dd2765abe27a",
@@ -8447,6 +9994,13 @@
   "sha1": "b0138e2c58c8d6144c337e705d39188354428d1e",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/667c243d-d503-3d1a-bbf9-7198d979dd0b/front-1200"
+ },
+ "23652": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "bd4ca5cddec22c920e79be679e64bc685179d4b7",
+  "size": 1000,
+  "source": "manual"
  },
  "23655": {
   "how": "auto",
@@ -8574,6 +10128,20 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/25d0e38d-21bc-34ea-b8e0-506adbe0a18f/front-1200"
  },
+ "2378": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "56253600887cae45d5d1070c5e098a23a395c8de",
+  "size": 991,
+  "source": "manual"
+ },
+ "2379": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "61d59293dc54555dd231f576e92cc5758b46b768",
+  "size": 1000,
+  "source": "manual"
+ },
  "2380": {
   "how": "auto",
   "mbid": "5f45e483-3c10-37be-ab35-bb3d1138fa27",
@@ -8644,6 +10212,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/d33dbcf6-ab44-3c91-872b-9563f724dc0f/front-1200"
  },
+ "2390": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "baa539eff83aff8bd0f162839d80366e0faebd35",
+  "size": 400,
+  "source": "manual"
+ },
  "2391": {
   "how": "auto",
   "mbid": "ae2d2c8f-e6a0-3a9b-b1bb-d56e7b8bd23b",
@@ -8664,6 +10239,13 @@
   "sha1": "5a79a34b9d4af6b0fe387a14844afb4a9b489f84",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/e79d22e8-bad6-4b4b-a7b1-ea62796b7eee/front-1200"
+ },
+ "2394": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "d57dd8cad546d33b5be3a3d74fb5895f8a003052",
+  "size": 1200,
+  "source": "manual"
  },
  "2395": {
   "how": "auto",
@@ -8692,6 +10274,13 @@
   "sha1": "c68ca4198e855ded31486b80ca1c26ab6caee929",
   "size": 500,
   "source": "https://coverartarchive.org/release-group/e7981a9a-bec8-33a3-b803-de187aa67f14/front-1200"
+ },
+ "2399": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "b8df53ebbc4d97d1b439fd6979c17423a6efe07f",
+  "size": 519,
+  "source": "manual"
  },
  "2400": {
   "how": "chosen",
@@ -8728,6 +10317,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/d9c12c5f-8ad8-334a-a238-fad5a91af242/front-1200"
  },
+ "2405": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "875dc6dd7bdcad4398ac80dad60c0dea295a39ae",
+  "size": 270,
+  "source": "manual"
+ },
  "2406": {
   "how": "auto",
   "mbid": "e9c77cc3-c085-333a-a4a8-6e7f7c0b0ff7",
@@ -8749,6 +10345,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/223866ce-e81a-3120-b215-b7ee69ebbfc7/front-1200"
  },
+ "2409": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "7da22010a25ffd73b81992361ee4b4cb92a88820",
+  "size": 700,
+  "source": "manual"
+ },
  "2410": {
   "how": "auto",
   "mbid": "50701e2b-a074-380e-82aa-cfb21421dbb4",
@@ -8769,6 +10372,13 @@
   "sha1": "c0d68e7e94415737c569d85bc5345152bf292af6",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/70745e26-405e-35ca-89d8-54c1720cfc46/front-1200"
+ },
+ "2413": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "785a5c3d6354b34da6d6f51b229b3e5e24ac354e",
+  "size": 297,
+  "source": "manual"
  },
  "2414": {
   "how": "auto",
@@ -8804,6 +10414,13 @@
   "sha1": "5296e777e2112aa61f585ef020779a55d92d072b",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/686cdbd1-b400-32d8-8cb8-9317a2e41a58/front-1200"
+ },
+ "2419": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "17f35bdc4419716f0794e1967e30220002788c85",
+  "size": 267,
+  "source": "manual"
  },
  "2420": {
   "how": "auto",
@@ -8868,6 +10485,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/241c0a03-6b53-3049-b7dc-9b16bee38099/front-1200"
  },
+ "2429": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "3b0d6f2651b5af030e930ccd336e6a5d657665da",
+  "size": 225,
+  "source": "manual"
+ },
  "2430": {
   "how": "auto",
   "mbid": "c643e23d-3e35-355a-b8ba-0dbe1291b126",
@@ -8903,12 +10527,26 @@
   "size": 500,
   "source": "https://coverartarchive.org/release-group/48bf466c-0e7f-3275-99f1-548fc0575ed4/front-1200"
  },
+ "2435": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "8ed33233dd0f463aecb593488da40c88b05f7028",
+  "size": 160,
+  "source": "manual"
+ },
  "2436": {
   "how": "auto",
   "mbid": "89bdb2a6-219a-3662-b253-06fdfb7267cd",
   "sha1": "cf0caca36391f2a5fd718a38d265a310d27a168d",
   "size": 604,
   "source": "https://coverartarchive.org/release-group/89bdb2a6-219a-3662-b253-06fdfb7267cd/front-1200"
+ },
+ "2437": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "2ffb48bdd5e6e3cc020d689f67475c2365200925",
+  "size": 894,
+  "source": "manual"
  },
  "2438": {
   "how": "auto",
@@ -8923,6 +10561,20 @@
   "sha1": "8cf0210a1d7c361ae3220983ca2c3aba1c291b43",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/bd0fa028-36ce-3e0e-81f2-e7d2b3e058c1/front-1200"
+ },
+ "2440": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "aebc74fb01499c724639cced13a7031df8f05aea",
+  "size": 1000,
+  "source": "manual"
+ },
+ "2441": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "8e0a4b084a28ae959135b0fed7b55350f9b71da0",
+  "size": 700,
+  "source": "manual"
  },
  "2442": {
   "how": "auto",
@@ -8952,6 +10604,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/8a6357ce-b7a2-34d1-a3dd-c7c133773832/front-1200"
  },
+ "2446": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "d4fc3e4e57de2bdaceae1995b471d9a7d26b4341",
+  "size": 400,
+  "source": "manual"
+ },
  "2447": {
   "how": "auto",
   "mbid": "6c178310-6567-3c85-bb18-0cab8dedbd69",
@@ -8965,6 +10624,13 @@
   "sha1": "e0474b0599854d8dece211400ae6cbb06c16255a",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/2d0bd26f-7a0d-3644-b019-6e97a83139ec/front-1200"
+ },
+ "2449": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "5432682ca7e34cdc81a0b8631f10da848d295a74",
+  "size": 1080,
+  "source": "manual"
  },
  "2450": {
   "how": "chosen",
@@ -9008,6 +10674,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/bb12c4b6-2060-3e72-9794-5d369d15f61a/front-1200"
  },
+ "2456": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "422d490a206f21810e214c9e3be428ee02b928b6",
+  "size": 700,
+  "source": "manual"
+ },
  "2457": {
   "how": "auto",
   "mbid": "f41575e3-376a-3c8f-9063-51ae2c9df181",
@@ -9028,6 +10701,13 @@
   "sha1": "09537d411d4df12fac4387ba7daff03f0a7f4754",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/fc36583b-e0a9-3a21-adf3-b1bda73fb059/front-1200"
+ },
+ "2460": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "7b4a3cae2dae9bc0a99cbabc8ef0fa373bb698fb",
+  "size": 700,
+  "source": "manual"
  },
  "2461": {
   "how": "auto",
@@ -9050,12 +10730,26 @@
   "size": 500,
   "source": "https://coverartarchive.org/release-group/6b39d7ea-85f0-3b25-8ae4-4df231fa83d0/front-1200"
  },
+ "2464": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "78715686c5fa7ab13469828cecd0cbe9b3a290d4",
+  "size": 300,
+  "source": "manual"
+ },
  "2465": {
   "how": "auto",
   "mbid": "125879df-bc76-334e-94fb-8cf5c166d7ac",
   "sha1": "d51e0b2e89c7ca7ba220acb6adda14de42e8fa84",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/125879df-bc76-334e-94fb-8cf5c166d7ac/front-1200"
+ },
+ "2466": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "ae34f1e65cb7c90c1d69dd1a3315d549f38c5b5b",
+  "size": 1200,
+  "source": "manual"
  },
  "2467": {
   "how": "auto",
@@ -9064,12 +10758,40 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/f1afec0b-26dd-3db5-9aa1-c91229a74a24/front-1200"
  },
+ "2468": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "9896aaaf2eda34a6b673fbccdb225d6ce8f25bb5",
+  "size": 294,
+  "source": "manual"
+ },
  "2469": {
   "how": "auto",
   "mbid": "32424447-9a38-37ab-83ac-fdd1823ed16a",
   "sha1": "200ad3cf21d5b61c138f1b3026d5bff4dc05682d",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/32424447-9a38-37ab-83ac-fdd1823ed16a/front-1200"
+ },
+ "2470": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "19d67841737977b7b47836d919141c90e753cfb7",
+  "size": 350,
+  "source": "manual"
+ },
+ "2471": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "ca8b7f77e7702b6db7db58bfdf127ff3dc125ec8",
+  "size": 1200,
+  "source": "manual"
+ },
+ "2472": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "bc266029252c3e0d802d5f08bbfc48b860b5c670",
+  "size": 1000,
+  "source": "manual"
  },
  "2473": {
   "how": "chosen",
@@ -9316,6 +11038,13 @@
   "size": 590,
   "source": "https://coverartarchive.org/release-group/6f9741f1-a41f-49c1-a52b-d2ad1de79513/front-1200"
  },
+ "2508": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "e78376fc1ff46d3a764f8e8c0386531b6a983920",
+  "size": 1200,
+  "source": "manual"
+ },
  "2509": {
   "how": "auto",
   "mbid": "7c93bc92-d2bd-3634-9069-b6f9252c0e59",
@@ -9456,12 +11185,33 @@
   "size": 300,
   "source": "https://coverartarchive.org/release-group/d577bc99-8c39-3187-ab41-00dbb44da84f/front-1200"
  },
+ "2529": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "2176ff796bc5b98eca61c031c469d5f50c1de1f0",
+  "size": 335,
+  "source": "manual"
+ },
+ "2530": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "330e89c4e2c18dae5f68d49a7f1595aed4f897e0",
+  "size": 447,
+  "source": "manual"
+ },
  "2531": {
   "how": "auto",
   "mbid": "b1392450-e666-3926-a536-22c65f834433",
   "sha1": "b5c19bc04e044215bce80b5e62c058af2d49f9ac",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/b1392450-e666-3926-a536-22c65f834433/front-1200"
+ },
+ "2532": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "6e38ac5fcc17e200b3946fdb3e0c1f5bda252454",
+  "size": 500,
+  "source": "manual"
  },
  "2533": {
   "how": "auto",
@@ -9512,6 +11262,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/be5b8879-9a8b-46be-9e4c-0358c256b45e/front-1200"
  },
+ "2540": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "2fa975424d9bce5dd0f41003ad021c8855e6da01",
+  "size": 579,
+  "source": "manual"
+ },
  "2541": {
   "how": "chosen",
   "mbid": "092d4ead-e34b-3e8a-a448-9cbd74d97c97",
@@ -9525,6 +11282,13 @@
   "sha1": "b24d0294d62188e8a4e8c68239df8f8bf0f59d35",
   "size": 700,
   "source": "https://coverartarchive.org/release-group/cabb88cf-2a34-3e2a-a57a-a8a964b7df3a/front-1200"
+ },
+ "2543": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "1b428004ee6d260018cd3058e29003a681b923c1",
+  "size": 300,
+  "source": "manual"
  },
  "2544": {
   "how": "chosen",
@@ -9540,6 +11304,13 @@
   "size": 599,
   "source": "https://coverartarchive.org/release-group/bbc83b56-11eb-3ceb-94b3-830e218699eb/front-1200"
  },
+ "2546": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "4baef8bb78916165bec37d415e1738ecd3ecf81a",
+  "size": 543,
+  "source": "manual"
+ },
  "2547": {
   "how": "auto",
   "mbid": "6139bff5-9a9a-3038-99ca-c7fa8bb754f3",
@@ -9553,6 +11324,13 @@
   "sha1": "395f17dab4fc054679be2d4006287859dd394cd6",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/5c14fd50-a2f1-3672-9537-b0dad91bea2f/front-1200"
+ },
+ "2549": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "d8ad7879bba80972027d9bcad4bcbb270dfefdb6",
+  "size": 1200,
+  "source": "manual"
  },
  "2550": {
   "how": "auto",
@@ -9708,6 +11486,13 @@
   "size": 450,
   "source": "https://coverartarchive.org/release-group/24cb805d-b6ca-3cf2-860f-e2426829cd1d/front-1200"
  },
+ "2572": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "65ff72fc3907e720e3bf83a22b56ee26a711d558",
+  "size": 1200,
+  "source": "manual"
+ },
  "2573": {
   "how": "chosen",
   "mbid": "d2f5bcb9-a6e7-3d24-b2d6-95890b188c94",
@@ -9764,6 +11549,13 @@
   "size": 352,
   "source": "https://coverartarchive.org/release-group/a22f6a88-2127-3609-9a01-725c3a87c4f0/front-1200"
  },
+ "2581": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "c57ee843a3b0dbba0c4ae5e9ad5adaf9ba853d82",
+  "size": 640,
+  "source": "manual"
+ },
  "2582": {
   "how": "auto",
   "mbid": "03937e2a-9143-3bce-87d3-08bd392f2800",
@@ -9784,6 +11576,13 @@
   "sha1": "338ad5f13421ffd6f896b8b226cf99258f78419b",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/7a83ecca-b88e-3eab-b769-8d72dde013f7/front-1200"
+ },
+ "2585": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "2d7b52e6ecdf6b72c334742c51c56317a70f51d4",
+  "size": 554,
+  "source": "manual"
  },
  "2586": {
   "how": "auto",
@@ -9813,12 +11612,26 @@
   "size": 1024,
   "source": "https://coverartarchive.org/release-group/12e88251-2cde-3bea-9cee-2d8c7fe65039/front-1200"
  },
+ "2590": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "41f57ecb36a1f7be8024818dc6644d46f00922f5",
+  "size": 1200,
+  "source": "manual"
+ },
  "2591": {
   "how": "auto",
   "mbid": "b3a6d9ba-9a79-4658-b0d6-5b76e172647a",
   "sha1": "1d3283ab46ce1cfc728fd576e93273e5ffcde320",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/b3a6d9ba-9a79-4658-b0d6-5b76e172647a/front-1200"
+ },
+ "2592": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "795fd17471f2da581448f62fb3a05f5f1f7009a7",
+  "size": 1200,
+  "source": "manual"
  },
  "2593": {
   "how": "chosen",
@@ -9862,12 +11675,33 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/d88e6b4f-787a-3451-b739-1299748f4854/front-1200"
  },
+ "2599": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "ee0227225c2839339292a601342ba00f1f86a818",
+  "size": 300,
+  "source": "manual"
+ },
+ "2600": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "6df7c63404e19b4b55fd07a56efa6ccde656229f",
+  "size": 159,
+  "source": "manual"
+ },
  "2601": {
   "how": "auto",
   "mbid": "ebd73679-91c4-38dc-a698-a80b93a42e1d",
   "sha1": "ef6659d58a38edfda3fbcd250f882b1225e04b9c",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/ebd73679-91c4-38dc-a698-a80b93a42e1d/front-1200"
+ },
+ "2602": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "83934489296e5ada7693f849b455633e52aae5cb",
+  "size": 588,
+  "source": "manual"
  },
  "2603": {
   "how": "auto",
@@ -9897,6 +11731,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/2eae085e-f244-3adc-995e-c9e563f5e849/front-1200"
  },
+ "2607": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "70367f0712f471ce8a7a9c25f61d82a0f62748dc",
+  "size": 640,
+  "source": "manual"
+ },
  "2608": {
   "how": "chosen",
   "mbid": "09474d62-17dd-3a4f-98fb-04c65f38a479",
@@ -9910,6 +11751,13 @@
   "sha1": "2064899c0fd106eefbc2782601bcf2a5c7e4fd5a",
   "size": 1000,
   "source": "https://coverartarchive.org/release-group/97d100a8-e42c-38ff-8ae5-eb31331fd82b/front-1200"
+ },
+ "2610": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "a7399887ef9d18975f7e8200c04beefa1a3434cb",
+  "size": 700,
+  "source": "manual"
  },
  "2611": {
   "how": "auto",
@@ -9960,6 +11808,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/c6190069-644f-3b41-92aa-1e771e451036/front-1200"
  },
+ "2618": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "96cb44d8a5ffe3bd363f4a6e6dc4691988c13856",
+  "size": 198,
+  "source": "manual"
+ },
  "2619": {
   "how": "auto",
   "mbid": "07d5dcac-a3a5-3691-9a88-44bff141aecb",
@@ -9973,6 +11828,13 @@
   "sha1": "dd22486a606330f672028e83259a158fd04e73b1",
   "size": 450,
   "source": "https://coverartarchive.org/release-group/1c30c123-62fa-38b4-9389-8988816081b0/front-1200"
+ },
+ "2621": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "2fb77ccd1e040c23103f7a821bc51990e2c0e05c",
+  "size": 700,
+  "source": "manual"
  },
  "2622": {
   "how": "auto",
@@ -10001,6 +11863,20 @@
   "sha1": "1a1456a5fdbcff9ec7037b2413c1f31c28ec0ee4",
   "size": 500,
   "source": "https://coverartarchive.org/release-group/b618908c-c841-37ea-bd94-b5f274807b1d/front-1200"
+ },
+ "2626": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "58247070708e74fe69d76197bd9aff782123d65f",
+  "size": 300,
+  "source": "manual"
+ },
+ "2627": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "58a0790c336eaf300741f225fc56d789c7c77d66",
+  "size": 150,
+  "source": "manual"
  },
  "2628": {
   "how": "auto",
@@ -10058,6 +11934,20 @@
   "size": 1002,
   "source": "https://coverartarchive.org/release-group/718c9c33-70ff-4f3b-86bc-f5ef6ae8a85c/front-1200"
  },
+ "2636": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "0ec4974f4b02a280eb209862f1aedfaa604a2750",
+  "size": 500,
+  "source": "manual"
+ },
+ "2637": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "f10a8490bb2ecec628e255671963bcf723768825",
+  "size": 500,
+  "source": "manual"
+ },
  "2638": {
   "how": "auto",
   "mbid": "0f9d1be4-e975-39e9-a5ee-867c87824f42",
@@ -10086,6 +11976,13 @@
   "size": 300,
   "source": "https://coverartarchive.org/release-group/639f247c-5739-3f08-a9cc-035099bfafcb/front-1200"
  },
+ "2642": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "0d9449ed961f8a2f645aaa1645cc9bf436298cd0",
+  "size": 596,
+  "source": "manual"
+ },
  "2643": {
   "how": "chosen",
   "mbid": "6b68fea5-9ab4-3406-94ca-6327aa9cb636",
@@ -10099,6 +11996,13 @@
   "sha1": "acc7db6256432bc4991fe2fad909eb1f03a20cf9",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/e8e2d824-dd32-3b24-9c7c-24619fbe86a9/front-1200"
+ },
+ "2645": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "b518fb0e459d20ec458c0afbf4d93e7968549bfc",
+  "size": 1200,
+  "source": "manual"
  },
  "2646": {
   "how": "auto",
@@ -10155,6 +12059,13 @@
   "sha1": "97d8ecc9430657183201a66c4bcd77f64204855e",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/c290df05-2211-35c7-9701-7fa779afd41f/front-1200"
+ },
+ "2654": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "15f977eb6c035bd8b8973482ff808eb943f0f7c1",
+  "size": 1200,
+  "source": "manual"
  },
  "2655": {
   "how": "auto",
@@ -10282,12 +12193,26 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/d498c31d-3b72-3748-a142-df0bf774a920/front-1200"
  },
+ "2673": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "c0e0b4e3b0e120ebc2f052d359761eed54ac8a92",
+  "size": 594,
+  "source": "manual"
+ },
  "2674": {
   "how": "auto",
   "mbid": "6b7b3f48-cc3a-3963-b9c9-452ed4d22c4f",
   "sha1": "62d3a6d336878365303f7debb265d1d4a350d8fe",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/6b7b3f48-cc3a-3963-b9c9-452ed4d22c4f/front-1200"
+ },
+ "2675": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "7b53e59662f5b70fab596681fb79b801460c1e1d",
+  "size": 1169,
+  "source": "manual"
  },
  "2676": {
   "how": "auto",
@@ -10317,6 +12242,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/e58bd9d4-1a63-36f5-87a7-e11bbd62f2e4/front-1200"
  },
+ "2680": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "834192974d0255fd390c1a93c9d8f9e3b0406c8c",
+  "size": 1200,
+  "source": "manual"
+ },
  "2681": {
   "how": "auto",
   "mbid": "69bfcf64-b212-357b-8a06-df99b9d56158",
@@ -10338,6 +12270,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/a616dcf5-7a1f-3afe-a53b-27281c2bf75e/front-1200"
  },
+ "2684": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "c5650d6d9b06d6c780bab3061850760be1c53702",
+  "size": 375,
+  "source": "manual"
+ },
  "2685": {
   "how": "auto",
   "mbid": "fb3770f6-83fb-32b7-85c4-1f522a92287e",
@@ -10351,6 +12290,13 @@
   "sha1": "fc2f5d46e626d799744ea369f956d09001e7b982",
   "size": 1000,
   "source": "https://coverartarchive.org/release-group/b5d96c60-902b-389e-80eb-79201202184b/front-1200"
+ },
+ "2687": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "ff21343d4565978f64ae671ad705a301e0b0e5f4",
+  "size": 630,
+  "source": "manual"
  },
  "2688": {
   "how": "auto",
@@ -10366,12 +12312,26 @@
   "size": 940,
   "source": "https://coverartarchive.org/release-group/48f48f1d-1da3-38b0-b066-f1bc8c8df808/front-1200"
  },
+ "2690": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "c7e61f6f7a4c61e72a7e977f0b010165d76ed139",
+  "size": 700,
+  "source": "manual"
+ },
  "2691": {
   "how": "auto",
   "mbid": "fed49206-4869-307d-9bfa-08109424cb73",
   "sha1": "38c5ce92692edfe9719ec62db5f9a4a252e04a9d",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/fed49206-4869-307d-9bfa-08109424cb73/front-1200"
+ },
+ "2692": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "8353453cbda2d302044ee5dc7bbbf370584bcc28",
+  "size": 472,
+  "source": "manual"
  },
  "2693": {
   "how": "auto",
@@ -10386,6 +12346,13 @@
   "sha1": "53f93796e83aae43dcb0886801b0db1773c69124",
   "size": 500,
   "source": "https://coverartarchive.org/release-group/2a48198d-b9ef-3d6d-a3ef-7401f323f19c/front-1200"
+ },
+ "2695": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "1fa3485cf227214a3083bc983366cfcd628c73cf",
+  "size": 300,
+  "source": "manual"
  },
  "2696": {
   "how": "chosen",
@@ -10414,6 +12381,13 @@
   "sha1": "2cbebdf8df612fd483577f999281233428aba622",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/d76c5c1f-799b-4365-8f8c-4a23393a8e4f/front-1200"
+ },
+ "2700": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "9c599ba087c47f5ae03db1bb574e9e48c0223bb5",
+  "size": 300,
+  "source": "manual"
  },
  "2701": {
   "how": "auto",
@@ -10478,6 +12452,13 @@
   "size": 953,
   "source": "https://coverartarchive.org/release-group/fd0e7beb-68e6-3f41-803b-9f37d2d5fe7e/front-1200"
  },
+ "2710": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "7849c16fe97470ae96f7496daec343f7e938a20c",
+  "size": 300,
+  "source": "manual"
+ },
  "2711": {
   "how": "chosen",
   "mbid": "bb5fad0d-be83-3ee4-8efd-7e5bba80b881",
@@ -10498,6 +12479,13 @@
   "sha1": "32e83136402e9a56a1f645f9e075efcbe7c7e9a5",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/31a50a6b-f1fe-3b36-bc31-fc899f75016b/front-1200"
+ },
+ "2714": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "ca3801c1799c7e961423928acb4bbe3d6f7ab92e",
+  "size": 1200,
+  "source": "manual"
  },
  "2715": {
   "how": "auto",
@@ -10576,6 +12564,20 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/7b90b8f5-70a4-331d-81ab-2622daed4d31/front-1200"
  },
+ "2766": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "09077ccd1900fc8f6dece7c3f93b9477720df181",
+  "size": 350,
+  "source": "manual"
+ },
+ "2773": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "db968601fc8be6a550d75367f7a0269ce1d26fec",
+  "size": 640,
+  "source": "manual"
+ },
  "2780": {
   "how": "auto",
   "mbid": "1e77e81d-eeb9-3faf-acaf-8bd49512acb8",
@@ -10610,6 +12612,13 @@
   "sha1": "159ee7a21648a6820944c6e517130e4ab0f6295a",
   "size": 500,
   "source": "https://coverartarchive.org/release-group/b9369fce-01fc-36b2-9d67-3a7fb14a8f44/front-1200"
+ },
+ "2875": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "9e8805cea28930c0079c704aac58ed9a43da9660",
+  "size": 700,
+  "source": "manual"
  },
  "2876": {
   "how": "auto",
@@ -10653,12 +12662,26 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/f9772aa6-d468-3d24-ab09-f41b6a266f3d/front-1200"
  },
+ "2948": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "b74de7aeeea7bc7b3682fd856380dffd0e94b9d2",
+  "size": 225,
+  "source": "manual"
+ },
  "2955": {
   "how": "chosen",
   "mbid": "77befaa0-662e-3d84-ba45-c862e16dc109",
   "sha1": "044b7a21ef5183c51c2313b1798146b5abcc4f59",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/77befaa0-662e-3d84-ba45-c862e16dc109/front-1200"
+ },
+ "2969": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "84ccb26ec4c2b6647e1bd7e764ea0bd59f2ac3cc",
+  "size": 300,
+  "source": "manual"
  },
  "2976": {
   "how": "auto",
@@ -10674,12 +12697,26 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/0e2e1f1d-57d7-377e-820c-f846bff80b24/front-1200"
  },
+ "3008": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "10a95865f57b5cda7df46eb76285882d97e8863d",
+  "size": 1106,
+  "source": "manual"
+ },
  "3013": {
   "how": "auto",
   "mbid": "4b803187-5151-3a81-b934-b3c65f2a7b65",
   "sha1": "6294e8c8ef14749c43cb590f5f67853f9d18eddb",
   "size": 595,
   "source": "https://coverartarchive.org/release-group/4b803187-5151-3a81-b934-b3c65f2a7b65/front-1200"
+ },
+ "3016": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "439a0fa7737d55891a62b5386b604566a305cffc",
+  "size": 1200,
+  "source": "manual"
  },
  "3021": {
   "how": "auto",
@@ -10723,6 +12760,13 @@
   "size": 306,
   "source": "https://coverartarchive.org/release-group/6e384e83-6cb1-36bd-813c-ca7d4cf4b9ba/front-1200"
  },
+ "3165": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "1c51b0de024e83c6142407d54678f88e13b6c8c1",
+  "size": 472,
+  "source": "manual"
+ },
  "3172": {
   "how": "auto",
   "mbid": "6f151223-f3a3-3e57-810f-598f7897006c",
@@ -10765,12 +12809,26 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/5467a864-e458-3cbe-89fb-214a8935e8f6/front-1200"
  },
+ "3257": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "2a9479637c01017eab24fb5937715b5870203c39",
+  "size": 480,
+  "source": "manual"
+ },
  "3259": {
   "how": "auto",
   "mbid": "850778ff-f726-33a5-9d67-2f36692887a5",
   "sha1": "70f3a7c1ad9e6af9506d6007baf2893b47572ab0",
   "size": 709,
   "source": "https://coverartarchive.org/release-group/850778ff-f726-33a5-9d67-2f36692887a5/front-1200"
+ },
+ "3289": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "a64e8c6b5d29e7ad9b418fde6d421b3c7b127019",
+  "size": 1200,
+  "source": "manual"
  },
  "3301": {
   "how": "auto",
@@ -10814,6 +12872,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/1f912a4a-0279-3d55-bed0-af63d4c1f616/front-1200"
  },
+ "3424": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "27221e350d53787387a8ac049c4acefc8e81cfac",
+  "size": 500,
+  "source": "manual"
+ },
  "3440": {
   "how": "auto",
   "mbid": "329a3607-9b56-351c-84e7-c6f8f19d8056",
@@ -10856,6 +12921,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/f65a4a2b-6fb2-36f5-9b1c-ecdba09453b2/front-1200"
  },
+ "3488": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "c34e6e7970b84a32d184752c8429490c489615d5",
+  "size": 996,
+  "source": "manual"
+ },
  "3496": {
   "how": "chosen",
   "mbid": "98086145-c2d7-3c0e-b941-e609905556cc",
@@ -10877,6 +12949,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/06588bc2-24fc-44fd-9826-3f78ad9069f6/front-1200"
  },
+ "3540": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "7ebfd00362142fe6733b580e9e5d3875465693f0",
+  "size": 1200,
+  "source": "manual"
+ },
  "3543": {
   "how": "auto",
   "mbid": "33831d3d-555b-322e-84bd-7d81a05a1763",
@@ -10890,6 +12969,13 @@
   "sha1": "431747f758377065c30847517331f14995d11e88",
   "size": 1000,
   "source": "https://coverartarchive.org/release-group/9f5aa7a6-3112-41a3-8572-0550262c6f93/front-1200"
+ },
+ "3574": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "7c11d7a788b00ffde85ed7d7888d6558e87dc052",
+  "size": 1155,
+  "source": "manual"
  },
  "3582": {
   "how": "auto",
@@ -10911,6 +12997,13 @@
   "sha1": "f198ef9fb6b73ccd39122f9438360a898d1cbaa0",
   "size": 500,
   "source": "https://coverartarchive.org/release-group/06a5104c-40c7-38d0-9b37-385acad9dff7/front-1200"
+ },
+ "3602": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "44d17f7e6912046878c9cdb25336326695f43f5e",
+  "size": 300,
+  "source": "manual"
  },
  "3615": {
   "how": "chosen",
@@ -11002,6 +13095,13 @@
   "sha1": "af86367636b42f142e1b153314967a444c8c81f1",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/50ac60c4-fb35-37f8-a065-222996ea139c/front-1200"
+ },
+ "3781": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "e204aefbf3d037aadbc2e3991804b7b9f516424a",
+  "size": 1200,
+  "source": "manual"
  },
  "3790": {
   "how": "auto",
@@ -11129,12 +13229,33 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/b914f6af-b975-375e-bd6f-4c0065296482/front-1200"
  },
+ "4089": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "ef3e4ec3fbc404eb6558f8769fe4ab8005af00ff",
+  "size": 702,
+  "source": "manual"
+ },
  "4107": {
   "how": "auto",
   "mbid": "d4ae4d1a-2fc6-3996-9d72-db5724280237",
   "sha1": "0781c188b3d789c0bbe2748a8a0b2674e5f66b17",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/d4ae4d1a-2fc6-3996-9d72-db5724280237/front-1200"
+ },
+ "4128": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "7db94be008dcb5db4b4d5721f23dbaf85a6c1fae",
+  "size": 534,
+  "source": "manual"
+ },
+ "4131": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "1ecd446ca7f9e2f7e357d8895e63cf340ba77601",
+  "size": 994,
+  "source": "manual"
  },
  "4140": {
   "how": "auto",
@@ -11163,6 +13284,13 @@
   "sha1": "5ec11aa34aefae2de570fbe15691899e0c87fdb3",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/4b60e6ef-b29a-3a26-9146-07f35c7e285d/front-1200"
+ },
+ "4227": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "9ff0eca7f1a62468cc242af477a80a083e6e4600",
+  "size": 700,
+  "source": "manual"
  },
  "4230": {
   "how": "auto",
@@ -11227,12 +13355,26 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/e59021bd-1710-3c13-9449-b78560039592/front-1200"
  },
+ "4351": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "ffa37f6cde715af8a2d322859e310375d2eb0ee6",
+  "size": 1024,
+  "source": "manual"
+ },
  "4352": {
   "how": "auto",
   "mbid": "3d83194e-f731-3040-8cce-4bdd2a6cd804",
   "sha1": "12f0a5b137245df49aca99c5d6aec51ee1d1ec3b",
   "size": 601,
   "source": "https://coverartarchive.org/release-group/3d83194e-f731-3040-8cce-4bdd2a6cd804/front-1200"
+ },
+ "4372": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "533860b9f31dc45eed788bc1f21205171bb3d093",
+  "size": 1200,
+  "source": "manual"
  },
  "4387": {
   "how": "auto",
@@ -11248,6 +13390,13 @@
   "size": 352,
   "source": "https://coverartarchive.org/release-group/a3b38a18-ea7e-3269-8899-cdd2ec325cc6/front-1200"
  },
+ "4427": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "5b850b3cac4cb0a25dd655bc53684fc16fa0db20",
+  "size": 994,
+  "source": "manual"
+ },
  "4437": {
   "how": "auto",
   "mbid": "790ec782-7344-366c-af67-4a427bcaf991",
@@ -11262,12 +13411,26 @@
   "size": 225,
   "source": "https://coverartarchive.org/release-group/ef867a4e-5207-3236-ab1d-0b3930cfd3ec/front-1200"
  },
+ "4457": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "84760f60bca04e59d7bcb3b947decc0025fb1e60",
+  "size": 504,
+  "source": "manual"
+ },
  "4466": {
   "how": "auto",
   "mbid": "440c9ce8-8ce4-3103-a745-0b385ae70a34",
   "sha1": "a750145f8a5cd50de01d33fec040231c50d8c16e",
   "size": 1000,
   "source": "https://coverartarchive.org/release-group/440c9ce8-8ce4-3103-a745-0b385ae70a34/front-1200"
+ },
+ "4475": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "4b6e924bf9175a085eb28e2b59d4ff5ce0fb9e57",
+  "size": 590,
+  "source": "manual"
  },
  "4482": {
   "how": "auto",
@@ -11290,12 +13453,26 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/2863caa0-14e9-3016-83e4-4f0cdab55f4f/front-1200"
  },
+ "4551": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "0afb9d2c9ab02a8124965ea1f4834c4b86fe5988",
+  "size": 352,
+  "source": "manual"
+ },
  "4559": {
   "how": "auto",
   "mbid": "8fe72194-46ee-4fac-beea-125705bea7b6",
   "sha1": "4121d63a3e482c61654aae843c595c586ca27d40",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/8fe72194-46ee-4fac-beea-125705bea7b6/front-1200"
+ },
+ "4570": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "744616aeb22f1bd2d7ebabd8b50941e6eee88ad3",
+  "size": 700,
+  "source": "manual"
  },
  "4574": {
   "how": "auto",
@@ -11388,6 +13565,13 @@
   "size": 716,
   "source": "https://coverartarchive.org/release-group/71a852c2-60b8-3bea-9e4c-373b1069be28/front-1200"
  },
+ "4831": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "7615897d4ab17a82c4c3d9947e6f5474c0d44d7b",
+  "size": 591,
+  "source": "manual"
+ },
  "4837": {
   "how": "auto",
   "mbid": "c56fbb2a-f0f2-370a-94aa-e3e2864f5847",
@@ -11402,12 +13586,26 @@
   "size": 1000,
   "source": "https://coverartarchive.org/release-group/6879a89a-e462-32a6-90b0-d67489ecfb24/front-1200"
  },
+ "4867": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "8041833f4b6d0206fa6e348b20457a7cbe7f133e",
+  "size": 351,
+  "source": "manual"
+ },
  "4876": {
   "how": "auto",
   "mbid": "718a7075-67d4-3ca7-9e03-f60333d172cc",
   "sha1": "9b3569bb190404447b9a1d43cf6b94c815f58322",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/718a7075-67d4-3ca7-9e03-f60333d172cc/front-1200"
+ },
+ "4878": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "035ef636f5f57ace05ab707b2130ad029301fa11",
+  "size": 640,
+  "source": "manual"
  },
  "4889": {
   "how": "auto",
@@ -11422,6 +13620,13 @@
   "sha1": "26796354a982605fb3065819edc00ec0677c58b6",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/1f66bd0f-4bbe-3eeb-8271-3a43972473ff/front-1200"
+ },
+ "4920": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "31fa9b0c0456d63ca38a7b79f7257897cf74ed57",
+  "size": 299,
+  "source": "manual"
  },
  "4925": {
   "how": "auto",
@@ -11500,6 +13705,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/6893e050-5c47-362c-bbbe-4d6ad3888e23/front-1200"
  },
+ "5093": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "53f24ea620ed7477a54d42e596b8e4adf13bb725",
+  "size": 1200,
+  "source": "manual"
+ },
  "5109": {
   "how": "auto",
   "mbid": "74876140-3d6e-339f-901c-900ca468750e",
@@ -11514,12 +13726,26 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/fe3e465f-d5bf-3da5-b9c4-6210c0f91811/front-1200"
  },
+ "5145": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "a4e03e5247e7f9d826562cbca5fbe07a656efab1",
+  "size": 300,
+  "source": "manual"
+ },
  "5177": {
   "how": "auto",
   "mbid": "0a212680-4318-3469-a442-edb67b082fe8",
   "sha1": "c8033d2fb5f13bcc664c65a52ecce9043986d980",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/0a212680-4318-3469-a442-edb67b082fe8/front-1200"
+ },
+ "5178": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "264d19b5dc9a4a8e3a5bc05ac241e4b61d4786df",
+  "size": 1200,
+  "source": "manual"
  },
  "5188": {
   "how": "auto",
@@ -11612,6 +13838,13 @@
   "size": 1000,
   "source": "https://coverartarchive.org/release-group/204cc47e-2e1a-3877-8e1e-d14bfffd19aa/front-1200"
  },
+ "5372": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "216b7b4a1ae00b290bcf0d36a26cdaac90192191",
+  "size": 1200,
+  "source": "manual"
+ },
  "5392": {
   "how": "auto",
   "mbid": "95f2ba4b-2dd9-38d1-8158-a416a391489c",
@@ -11696,6 +13929,13 @@
   "size": 400,
   "source": "https://coverartarchive.org/release-group/2220b4b2-997c-395a-b88a-e9eb8294ee97/front-1200"
  },
+ "5573": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "63eb133bb48569a2d47b2697260f0f585162165e",
+  "size": 1200,
+  "source": "manual"
+ },
  "5583": {
   "how": "auto",
   "mbid": "7e2f4f33-4cd7-3597-9ee0-4886662aed4a",
@@ -11710,6 +13950,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/88f69eab-8f07-343b-847c-b944ad33dfcf/front-1200"
  },
+ "5618": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "eca0bc97f4ad0ce9ef2276c3b35b49867ba7838f",
+  "size": 640,
+  "source": "manual"
+ },
  "5653": {
   "how": "auto",
   "mbid": "964fe50c-8bb3-3086-98ac-88f92cbec56a",
@@ -11723,6 +13970,13 @@
   "sha1": "5b3e4b2b9e7224d3847ac1607fbf792804fe3d64",
   "size": 500,
   "source": "https://coverartarchive.org/release-group/4ad1fe8d-ea6e-3e63-a36e-05f292793b8d/front-1200"
+ },
+ "5692": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "73122d77a86d1f453107ad471aac208b1892e4ba",
+  "size": 1200,
+  "source": "manual"
  },
  "5694": {
   "how": "chosen",
@@ -11744,6 +13998,13 @@
   "sha1": "7d7d2cf8f35e3d605fded0390d3b71a7633f1012",
   "size": 500,
   "source": "https://coverartarchive.org/release-group/8a81ba52-f5d3-30f2-a7fd-253a45c6c92e/front-1200"
+ },
+ "5741": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "569794414698f7594f6425308e050d091734e411",
+  "size": 300,
+  "source": "manual"
  },
  "5791": {
   "how": "auto",
@@ -11780,12 +14041,26 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/d4194792-dc49-3065-acae-22c809379262/front-1200"
  },
+ "5873": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "55414a6da7c04eea589de779b0221e21b3fe9675",
+  "size": 1153,
+  "source": "manual"
+ },
  "5898": {
   "how": "auto",
   "mbid": "05605e58-2923-319e-87f0-3cdbf97f57f8",
   "sha1": "2fe25e8bb808a3b71567160b02039c40d3be195a",
   "size": 600,
   "source": "https://coverartarchive.org/release-group/05605e58-2923-319e-87f0-3cdbf97f57f8/front-1200"
+ },
+ "5906": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "37268d3cdc0e8d1dca4ba9642d09719248e00e90",
+  "size": 894,
+  "source": "manual"
  },
  "5932": {
   "how": "auto",
@@ -11843,6 +14118,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/31cb353e-8172-4c79-9462-f4e0fc7bd859/front-1200"
  },
+ "6099": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "36eb00558b9b41d6618c4ddee7c98c70d01668ae",
+  "size": 300,
+  "source": "manual"
+ },
  "6100": {
   "how": "auto",
   "mbid": "b835bf06-e50b-397c-9f28-e7211a2f014d",
@@ -11870,6 +14152,20 @@
   "sha1": "ec05f0523ff86c8a2f5112a65b1ae5c74c9c11ef",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/01deeecc-5146-40d7-951a-9528b079c0dc/front-1200"
+ },
+ "6239": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "13d94f654e44446edd118c28b95ce784eeff355d",
+  "size": 450,
+  "source": "manual"
+ },
+ "6255": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "0aaa163bc33fda51063f41b3cb0b98a98eee4a9f",
+  "size": 539,
+  "source": "manual"
  },
  "6261": {
   "how": "chosen",
@@ -11919,6 +14215,20 @@
   "sha1": "fb9fc1bdc1b61db9fb41695a3868346da0936d8e",
   "size": 864,
   "source": "https://coverartarchive.org/release-group/adcc32d7-cb30-3201-84fa-488e35c9c9ed/front-1200"
+ },
+ "6404": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "1841afa5caa85bfb5ca66082e0186e53c4c676e3",
+  "size": 1200,
+  "source": "manual"
+ },
+ "6414": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "bc75954be8d2afa1859cd5b7e84ae1c0ca3c250b",
+  "size": 294,
+  "source": "manual"
  },
  "6434": {
   "how": "auto",
@@ -12032,6 +14342,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/2fb02dc3-f37f-373c-a682-dacc7f20237b/front-1200"
  },
+ "6667": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "04b36a522453c0f1bd232fa67f6a37cb4e4fae11",
+  "size": 1024,
+  "source": "manual"
+ },
  "6670": {
   "how": "auto",
   "mbid": "dffeb427-e157-355c-a8a6-f5bcbc9d855c",
@@ -12052,6 +14369,13 @@
   "sha1": "e4825025dd6916b97394456368ac217f3c9a9226",
   "size": 606,
   "source": "https://coverartarchive.org/release-group/7eea3a40-7c24-34f9-aa48-958edb5145c5/front-1200"
+ },
+ "6749": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "46b8e34aa43a9429ec74dd02633b90c2a2ed7206",
+  "size": 630,
+  "source": "manual"
  },
  "6750": {
   "how": "auto",
@@ -12102,6 +14426,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/f02ffe2c-74a2-390e-9363-5632f62406d6/front-1200"
  },
+ "6862": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "83ebf66a394f877f568c5158776e47ba0395352f",
+  "size": 298,
+  "source": "manual"
+ },
  "6868": {
   "how": "chosen",
   "mbid": "d742fded-00e7-3746-a63d-aa2def3fdbcc",
@@ -12115,6 +14446,13 @@
   "sha1": "bcff295d6d37d9e49098270ccb94ce28a66c07a9",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/34291a49-8df9-304e-bd39-16b11d829d5f/front-1200"
+ },
+ "6962": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "8d63449634c1b4da289910f4358ea84fef93c56e",
+  "size": 1200,
+  "source": "manual"
  },
  "6974": {
   "how": "auto",
@@ -12270,6 +14608,27 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/8056312d-2c69-3e37-9ebe-abdf99affcc8/front-1200"
  },
+ "7284": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "4ca2b29e0b7e9c3eaf8fe9a02be2b5cdd7cf0d59",
+  "size": 478,
+  "source": "manual"
+ },
+ "7287": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "6570425c2deabd7c9e9a97e9c39c9bd54ec3841e",
+  "size": 266,
+  "source": "manual"
+ },
+ "7296": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "780285bdfe15920f50239cd50b631b5337d8d71f",
+  "size": 295,
+  "source": "manual"
+ },
  "7309": {
   "how": "auto",
   "mbid": "79432c51-e7f9-3a03-96eb-50e3e4b216b8",
@@ -12290,6 +14649,13 @@
   "sha1": "dceeb57f04bbeb5683e390d22afa52249445cf70",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/e8c09b4e-33ae-368b-8f70-24b4e14fb9ad/front-1200"
+ },
+ "7367": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "f47ee22686e0333638af28ad264e08a4d271fe98",
+  "size": 600,
+  "source": "manual"
  },
  "7397": {
   "how": "auto",
@@ -12318,6 +14684,13 @@
   "sha1": "9795792f0a63b881fc72ef2849bbad657f5c9cc3",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/2d4a7027-3bd2-30b4-b39d-ab78b6da14f0/front-1200"
+ },
+ "7485": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "0d509fce95c518dbed7364592c20590ea65984ac",
+  "size": 1170,
+  "source": "manual"
  },
  "7507": {
   "how": "auto",
@@ -12360,6 +14733,13 @@
   "sha1": "0774629798ac62be73db4c151363dc42a825409b",
   "size": 500,
   "source": "https://coverartarchive.org/release-group/3a6b89d1-ae82-3710-8e71-765405aa8a78/front-1200"
+ },
+ "7565": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "6f625afbdae1f2dcd11d3932992cf56e8517a995",
+  "size": 300,
+  "source": "manual"
  },
  "7571": {
   "how": "auto",
@@ -12480,6 +14860,27 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/4269e820-9c3c-345f-823b-f62bcd272569/front-1200"
  },
+ "7731": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "86f37b7f40c00f7152de5046f8e46f3614c2cd50",
+  "size": 1200,
+  "source": "manual"
+ },
+ "7737": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "dd0b23380edd4c434f914528202cb1111dd0380b",
+  "size": 700,
+  "source": "manual"
+ },
+ "7746": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "1ae9910d09c09e12ee9f469395294ca41979a0a8",
+  "size": 640,
+  "source": "manual"
+ },
  "7770": {
   "how": "auto",
   "mbid": "806eb9e1-06c6-385e-bf04-f3c5e2b4a6be",
@@ -12542,6 +14943,13 @@
   "sha1": "616cf6f937688274de7602ab43c659bc0196ec57",
   "size": 300,
   "source": "https://coverartarchive.org/release-group/419c8269-4b1c-37c7-a9b8-12453c449ecd/front-1200"
+ },
+ "7913": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "5901c38ce37fd8e11d9d1ff41dd26dca61a25255",
+  "size": 299,
+  "source": "manual"
  },
  "7941": {
   "how": "auto",
@@ -12634,12 +15042,26 @@
   "size": 759,
   "source": "https://coverartarchive.org/release-group/d2cdbc21-b9bf-4d1c-a244-8d98e911fc4f/front-1200"
  },
+ "8212": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "5907dcff34e52851b9a9d3da159084224d269cee",
+  "size": 1000,
+  "source": "manual"
+ },
  "8216": {
   "how": "auto",
   "mbid": "42d5ed7d-c35c-3f8f-a4d3-d13141a9f60f",
   "sha1": "a7a735383721756ff04adf62581e2edaa9a1670d",
   "size": 475,
   "source": "https://coverartarchive.org/release-group/42d5ed7d-c35c-3f8f-a4d3-d13141a9f60f/front-1200"
+ },
+ "8217": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "16cadbfaf85e35c533e613cbd223a371e90996ff",
+  "size": 1200,
+  "source": "manual"
  },
  "8219": {
   "how": "auto",
@@ -12760,6 +15182,13 @@
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/63828849-e721-3a90-aa2f-ee43226119c5/front-1200"
  },
+ "8610": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "7589d1661ad55e68e847cfeb6a6a01bd04344818",
+  "size": 640,
+  "source": "manual"
+ },
  "8621": {
   "how": "chosen",
   "mbid": "a9277037-dfb2-4b8c-a91b-037cc03d021f",
@@ -12809,6 +15238,13 @@
   "size": 500,
   "source": "https://coverartarchive.org/release-group/9ee88042-a19e-36dd-8123-0c99f6349d3b/front-1200"
  },
+ "8700": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "f3b75e5e9d0e29b9e047c06a8cefb53753b189f5",
+  "size": 700,
+  "source": "manual"
+ },
  "8706": {
   "how": "auto",
   "mbid": "11deb7b3-c4d5-3e46-809f-f23123602dca",
@@ -12836,6 +15272,13 @@
   "sha1": "5505495a941d8a166d6afa47fa1d854c838d500e",
   "size": 225,
   "source": "https://coverartarchive.org/release-group/94f794c3-4629-30b7-a97d-b6dee97c911c/front-1200"
+ },
+ "8760": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "1f6e94d3e4a699849c13018db9b3c9886397eea8",
+  "size": 1200,
+  "source": "manual"
  },
  "8773": {
   "how": "auto",
@@ -12886,12 +15329,26 @@
   "size": 500,
   "source": "https://coverartarchive.org/release-group/07574c97-1763-332e-b197-8f0acde2497d/front-1200"
  },
+ "8846": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "5c429c638d72062006a10546d76ac3fc4003bf77",
+  "size": 540,
+  "source": "manual"
+ },
  "8859": {
   "how": "auto",
   "mbid": "6f9daefe-0060-3e58-af59-898ffb3b43a6",
   "sha1": "007d8755fb875d8406becaa2815e68b3eb691567",
   "size": 599,
   "source": "https://coverartarchive.org/release-group/6f9daefe-0060-3e58-af59-898ffb3b43a6/front-1200"
+ },
+ "8868": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "7c0de319e435112d195af23897e056f9f4ea7148",
+  "size": 700,
+  "source": "manual"
  },
  "8880": {
   "how": "chosen",
@@ -12942,6 +15399,13 @@
   "size": 600,
   "source": "https://coverartarchive.org/release-group/53205efb-9e41-3282-9616-82556396a868/front-1200"
  },
+ "9078": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "c94e0b7a613f19f4de64c8e107e6c81b6e519d3e",
+  "size": 300,
+  "source": "manual"
+ },
  "9104": {
   "how": "auto",
   "mbid": "60a20bc8-acac-3cbb-99f9-ce458317233a",
@@ -12969,6 +15433,13 @@
   "sha1": "65958e5b150b33f84c12b412115f932d21290cb5",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/e49e2f8a-94c0-3dcf-8ce6-9bc52a1a7867/front-1200"
+ },
+ "9150": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "cf7b4e9591af65eec63afa13a1bdf21e363e6074",
+  "size": 900,
+  "source": "manual"
  },
  "9163": {
   "how": "auto",
@@ -13130,6 +15601,13 @@
   "sha1": "1fa4c4f228a104af74a661ad68e179abb44fc2ba",
   "size": 1200,
   "source": "https://coverartarchive.org/release-group/0f332ed4-1745-32cd-b5a4-49b8b58d5d7a/front-1200"
+ },
+ "9915": {
+  "how": "manual",
+  "mbid": null,
+  "sha1": "5c8b6c1ba0c5ca38380493e5b878f95c34b53f4a",
+  "size": 640,
+  "source": "manual"
  },
  "9931": {
   "how": "auto",
