@@ -16,7 +16,7 @@
       {% if it.r %}<a class="pick-cover" href="{{ root }}reviews/{{ it.r.id }}.html" tabindex="-1">{{ sleeve(it.r) }}</a>{% else %}<span></span>{% endif %}
       <div>
         {% if it.r %}<a class="row-title" href="{{ root }}reviews/{{ it.r.id }}.html">{{ work(it.r) }}</a>{% else %}<span class="row-title" dir="auto">{{ it.heading }}</span>{% endif %}
-        {% if it.note %}<p class="pick-note" dir="auto">{{ it.note }}</p>{% endif %}
+        {% if it.note %}<p class="pick-note" dir="rtl">{{ it.note }}</p>{% endif %}
       </div>
     </li>
     {% endfor %}

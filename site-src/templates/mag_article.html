@@ -8,12 +8,12 @@
   <p class="crumbs"><a href="{{ root }}articles.html">כתבות</a> · <a href="{{ root }}articles.html#issue-{{ issue.n }}">מגזין {{ issue.n }}, {{ issue.when }}</a></p>
   <h1 class="h1" dir="auto">{{ a.title }}</h1>
   {% if a.subtitle and a.subtitle != a.title %}<p class="lede" dir="auto">{{ a.subtitle }}</p>{% endif %}
-  {% if a.author %}<p class="rv-by">מאת {% if a.writer_id %}<a href="{{ root }}writers/{{ a.writer_id }}.html"><bdi>{{ a.author.name }}</bdi></a>{% else %}<bdi>{{ a.author.name }}</bdi>{% endif %}</p>{% endif %}
+  {% if a.author %}<p class="rv-by">מאת {% if a.writer_id %}<a href="{{ root }}writers/{{ a.writer_id }}.html"><bdi>{{ a.author.name }}</bdi></a>{% elif a.author.url %}<a href="{{ a.author.url }}" rel="nofollow noopener"><bdi>{{ a.author.name }}</bdi></a>{% else %}<bdi>{{ a.author.name }}</bdi>{% endif %}</p>{% endif %}
 </div>
 <div class="wrap rv-body">
   <article class="sheet">
     <div class="sheet-in">
-      {% if a.standfirst %}<p class="standfirst" dir="auto">{{ a.standfirst }}</p>{% endif %}
+      {% if a.standfirst %}<p class="standfirst" dir="rtl">{{ a.standfirst }}</p>{% endif %}
       <div class="prose mag-body" dir="rtl">{{ body | safe }}</div>
     </div>
   </article>

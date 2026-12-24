@@ -20,6 +20,11 @@ OUT, FILES = "data/magazine.json", "data/mag-files"
 SPECIALS = [9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 21, 23, 24, 29, 30]
 MONTHS = "ינואר פברואר מרץ אפריל מאי יוני יולי אוגוסט ספטמבר אוקטובר נובמבר דצמבר".split()
 AUDIO = re.compile(r"\.(mp3|wav|wma|wmv|ram|zip|rar|m3u)$", re.I)
+# address of the Wayback Machine's copy of each audio file, or null (tools/check_audio.py)
+with open("data/mag-audio.json", encoding="utf-8") as f:
+    audio = json.load(f)
+NAMED = {"maroon": "#800000", "darkred": "#8b0000", "red": "#c00000", "blue": "#0000cc", "darkblue": "#00008b",
+         "green": "#006400", "navy": "#000080", "purple": "#6a006a"}
 
 status = json.load(open(f"{SRC}/status.json", encoding="utf-8"))
 stored = {}                      # picture/document key -> (path on disk, file name)
@@ -71,7 +76,8 @@ def link(href, base):
     if (u.hostname or "").removeprefix("www.") != "hasharat.co.il":
         return url.replace('"', "%22")
     if AUDIO.search(u.path):
-        return None
+        to = audio.get(fm.dl.image_key(url))
+        return to.replace('"', "%22") if to else "missing:audio"
     path = re.sub(r"/+", "/", u.path).removeprefix("/demo")
     q = urllib.parse.parse_qs(u.query)
     for pattern, token in ((r"/html/article_(\d+)\.php", "review"), (r"/html/mag\d+sec(\d+)\.php", "magart"),
@@ -87,6 +93,25 @@ def link(href, base):
 
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def look(el):
+    """The colour, size and weight the old page gave a piece of text, from a fixed list of values."""
+    css = el.get("style", "").lower()
+    color = re.search(r"(?<![-\w])color\s*:\s*(#[0-9a-f]{3,6}|[a-z]+)", css)
+    color = color[1] if color else el.get("color", "").strip().lower()
+    color = NAMED.get(color, color if re.fullmatch(r"#[0-9a-f]{3,6}", color) else None)
+    px = re.search(r"font-size\s*:\s*(\d+)px", css)
+    px = int(px[1]) if px else {"medium": 14, "large": 16, "4": 15, "5": 18, "6": 22}.get(el.get("size", ""))
+    out = []
+    if color and color not in ("#000", "#000000"):
+        out.append(f"color:{color}")
+    if px and px >= 13:
+        out.append(f"font-size:{min(px / 12, 1.6):.2f}em")
+    # interview questions (maroon, small) and headings stand out in bold
+    if (px and px >= 14) or color in ("#800000", "#8b0000") or re.search(r"font-weight\s*:\s*bold", css):
+        out.append("font-weight:700")
+    return ";".join(out)
 
 
 def clean(node, base):
@@ -110,7 +135,10 @@ def clean(node, base):
                 out.append(f'<img src="{token}" alt="" loading="lazy">')
         elif n == "a":
             inner, to = clean(c, base), link(c.get("href"), base)
-            out.append(f'<a href="{to}">{inner}</a>' if to and inner.strip() else inner)
+            if to == "missing:audio":
+                out.append(inner + ' <small class="gone">(הקובץ לא זמין בארכיון)</small>' if inner.strip() else inner)
+            else:
+                out.append(f'<a href="{to}">{inner}</a>' if to and inner.strip() else inner)
         elif n in ("b", "strong", "i", "em", "u", "strike", "blockquote"):
             out.append(f"<{n}>{clean(c, base)}</{n}>")
         elif n in ("table", "tr", "td"):
@@ -122,7 +150,13 @@ def clean(node, base):
             if inner.strip():
                 out.append(f"<div>{inner}</div>")
         else:
-            out.append(clean(c, base))
+            inner, style = clean(c, base), look(c)
+            if style and inner.strip():
+                out.append(f'<span style="{style}">{inner}</span>')
+            elif "sub_headline" in " ".join(c.get("class", [])):
+                out.append(f"<b>{inner}</b>")
+            else:
+                out.append(inner)
     return "".join(out)
 
 
@@ -158,18 +192,27 @@ def article(sec, key):
     while stand is not None and stand.name == "span" and stand.get("class"):
         stand = None
     a["standfirst"] = text(stand)
-    wl = by.select_one("a[href*='writer.php']") if by else None
-    a["author"] = {"id": ex.qs(wl.get("href"), "writerid"), "name": text(wl)} if wl else None
-    if by and not wl:
+    pictures = ""
+    a["author"] = None
+    if by:
+        # some bylines also hold the article's picture: keep it at the top of the text
+        for el in by.find_all(["table", "img"]):
+            if el.find_parent("table") in by.find_all("table"):
+                continue
+            box = soup.new_tag("div")
+            box.append(el.extract())
+            pictures += tidy(clean(box, base)) + "<br>"
         name = re.sub(r"^מאת\s*:?\s*", "", text(by))
-        a["author"] = {"id": None, "name": name} if name else None
+        if name:
+            wl = next((w for w in by.select("a[href*='writer.php']") if text(w)), None)
+            out_link = next((w for w in by.select("a[href^='http']") if text(w) and "hasharat.co.il" not in w["href"]), None)
+            a["author"] = {"id": ex.qs(wl.get("href"), "writerid") if wl else None, "name": name,
+                           "url": None if wl or not out_link else out_link["href"]}
     hrs = sub.find_all_previous("hr", limit=1) + sub.find_all_next("hr", limit=1) if sub else []
     for el in [head, sub, stand, by] + hrs:
         if el is not None and cell in el.parents:
             el.decompose()
-    if a["author"] and not a["author"]["name"]:
-        a["author"] = None
-    a["body"] = tidy(clean(cell, base))
+    a["body"] = tidy(pictures + tidy(clean(cell, base)))
     a["comments"] = comments(raw, sec)
     return a
 

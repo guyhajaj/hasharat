@@ -291,3 +291,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .pick-note { margin: .35rem 0 0; color: var(--ink-2); font-size: .95rem; }
 @media (max-width: 960px) { .mag-list, .picks { grid-template-columns: 1fr; } .special-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .special-list { grid-template-columns: 1fr; } .mag-list img { width: 5rem; } }
+.section-jump { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; }
+.section-jump a { flex: 0 1 16rem; text-align: center; font-weight: 900; font-size: 1.5rem; padding: 1rem 2rem; border: 2px solid var(--accent); border-radius: 999px; color: var(--accent); }
+.section-jump a:hover { background: var(--accent); color: var(--on-accent); }
+#magazine, #specials { scroll-margin-top: 1rem; }
+.pick-note { direction: rtl; text-align: right; }
+.mag-body .gone { color: var(--paper-2); }

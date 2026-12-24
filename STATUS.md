@@ -69,4 +69,6 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 - `tools/fetch_mag.py` (run on the Mac; resumable; downloads into `mag-download/`, not in git) -> `python3 scripts/extract_mag.py <folder>` -> `data/magazine.json` + `data/mag-files/` -> `scripts/build_mag.py` (called by build.py): `articles.html`, `mag/<id>.html`, `specials/<id>.html`.
 - 20 issues (file mag_N is not issue N from #17 on), 156 articles, 15 specials (other special_N pages are empty or intruder junk). Audio left out. Some linked pictures/documents are not in the archive.
 - Deploy workflow uploads `mag-files/` by size only (`--ignore-time`), so it is not re-sent on every deploy.
-- Later: single articles, genre guides, live, newsletter, news; search does not cover these pages.
+- Owner feedback round 1 done (2026-12-24): jump buttons, byline pictures/links, original colors and sizes, RTL blurbs, audio links to Wayback copies (`tools/check_audio.py` -> `data/mag-audio.json`; missing ones get a note). No explanations for specials found in the old pages or news archive (`tools/search_news.py`).
+- NEXT (owner approved): add the עשרה שצריך genre guides (`Nuneed_M.php`, 46 captured; index `all10uneed.php`), after this preview.
+- Later: single articles, live, newsletter, news; search does not cover these pages.
