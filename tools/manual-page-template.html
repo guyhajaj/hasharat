@@ -38,6 +38,7 @@ label{display:block;font-size:12px;color:var(--dim);margin:8px 0 3px}
 <header>
   <h1>Covers without art</h1>
   <button id="pick">1. Pick the project folder</button>
+  <button id="recrop" class="sec" title="Crop covers saved earlier to the center square">Re-crop saved covers</button>
   <span class="folder" id="folder">no folder yet – nothing can be saved</span>
   <span class="stat" id="stat"></span>
   <input type="search" id="q" placeholder="Search artist, title or id" style="max-width:240px">
@@ -87,14 +88,31 @@ async function pickFolder() {
   await writeWork(); for (const id in ui) await refresh(id); updateStat(); applyFilter();
 }
 $("#pick").onclick = pickFolder;
+// covers saved by an older version of this page may not be square: crop them from the saved 1200 px file
+$("#recrop").onclick = async () => {
+  if (!outDir) return alert("Pick the project folder first.");
+  let fixed = 0, checked = 0;
+  for (const id of Object.keys(state.covers)) {
+    try {
+      const f = await (await outDir.getFileHandle(id + ".jpg")).getFile(); checked++;
+      const bmp = await createImageBitmap(f); if (bmp.width === bmp.height) continue;
+      const big = await scaled(bmp, 1200), mid = await scaled(bmp, 1000), sm = await scaled(bmp, 400);
+      await writeFile(id + ".jpg", big.blob); await writeFile(id + "-1000.jpg", mid.blob); await writeFile(id + "-400.jpg", sm.blob);
+      state.covers[id] = Object.assign({}, state.covers[id], {w: big.w, h: big.h, size: big.blob.size, sha1: await sha1(big.blob)});
+      fixed++; if (ui[id]) await refresh(id);
+    } catch (e) { console.error(id, e); }
+  }
+  persist(); alert("Checked " + checked + " saved covers, cropped " + fixed + " to a square.");
+};
 
 // ---------- image handling ----------
+// every cover is the largest centered square of the picture; nothing outside it is kept
 function scaled(bmp, maxSide) {
-  const s = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
-  const w = Math.max(1, Math.round(bmp.width * s)), h = Math.max(1, Math.round(bmp.height * s));
-  const c = document.createElement("canvas"); c.width = w; c.height = h;
-  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h);
-  g.imageSmoothingQuality = "high"; g.drawImage(bmp, 0, 0, w, h);
+  const sq = Math.min(bmp.width, bmp.height), sx = Math.floor((bmp.width - sq) / 2), sy = Math.floor((bmp.height - sq) / 2);
+  const side = Math.max(1, Math.round(Math.min(sq, maxSide)));
+  const c = document.createElement("canvas"); c.width = side; c.height = side;
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, side, side);
+  g.imageSmoothingQuality = "high"; g.drawImage(bmp, sx, sy, sq, sq, 0, 0, side, side); const w = side, h = side;
   return new Promise(res => c.toBlob(b => res({blob: b, w, h}), "image/jpeg", 0.9));
 }
 async function sha1(blob) {
@@ -114,10 +132,9 @@ async function saveCover(id, blob) {
   await writeFile(id + ".jpg", big.blob); await writeFile(id + "-1000.jpg", mid.blob); await writeFile(id + "-400.jpg", sm.blob);
   state.covers[id] = {name: id + ".jpg", w: big.w, h: big.h, size: big.blob.size, sha1: await sha1(big.blob), at: new Date().toISOString()};
   kept.add(id); persist(); await refresh(id); updateStat(); applyFilter();
-  const small = Math.max(big.w, big.h) < 600, ratio = big.w / big.h, odd = ratio < 0.9 || ratio > 1.1;
-  let msg = "Saved " + big.w + "×" + big.h, cls = "ok";
+  const small = big.w < 600, cropped = bmp.width !== bmp.height;
+  let msg = "Saved " + big.w + "×" + big.h + (cropped ? " (cropped to the center square)" : ""), cls = "ok";
   if (small) { msg += " – small image, will look soft"; cls = "warn"; }
-  if (odd) { msg += " – not square"; cls = "warn"; }
   setStatus(id, msg, cls);
 }
 async function fromUrl(id, url) {
