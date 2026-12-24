@@ -62,3 +62,4 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 - `python3 tools/merge_manual.py covers-manual-work.json` merges the work file: covers into `archive/covers-hires.json` (`how: manual`), edits into `data/overrides.json` under `"fix"` (`{id: {artist, album}}`, applied by `scripts/build.py` exactly as typed, no title-casing). Review pages, artist pages and listings all follow the corrected text.
 - Reviews with no cover show their placeholder art with an "אין תמונת עטיפה" band (`.nocover` in `style.css`).
 - The owner uploads the contents of `covers-to-upload/` to the server's `covers/` folder by SFTP (not in git, not touched by the deploy).
+- 2026-12-23: first work file merged: 354 manual covers (index now 2,233 of 2,282 published reviews) and 14 corrections in `data/overrides.json` `fix`. The 354 cover sets are in `covers-to-upload/` on the owner's Mac for SFTP upload to `covers/`.

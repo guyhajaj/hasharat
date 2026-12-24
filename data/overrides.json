@@ -22,5 +22,49 @@
     16855,
     23374,
     23720
-  ]
+  ],
+  "fix": {
+    "1937": {
+      "album": "Just Payin' the Rent"
+    },
+    "1955": {
+      "album": "Summer Day by the Lake"
+    },
+    "2190": {
+      "artist": "The Mothers of Invention"
+    },
+    "2273": {
+      "artist": "Various Artists"
+    },
+    "2297": {
+      "album": "Led Zeppelin (1)"
+    },
+    "2309": {
+      "album": "Dr. Octagonecologyst"
+    },
+    "2320": {
+      "album": "האחר"
+    },
+    "2343": {
+      "album": "Karen's Molested Apple"
+    },
+    "2358": {
+      "album": "Great Beast February and Chemosynthesis"
+    },
+    "2359": {
+      "album": "When the Pawn..."
+    },
+    "2540": {
+      "album": "Beautify Destruction"
+    },
+    "2592": {
+      "album": "בהופעה 1993-2002"
+    },
+    "8217": {
+      "artist": "The Mothers of Invention"
+    },
+    "11739": {
+      "album": "Pump Up the Volume"
+    }
+  }
 }
