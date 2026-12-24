@@ -44,7 +44,7 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 
 ## Pending
 1. Covers: DONE and live (checked 2026-12-23: all 2,226 published reviews with a cover have all three sizes on the server, including the 354 manual ones). Optional: 37 album reviews still have no cover. Still to upload: the hand-picked Secret Love cover (13526); the server has the old files.
-2. Download the remaining 124 writer pages + 1 letter page, and writer photos (not via Actions unless the owner raises the cap).
+2. Writer pages and photos: DONE (see the end of this file).
 3. Later downloads: articles, lists, live, magazine, forum.
 4. Site polish: submit the sitemap to Google Search Console; optional social-sharing tags and redirects from old URLs; optional deletion of stale `reviews/0.html` and `artists/0.html` on the server.
 5. Optional: full-text search; more writer bios.
@@ -63,3 +63,4 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 - Reviews with no cover show their placeholder art with an "אין תמונת עטיפה" band (`.nocover` in `style.css`).
 - The owner uploads the contents of `covers-to-upload/` to the server's `covers/` folder by SFTP (not in git, not touched by the deploy).
 - 2026-12-23: first work file merged: 354 manual covers (index now 2,233 of 2,282 published reviews) and 14 corrections in `data/overrides.json` `fix`. The 354 cover sets are in `covers-to-upload/` on the owner's Mac for SFTP upload to `covers/`.
+- 2026-12-24: all remaining writer pages and the letter index fetched with `tools/fetch_writers.py` (run on the owner's Mac); `data/writers.json` re-extracted. Writer pages show bio, link and photo. The 300 photos are in `writer-photos/` in the owner's `~/hasharat` (not in git; index `archive/writer-photos.json`); the owner uploads them by SFTP to `photos/` on the server (deploy never touches it). A missing file is simply hidden.

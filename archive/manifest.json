@@ -125,6 +125,13 @@
 "timestamp": "20071108192239",
 "warnings": false
 },
+"letters/j": {
+"file": "archive/pages/letters/j.html",
+"kind": "letters",
+"original": "http://hasharat.co.il:80/html/letter.php?le=j",
+"timestamp": "20050513092111",
+"warnings": false
+},
 "letters/j1": {
 "file": "archive/pages/letters/j1.html",
 "kind": "letters",
@@ -16379,6 +16386,13 @@
 "timestamp": "20151209061009",
 "warnings": false
 },
+"writers/1019": {
+"file": "archive/pages/writers/1019.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=1019",
+"timestamp": "20160405174613",
+"warnings": false
+},
 "writers/1049": {
 "file": "archive/pages/writers/1049.html",
 "kind": "writers",
@@ -16400,6 +16414,13 @@
 "timestamp": "20160528025249",
 "warnings": false
 },
+"writers/1065": {
+"file": "archive/pages/writers/1065.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=1065",
+"timestamp": "20160528023728",
+"warnings": false
+},
 "writers/1073": {
 "file": "archive/pages/writers/1073.html",
 "kind": "writers",
@@ -16412,6 +16433,13 @@
 "kind": "writers",
 "original": "http://www.hasharat.co.il/html/writer.php?writerid=1077",
 "timestamp": "20160310205758",
+"warnings": false
+},
+"writers/1093": {
+"file": "archive/pages/writers/1093.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=1093",
+"timestamp": "20151211081807",
 "warnings": false
 },
 "writers/1096": {
@@ -16477,6 +16505,13 @@
 "timestamp": "20160405193026",
 "warnings": false
 },
+"writers/1246": {
+"file": "archive/pages/writers/1246.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=1246",
+"timestamp": "20160405194251",
+"warnings": false
+},
 "writers/1251": {
 "file": "archive/pages/writers/1251.html",
 "kind": "writers",
@@ -16533,6 +16568,13 @@
 "timestamp": "20140820204302",
 "warnings": false
 },
+"writers/1362": {
+"file": "archive/pages/writers/1362.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=1362",
+"timestamp": "20160405232943",
+"warnings": false
+},
 "writers/1371": {
 "file": "archive/pages/writers/1371.html",
 "kind": "writers",
@@ -16568,6 +16610,13 @@
 "timestamp": "20160405190000",
 "warnings": false
 },
+"writers/1548": {
+"file": "archive/pages/writers/1548.html",
+"kind": "writers",
+"original": "http://www.hasharat.co.il:80/html/writer.php?writerid=1548",
+"timestamp": "20160315184626",
+"warnings": false
+},
 "writers/1553": {
 "file": "archive/pages/writers/1553.html",
 "kind": "writers",
@@ -16589,6 +16638,13 @@
 "timestamp": "20160405225011",
 "warnings": false
 },
+"writers/1631": {
+"file": "archive/pages/writers/1631.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=1631",
+"timestamp": "20160405212314",
+"warnings": false
+},
 "writers/1645": {
 "file": "archive/pages/writers/1645.html",
 "kind": "writers",
@@ -16608,6 +16664,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=1712",
 "timestamp": "20160405170430",
+"warnings": false
+},
+"writers/1721": {
+"file": "archive/pages/writers/1721.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=1721",
+"timestamp": "20160405212236",
 "warnings": false
 },
 "writers/1723": {
@@ -16638,6 +16701,13 @@
 "timestamp": "20160405193247",
 "warnings": false
 },
+"writers/1790": {
+"file": "archive/pages/writers/1790.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=1790",
+"timestamp": "20160405230228",
+"warnings": false
+},
 "writers/1799": {
 "file": "archive/pages/writers/1799.html",
 "kind": "writers",
@@ -16666,6 +16736,13 @@
 "timestamp": "20151211082100",
 "warnings": false
 },
+"writers/1902": {
+"file": "archive/pages/writers/1902.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=1902",
+"timestamp": "20160405233656",
+"warnings": false
+},
 "writers/2023": {
 "file": "archive/pages/writers/2023.html",
 "kind": "writers",
@@ -16692,6 +16769,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=2040",
 "timestamp": "20160406081149",
+"warnings": false
+},
+"writers/2045": {
+"file": "archive/pages/writers/2045.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=2045",
+"timestamp": "20151209061148",
 "warnings": false
 },
 "writers/2049": {
@@ -16729,11 +16813,25 @@
 "timestamp": "20160420070120",
 "warnings": false
 },
+"writers/2225": {
+"file": "archive/pages/writers/2225.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=2225",
+"timestamp": "20160405195116",
+"warnings": false
+},
 "writers/2282": {
 "file": "archive/pages/writers/2282.html",
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=2282",
 "timestamp": "20160406080451",
+"warnings": false
+},
+"writers/2284": {
+"file": "archive/pages/writers/2284.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=2284",
+"timestamp": "20160405181133",
 "warnings": false
 },
 "writers/2328": {
@@ -16762,6 +16860,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=2573",
 "timestamp": "20160405175619",
+"warnings": false
+},
+"writers/2588": {
+"file": "archive/pages/writers/2588.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=2588",
+"timestamp": "20160405193014",
 "warnings": false
 },
 "writers/2600": {
@@ -16799,6 +16904,13 @@
 "timestamp": "20160517022529",
 "warnings": false
 },
+"writers/2756": {
+"file": "archive/pages/writers/2756.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=2756",
+"timestamp": "20151211080854",
+"warnings": false
+},
 "writers/2764": {
 "file": "archive/pages/writers/2764.html",
 "kind": "writers",
@@ -16834,6 +16946,13 @@
 "timestamp": "20160405212244",
 "warnings": false
 },
+"writers/2939": {
+"file": "archive/pages/writers/2939.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=2939",
+"timestamp": "20160406080709",
+"warnings": false
+},
 "writers/2943": {
 "file": "archive/pages/writers/2943.html",
 "kind": "writers",
@@ -16846,6 +16965,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=3004",
 "timestamp": "20160420123429",
+"warnings": false
+},
+"writers/3022": {
+"file": "archive/pages/writers/3022.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=3022",
+"timestamp": "20151209060201",
 "warnings": false
 },
 "writers/3027": {
@@ -16867,6 +16993,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=3062",
 "timestamp": "20160405212203",
+"warnings": false
+},
+"writers/3065": {
+"file": "archive/pages/writers/3065.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=3065",
+"timestamp": "20160405202231",
 "warnings": false
 },
 "writers/3081": {
@@ -16895,6 +17028,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=3149",
 "timestamp": "20160406081100",
+"warnings": false
+},
+"writers/3203": {
+"file": "archive/pages/writers/3203.html",
+"kind": "writers",
+"original": "http://www.hasharat.co.il/html/writer.php?writerid=3203",
+"timestamp": "20160119140550",
 "warnings": false
 },
 "writers/3218": {
@@ -16932,6 +17072,13 @@
 "timestamp": "20160405212215",
 "warnings": false
 },
+"writers/3341": {
+"file": "archive/pages/writers/3341.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=3341",
+"timestamp": "20160405201654",
+"warnings": false
+},
 "writers/3406": {
 "file": "archive/pages/writers/3406.html",
 "kind": "writers",
@@ -16960,6 +17107,13 @@
 "timestamp": "20160406080922",
 "warnings": false
 },
+"writers/3680": {
+"file": "archive/pages/writers/3680.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=3680",
+"timestamp": "20160405202235",
+"warnings": false
+},
 "writers/3684": {
 "file": "archive/pages/writers/3684.html",
 "kind": "writers",
@@ -16972,6 +17126,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=3817",
 "timestamp": "20151211081029",
+"warnings": false
+},
+"writers/3828": {
+"file": "archive/pages/writers/3828.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=3828",
+"timestamp": "20160406080624",
 "warnings": false
 },
 "writers/3840": {
@@ -17009,11 +17170,25 @@
 "timestamp": "20160405194325",
 "warnings": false
 },
+"writers/4131": {
+"file": "archive/pages/writers/4131.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=4131",
+"timestamp": "20160405194315",
+"warnings": false
+},
 "writers/4137": {
 "file": "archive/pages/writers/4137.html",
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=4137",
 "timestamp": "20160405173750",
+"warnings": false
+},
+"writers/4221": {
+"file": "archive/pages/writers/4221.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=4221",
+"timestamp": "20160405233519",
 "warnings": false
 },
 "writers/4258": {
@@ -17044,6 +17219,13 @@
 "timestamp": "20160405231823",
 "warnings": false
 },
+"writers/4298": {
+"file": "archive/pages/writers/4298.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=4298",
+"timestamp": "20160405202146",
+"warnings": false
+},
 "writers/4307": {
 "file": "archive/pages/writers/4307.html",
 "kind": "writers",
@@ -17070,6 +17252,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=4390",
 "timestamp": "20160405183623",
+"warnings": false
+},
+"writers/4461": {
+"file": "archive/pages/writers/4461.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=4461",
+"timestamp": "20160405194432",
 "warnings": false
 },
 "writers/4463": {
@@ -17107,6 +17296,13 @@
 "timestamp": "20160405190648",
 "warnings": false
 },
+"writers/4611": {
+"file": "archive/pages/writers/4611.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=4611",
+"timestamp": "20160405201700",
+"warnings": false
+},
 "writers/4628": {
 "file": "archive/pages/writers/4628.html",
 "kind": "writers",
@@ -17126,6 +17322,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=4683",
 "timestamp": "20160405202435",
+"warnings": false
+},
+"writers/4719": {
+"file": "archive/pages/writers/4719.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=4719",
+"timestamp": "20160405193711",
 "warnings": false
 },
 "writers/4728": {
@@ -17154,6 +17357,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=4860",
 "timestamp": "20160405202612",
+"warnings": false
+},
+"writers/4890": {
+"file": "archive/pages/writers/4890.html",
+"kind": "writers",
+"original": "http://www.hasharat.co.il/html/writer.php?writerid=4890",
+"timestamp": "20160311030735",
 "warnings": false
 },
 "writers/4913": {
@@ -17191,6 +17401,13 @@
 "timestamp": "20160405190137",
 "warnings": false
 },
+"writers/4985": {
+"file": "archive/pages/writers/4985.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=4985",
+"timestamp": "20160405193610",
+"warnings": false
+},
 "writers/4986": {
 "file": "archive/pages/writers/4986.html",
 "kind": "writers",
@@ -17224,6 +17441,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=5088",
 "timestamp": "20160405231700",
+"warnings": false
+},
+"writers/5099": {
+"file": "archive/pages/writers/5099.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=5099",
+"timestamp": "20160405233622",
 "warnings": false
 },
 "writers/5109": {
@@ -17359,6 +17583,13 @@
 "timestamp": "20160405201705",
 "warnings": false
 },
+"writers/5271": {
+"file": "archive/pages/writers/5271.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=5271",
+"timestamp": "20160405232105",
+"warnings": false
+},
 "writers/5272": {
 "file": "archive/pages/writers/5272.html",
 "kind": "writers",
@@ -17399,6 +17630,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=531",
 "timestamp": "20160314210727",
+"warnings": false
+},
+"writers/5311": {
+"file": "archive/pages/writers/5311.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=5311",
+"timestamp": "20151211082414",
 "warnings": false
 },
 "writers/532": {
@@ -17511,6 +17749,13 @@
 "kind": "writers",
 "original": "http://www.hasharat.co.il/html/writer.php?writerid=542",
 "timestamp": "20160311161934",
+"warnings": false
+},
+"writers/5426": {
+"file": "archive/pages/writers/5426.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=5426",
+"timestamp": "20160405171717",
 "warnings": false
 },
 "writers/543": {
@@ -17632,6 +17877,13 @@
 "timestamp": "20160405181819",
 "warnings": false
 },
+"writers/5558": {
+"file": "archive/pages/writers/5558.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=5558",
+"timestamp": "20160405170210",
+"warnings": false
+},
 "writers/556": {
 "file": "archive/pages/writers/556.html",
 "kind": "writers",
@@ -17658,6 +17910,20 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=558",
 "timestamp": "20160405202822",
+"warnings": false
+},
+"writers/5581": {
+"file": "archive/pages/writers/5581.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=5581",
+"timestamp": "20160406080548",
+"warnings": false
+},
+"writers/559": {
+"file": "archive/pages/writers/559.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=559",
+"timestamp": "20160406080413",
 "warnings": false
 },
 "writers/560": {
@@ -17758,6 +18024,13 @@
 "timestamp": "20160405202201",
 "warnings": false
 },
+"writers/5699": {
+"file": "archive/pages/writers/5699.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=5699",
+"timestamp": "20160406081558",
+"warnings": false
+},
 "writers/570": {
 "file": "archive/pages/writers/570.html",
 "kind": "writers",
@@ -17828,6 +18101,13 @@
 "timestamp": "20160405173453",
 "warnings": false
 },
+"writers/578": {
+"file": "archive/pages/writers/578.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=578",
+"timestamp": "20160405232859",
+"warnings": false
+},
 "writers/579": {
 "file": "archive/pages/writers/579.html",
 "kind": "writers",
@@ -17854,6 +18134,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=582",
 "timestamp": "20160405233551",
+"warnings": false
+},
+"writers/583": {
+"file": "archive/pages/writers/583.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=583",
+"timestamp": "20160405194256",
 "warnings": false
 },
 "writers/5830": {
@@ -17884,6 +18171,13 @@
 "timestamp": "20160315210129",
 "warnings": false
 },
+"writers/587": {
+"file": "archive/pages/writers/587.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=587",
+"timestamp": "20160405175822",
+"warnings": false
+},
 "writers/5870": {
 "file": "archive/pages/writers/5870.html",
 "kind": "writers",
@@ -17903,6 +18197,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=5885",
 "timestamp": "20151211081858",
+"warnings": false
+},
+"writers/5888": {
+"file": "archive/pages/writers/5888.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=5888",
+"timestamp": "20160405192207",
 "warnings": false
 },
 "writers/589": {
@@ -17954,6 +18255,13 @@
 "timestamp": "20160405165900",
 "warnings": false
 },
+"writers/593": {
+"file": "archive/pages/writers/593.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=593",
+"timestamp": "20160405202248",
+"warnings": false
+},
 "writers/594": {
 "file": "archive/pages/writers/594.html",
 "kind": "writers",
@@ -17973,6 +18281,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=5954",
 "timestamp": "20160406080956",
+"warnings": false
+},
+"writers/596": {
+"file": "archive/pages/writers/596.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=596",
+"timestamp": "20160405200049",
 "warnings": false
 },
 "writers/597": {
@@ -18001,6 +18316,13 @@
 "kind": "writers",
 "original": "http://www.hasharat.co.il/html/writer.php?writerid=600",
 "timestamp": "20160314115621",
+"warnings": false
+},
+"writers/601": {
+"file": "archive/pages/writers/601.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=601",
+"timestamp": "20160405165619",
 "warnings": false
 },
 "writers/602": {
@@ -18059,6 +18381,13 @@
 "timestamp": "20160406013505",
 "warnings": false
 },
+"writers/606": {
+"file": "archive/pages/writers/606.html",
+"kind": "writers",
+"original": "http://hasharat.co.il:80/html/writer.php?writerid=606",
+"timestamp": "20070810101003",
+"warnings": false
+},
 "writers/607": {
 "file": "archive/pages/writers/607.html",
 "kind": "writers",
@@ -18078,6 +18407,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=608",
 "timestamp": "20160405233631",
+"warnings": false
+},
+"writers/6081": {
+"file": "archive/pages/writers/6081.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=6081",
+"timestamp": "20160405230840",
 "warnings": false
 },
 "writers/609": {
@@ -18122,6 +18458,13 @@
 "timestamp": "20160502154111",
 "warnings": false
 },
+"writers/6116": {
+"file": "archive/pages/writers/6116.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=6116",
+"timestamp": "20160502103512",
+"warnings": false
+},
 "writers/6117": {
 "file": "archive/pages/writers/6117.html",
 "kind": "writers",
@@ -18150,6 +18493,13 @@
 "timestamp": "20160405225323",
 "warnings": false
 },
+"writers/613": {
+"file": "archive/pages/writers/613.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=613",
+"timestamp": "20160405231456",
+"warnings": false
+},
 "writers/615": {
 "file": "archive/pages/writers/615.html",
 "kind": "writers",
@@ -18162,6 +18512,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=6159",
 "timestamp": "20160405233432",
+"warnings": false
+},
+"writers/616": {
+"file": "archive/pages/writers/616.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=616",
+"timestamp": "20160405230954",
 "warnings": false
 },
 "writers/617": {
@@ -18190,6 +18547,13 @@
 "kind": "writers",
 "original": "http://www.hasharat.co.il/html/writer.php?writerid=619",
 "timestamp": "20160306193008",
+"warnings": false
+},
+"writers/6191": {
+"file": "archive/pages/writers/6191.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=6191",
+"timestamp": "20160406013430",
 "warnings": false
 },
 "writers/6198": {
@@ -18241,6 +18605,20 @@
 "timestamp": "20160311221647",
 "warnings": false
 },
+"writers/624": {
+"file": "archive/pages/writers/624.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=624",
+"timestamp": "20160405194337",
+"warnings": false
+},
+"writers/6242": {
+"file": "archive/pages/writers/6242.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=6242",
+"timestamp": "20160304212344",
+"warnings": false
+},
 "writers/625": {
 "file": "archive/pages/writers/625.html",
 "kind": "writers",
@@ -18269,6 +18647,13 @@
 "timestamp": "20160314041948",
 "warnings": false
 },
+"writers/628": {
+"file": "archive/pages/writers/628.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=628",
+"timestamp": "20160405202159",
+"warnings": false
+},
 "writers/629": {
 "file": "archive/pages/writers/629.html",
 "kind": "writers",
@@ -18281,6 +18666,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=6290",
 "timestamp": "20160405195503",
+"warnings": false
+},
+"writers/6299": {
+"file": "archive/pages/writers/6299.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=6299",
+"timestamp": "20151211082124",
 "warnings": false
 },
 "writers/630": {
@@ -18346,11 +18738,25 @@
 "timestamp": "20160322111103",
 "warnings": false
 },
+"writers/635": {
+"file": "archive/pages/writers/635.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=635",
+"timestamp": "20160405224220",
+"warnings": false
+},
 "writers/6350": {
 "file": "archive/pages/writers/6350.html",
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=6350",
 "timestamp": "20160405194556",
+"warnings": false
+},
+"writers/6359": {
+"file": "archive/pages/writers/6359.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=6359",
+"timestamp": "20160405212231",
 "warnings": false
 },
 "writers/636": {
@@ -18386,6 +18792,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=6382",
 "timestamp": "20160405170329",
+"warnings": false
+},
+"writers/639": {
+"file": "archive/pages/writers/639.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=639",
+"timestamp": "20160405202240",
 "warnings": false
 },
 "writers/6398": {
@@ -18430,6 +18843,13 @@
 "timestamp": "20160405230958",
 "warnings": false
 },
+"writers/6429": {
+"file": "archive/pages/writers/6429.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=6429",
+"timestamp": "20160405200527",
+"warnings": false
+},
 "writers/643": {
 "file": "archive/pages/writers/643.html",
 "kind": "writers",
@@ -18472,6 +18892,13 @@
 "timestamp": "20160405202150",
 "warnings": false
 },
+"writers/647": {
+"file": "archive/pages/writers/647.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=647",
+"timestamp": "20160405173500",
+"warnings": false
+},
 "writers/648": {
 "file": "archive/pages/writers/648.html",
 "kind": "writers",
@@ -18505,6 +18932,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=651",
 "timestamp": "20160405182124",
+"warnings": false
+},
+"writers/652": {
+"file": "archive/pages/writers/652.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=652",
+"timestamp": "20160405163811",
 "warnings": false
 },
 "writers/653": {
@@ -18542,11 +18976,25 @@
 "timestamp": "20160405175104",
 "warnings": false
 },
+"writers/656": {
+"file": "archive/pages/writers/656.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=656",
+"timestamp": "20160405202429",
+"warnings": false
+},
 "writers/6568": {
 "file": "archive/pages/writers/6568.html",
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=6568",
 "timestamp": "20160405202206",
+"warnings": false
+},
+"writers/6569": {
+"file": "archive/pages/writers/6569.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=6569",
+"timestamp": "20160406081327",
 "warnings": false
 },
 "writers/657": {
@@ -18568,6 +19016,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=659",
 "timestamp": "20160405202205",
+"warnings": false
+},
+"writers/660": {
+"file": "archive/pages/writers/660.html",
+"kind": "writers",
+"original": "http://www.hasharat.co.il/html/writer.php?writerid=660",
+"timestamp": "20160311094225",
 "warnings": false
 },
 "writers/661": {
@@ -18612,6 +19067,13 @@
 "timestamp": "20160405231606",
 "warnings": false
 },
+"writers/665": {
+"file": "archive/pages/writers/665.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=665",
+"timestamp": "20160405181845",
+"warnings": false
+},
 "writers/666": {
 "file": "archive/pages/writers/666.html",
 "kind": "writers",
@@ -18624,6 +19086,20 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=667",
 "timestamp": "20160405201937",
+"warnings": false
+},
+"writers/6677": {
+"file": "archive/pages/writers/6677.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=6677",
+"timestamp": "20160405193950",
+"warnings": false
+},
+"writers/668": {
+"file": "archive/pages/writers/668.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=668",
+"timestamp": "20160406081639",
 "warnings": false
 },
 "writers/669": {
@@ -18673,6 +19149,13 @@
 "kind": "writers",
 "original": "http://www.hasharat.co.il/html/writer.php?writerid=675",
 "timestamp": "20160307013629",
+"warnings": false
+},
+"writers/676": {
+"file": "archive/pages/writers/676.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=676",
+"timestamp": "20160405232811",
 "warnings": false
 },
 "writers/6765": {
@@ -18731,11 +19214,25 @@
 "timestamp": "20160405164042",
 "warnings": false
 },
+"writers/6854": {
+"file": "archive/pages/writers/6854.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=6854",
+"timestamp": "20160405172706",
+"warnings": false
+},
 "writers/6867": {
 "file": "archive/pages/writers/6867.html",
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=6867",
 "timestamp": "20160405170918",
+"warnings": false
+},
+"writers/6918": {
+"file": "archive/pages/writers/6918.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=6918",
+"timestamp": "20140819033800",
 "warnings": false
 },
 "writers/692": {
@@ -18780,11 +19277,25 @@
 "timestamp": "20160405230555",
 "warnings": false
 },
+"writers/700": {
+"file": "archive/pages/writers/700.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=700",
+"timestamp": "20160405171231",
+"warnings": false
+},
 "writers/7004": {
 "file": "archive/pages/writers/7004.html",
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=7004",
 "timestamp": "20151211082432",
+"warnings": false
+},
+"writers/7007": {
+"file": "archive/pages/writers/7007.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7007",
+"timestamp": "20160406081204",
 "warnings": false
 },
 "writers/7013": {
@@ -18829,6 +19340,76 @@
 "timestamp": "20160324094638",
 "warnings": false
 },
+"writers/7068": {
+"file": "archive/pages/writers/7068.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7068",
+"timestamp": "20160406013457",
+"warnings": false
+},
+"writers/7071": {
+"file": "archive/pages/writers/7071.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7071",
+"timestamp": "20160406080533",
+"warnings": false
+},
+"writers/7076": {
+"file": "archive/pages/writers/7076.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7076",
+"timestamp": "20151211082516",
+"warnings": false
+},
+"writers/7088": {
+"file": "archive/pages/writers/7088.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7088",
+"timestamp": "20160405233650",
+"warnings": false
+},
+"writers/7090": {
+"file": "archive/pages/writers/7090.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7090",
+"timestamp": "20160405185534",
+"warnings": false
+},
+"writers/7092": {
+"file": "archive/pages/writers/7092.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7092",
+"timestamp": "20160405195235",
+"warnings": false
+},
+"writers/7094": {
+"file": "archive/pages/writers/7094.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7094",
+"timestamp": "20160405233057",
+"warnings": false
+},
+"writers/7143": {
+"file": "archive/pages/writers/7143.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7143",
+"timestamp": "20160405151406",
+"warnings": false
+},
+"writers/7162": {
+"file": "archive/pages/writers/7162.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7162",
+"timestamp": "20160405225942",
+"warnings": false
+},
+"writers/7191": {
+"file": "archive/pages/writers/7191.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7191",
+"timestamp": "20160405181951",
+"warnings": false
+},
 "writers/728": {
 "file": "archive/pages/writers/728.html",
 "kind": "writers",
@@ -18836,11 +19417,88 @@
 "timestamp": "20160306005126",
 "warnings": false
 },
+"writers/7294": {
+"file": "archive/pages/writers/7294.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7294",
+"timestamp": "20160317104842",
+"warnings": false
+},
+"writers/7312": {
+"file": "archive/pages/writers/7312.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7312",
+"timestamp": "20140823104139",
+"warnings": false
+},
+"writers/7342": {
+"file": "archive/pages/writers/7342.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7342",
+"timestamp": "20151211082615",
+"warnings": false
+},
+"writers/7343": {
+"file": "archive/pages/writers/7343.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7343",
+"timestamp": "20151206223701",
+"warnings": false
+},
 "writers/735": {
 "file": "archive/pages/writers/735.html",
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=735",
 "timestamp": "20160405201040",
+"warnings": false
+},
+"writers/7382": {
+"file": "archive/pages/writers/7382.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7382",
+"timestamp": "20160405195404",
+"warnings": false
+},
+"writers/7392": {
+"file": "archive/pages/writers/7392.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7392",
+"timestamp": "20160405224547",
+"warnings": false
+},
+"writers/7395": {
+"file": "archive/pages/writers/7395.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7395",
+"timestamp": "20151129065155",
+"warnings": false
+},
+"writers/7397": {
+"file": "archive/pages/writers/7397.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7397",
+"timestamp": "20160405212219",
+"warnings": false
+},
+"writers/7415": {
+"file": "archive/pages/writers/7415.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7415",
+"timestamp": "20160405232234",
+"warnings": false
+},
+"writers/7434": {
+"file": "archive/pages/writers/7434.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7434",
+"timestamp": "20160405193023",
+"warnings": false
+},
+"writers/7468": {
+"file": "archive/pages/writers/7468.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7468",
+"timestamp": "20151211082630",
 "warnings": false
 },
 "writers/748": {
@@ -18857,6 +19515,69 @@
 "timestamp": "20160405231655",
 "warnings": false
 },
+"writers/7497": {
+"file": "archive/pages/writers/7497.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7497",
+"timestamp": "20160405180145",
+"warnings": false
+},
+"writers/7546": {
+"file": "archive/pages/writers/7546.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7546",
+"timestamp": "20140818075303",
+"warnings": false
+},
+"writers/7556": {
+"file": "archive/pages/writers/7556.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7556",
+"timestamp": "20151209060222",
+"warnings": false
+},
+"writers/7564": {
+"file": "archive/pages/writers/7564.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7564",
+"timestamp": "20160405203848",
+"warnings": false
+},
+"writers/7565": {
+"file": "archive/pages/writers/7565.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7565",
+"timestamp": "20160405164814",
+"warnings": false
+},
+"writers/7596": {
+"file": "archive/pages/writers/7596.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7596",
+"timestamp": "20160405183956",
+"warnings": false
+},
+"writers/7618": {
+"file": "archive/pages/writers/7618.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7618",
+"timestamp": "20151209060258",
+"warnings": false
+},
+"writers/7649": {
+"file": "archive/pages/writers/7649.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7649",
+"timestamp": "20151206222956",
+"warnings": false
+},
+"writers/7693": {
+"file": "archive/pages/writers/7693.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7693",
+"timestamp": "20151206223049",
+"warnings": false
+},
 "writers/776": {
 "file": "archive/pages/writers/776.html",
 "kind": "writers",
@@ -18864,11 +19585,39 @@
 "timestamp": "20160307131545",
 "warnings": false
 },
+"writers/7769": {
+"file": "archive/pages/writers/7769.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7769",
+"timestamp": "20160405202244",
+"warnings": false
+},
+"writers/7809": {
+"file": "archive/pages/writers/7809.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7809",
+"timestamp": "20151209060234",
+"warnings": false
+},
 "writers/781": {
 "file": "archive/pages/writers/781.html",
 "kind": "writers",
 "original": "http://www.hasharat.co.il:80/html/writer.php?writerid=781",
 "timestamp": "20050128183024",
+"warnings": false
+},
+"writers/7873": {
+"file": "archive/pages/writers/7873.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=7873",
+"timestamp": "20160405200745",
+"warnings": false
+},
+"writers/789": {
+"file": "archive/pages/writers/789.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=789",
+"timestamp": "20151211080922",
 "warnings": false
 },
 "writers/790": {
@@ -18892,6 +19641,83 @@
 "timestamp": "20160405164521",
 "warnings": false
 },
+"writers/8009": {
+"file": "archive/pages/writers/8009.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=8009",
+"timestamp": "20151209060446",
+"warnings": false
+},
+"writers/8025": {
+"file": "archive/pages/writers/8025.html",
+"kind": "writers",
+"original": "http://www.hasharat.co.il:80/html/writer.php?writerid=8025",
+"timestamp": "20160315185149",
+"warnings": false
+},
+"writers/8046": {
+"file": "archive/pages/writers/8046.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=8046",
+"timestamp": "20160405202300",
+"warnings": false
+},
+"writers/808": {
+"file": "archive/pages/writers/808.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=808",
+"timestamp": "20160405193809",
+"warnings": false
+},
+"writers/8176": {
+"file": "archive/pages/writers/8176.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=8176",
+"timestamp": "20160405194131",
+"warnings": false
+},
+"writers/8192": {
+"file": "archive/pages/writers/8192.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=8192",
+"timestamp": "20160405193504",
+"warnings": false
+},
+"writers/8204": {
+"file": "archive/pages/writers/8204.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=8204",
+"timestamp": "20160406080728",
+"warnings": false
+},
+"writers/8224": {
+"file": "archive/pages/writers/8224.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=8224",
+"timestamp": "20160406081347",
+"warnings": false
+},
+"writers/8252": {
+"file": "archive/pages/writers/8252.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=8252",
+"timestamp": "20160405231424",
+"warnings": false
+},
+"writers/8267": {
+"file": "archive/pages/writers/8267.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=8267",
+"timestamp": "20160405181559",
+"warnings": false
+},
+"writers/8311": {
+"file": "archive/pages/writers/8311.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=8311",
+"timestamp": "20160318061229",
+"warnings": false
+},
 "writers/833": {
 "file": "archive/pages/writers/833.html",
 "kind": "writers",
@@ -18899,11 +19725,46 @@
 "timestamp": "20160405174704",
 "warnings": false
 },
+"writers/8346": {
+"file": "archive/pages/writers/8346.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=8346",
+"timestamp": "20160406080427",
+"warnings": false
+},
+"writers/8384": {
+"file": "archive/pages/writers/8384.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=8384",
+"timestamp": "20160405190258",
+"warnings": false
+},
+"writers/8456": {
+"file": "archive/pages/writers/8456.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=8456",
+"timestamp": "20160405212342",
+"warnings": false
+},
+"writers/8462": {
+"file": "archive/pages/writers/8462.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=8462",
+"timestamp": "20160405212338",
+"warnings": false
+},
 "writers/863": {
 "file": "archive/pages/writers/863.html",
 "kind": "writers",
 "original": "http://www.hasharat.co.il/html/writer.php?writerid=863",
 "timestamp": "20160311153920",
+"warnings": false
+},
+"writers/8700": {
+"file": "archive/pages/writers/8700.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=8700",
+"timestamp": "20160317235826",
 "warnings": false
 },
 "writers/902": {
@@ -18918,6 +19779,13 @@
 "kind": "writers",
 "original": "http://hasharat.co.il/html/writer.php?writerid=909",
 "timestamp": "20160405232342",
+"warnings": false
+},
+"writers/910": {
+"file": "archive/pages/writers/910.html",
+"kind": "writers",
+"original": "http://www.hasharat.co.il/html/writer.php?writerid=910",
+"timestamp": "20160303215828",
 "warnings": false
 },
 "writers/911": {
@@ -18946,6 +19814,13 @@
 "kind": "writers",
 "original": "http://www.hasharat.co.il/html/writer.php?writerid=931",
 "timestamp": "20160307131552",
+"warnings": false
+},
+"writers/932": {
+"file": "archive/pages/writers/932.html",
+"kind": "writers",
+"original": "http://hasharat.co.il/html/writer.php?writerid=932",
+"timestamp": "20160405230018",
 "warnings": false
 },
 "writers/937": {
