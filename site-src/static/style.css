@@ -253,3 +253,12 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .writer-head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
 .writer-photo { flex: none; max-width: 180px; max-height: 220px; border-radius: 12px; }
 .writer-info { flex: 1 1 260px; min-width: 0; }
+
+.about .divider { border: 0; border-top: 1px solid var(--line); width: 8rem; margin: 2.8rem auto 1.8rem; }
+.faq summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+.faq[open] summary { margin-bottom: 1.6rem; }
+.faq h3 { font-size: 1.1rem; margin: 2em 0 .5em; text-align: right; }
+.faq h3, .faq p { font-size: 1rem; }
+.faq p { overflow-wrap: anywhere; }
+.about a { color: var(--accent); }
+.about .nw { white-space: nowrap; }
