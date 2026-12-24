@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% set title = "כתבות | השרת העיוור" %}
+{% set desc = "המגזין והספיישלים של השרת העיוור" %}
+{% set current = "articles" %}
+{% block content %}
+<div class="wrap page-head">
+  <h1 class="h1">כתבות</h1>
+  <nav class="section-jump" aria-label="מדורים">
+    <a href="#magazine">המגזין</a>
+    <a href="#specials">ספיישלים</a>
+    <a href="#guides">עשרה שצריך</a>
+  </nav>
+</div>
+<div class="wrap">
+  <section id="magazine" aria-labelledby="mag-h">
+    <h2 class="sec-h" id="mag-h">המגזין</h2>
+    {% for i in issues %}
+    <details class="issue" id="issue-{{ i.n }}"{% if loop.first %} open{% endif %}>
+      <summary><span class="issue-n">גיליון {{ i.n }}</span><span class="muted">{{ i.when }}</span></summary>
+      <div class="issue-in">
+        {% if i.cover_file %}<img class="issue-cover" src="{{ root }}mag-files/{{ i.cover_file }}" alt="" loading="lazy">{% endif %}
+        <ul class="mag-list">
+          {% for a in i.articles %}
+          <li><a href="{{ root }}mag/{{ a.id }}.html">
+            {% if a.thumb_file %}<img src="{{ root }}mag-files/{{ a.thumb_file }}" alt="" loading="lazy">{% endif %}
+            <span><span class="mag-title" dir="auto">{{ a.title }}</span>
+            {% if a.subtitle and a.subtitle != a.title %}<span class="mag-sub" dir="auto">{{ a.subtitle }}</span>{% endif %}
+            {% if a.author %}<span class="mag-by">מאת <bdi>{{ a.author.name }}</bdi></span>{% endif %}</span>
+          </a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </details>
+    {% endfor %}
+  </section>
+  <section id="specials" aria-labelledby="sp-h">
+    <h2 class="sec-h" id="sp-h">ספיישלים</h2>
+    <ul class="special-list">
+      {% for s in specials %}
+      <li><a href="{{ root }}specials/{{ s.id }}.html"><span class="mag-title" dir="auto">{{ s.title }}</span><span class="mag-by">{{ s['items'] | length | reviews_word }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section id="guides" aria-labelledby="gd-h">
+    <h2 class="sec-h" id="gd-h">עשרה שצריך</h2>
+    <ul class="special-list">
+      {% for g in guides %}
+      <li><a href="{{ root }}guides/{{ g.id }}.html">
+        {% if g.logo_file %}<img class="guide-logo" src="{{ root }}mag-files/{{ g.logo_file }}" alt="" loading="lazy">{% endif %}
+        <span class="mag-title" dir="rtl">{{ g.title }}</span>
+        {% if g.author %}<span class="mag-by">מאת <bdi>{{ g.author.name }}</bdi></span>{% endif %}
+      </a></li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

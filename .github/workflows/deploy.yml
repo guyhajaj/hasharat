@@ -5,7 +5,7 @@ name: Deploy site to DreamHost
 on:
   push:
     branches: [main]
-    paths: ["data/**", "scripts/build.py", "site-src/**", "deploy/**", "archive/covers-hires.json", "archive/writer-photos.json", ".github/workflows/deploy.yml"]
+    paths: ["data/**", "scripts/build.py", "scripts/build_mag.py", "site-src/**", "deploy/**", "archive/covers-hires.json", "archive/writer-photos.json", ".github/workflows/deploy.yml"]
   workflow_dispatch:
 
 concurrency: deploy
@@ -36,5 +36,6 @@ jobs:
             set sftp:auto-confirm yes
             set net:max-retries 5
             set net:timeout 30
-            mirror -R --only-newer --parallel=4 --verbose=1 --exclude-glob covers/ .out $REMOTE_DIR
+            mirror -R --only-newer --parallel=4 --verbose=1 --exclude-glob covers/ --exclude-glob mag-files/ .out $REMOTE_DIR
+            mirror -R --ignore-time --parallel=4 --verbose=1 .out/mag-files $REMOTE_DIR/mag-files
             bye"

@@ -1,20 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import sleeve, tile, work with context %}
-{% macro thread(items) %}
-<ol class="thread">
-  {% for c in items %}
-  <li class="cm depth-{{ c.depth }}" id="c{{ c.id }}">
-    <div class="cm-head">
-      {% if c.title %}<span class="cm-title" dir="rtl">{{ c.title }}</span>{% endif %}
-      <span class="cm-by">{% if c.writer_ent %}<a href="{{ root }}writers/{{ c.writer_ent.id }}.html" title="כותב באתר">{{ c.nick }}</a>{% else %}{{ c.nick }}{% endif %}</span>
-      {% if c.date %}<time datetime="{{ c.date }}">{{ c.date | hdate }}</time>{% endif %}
-    </div>
-    <div class="cm-text" dir="rtl">{{ c.text | safe }}</div>
-    {% if c.replies %}{{ thread(c.replies) }}{% endif %}
-  </li>
-  {% endfor %}
-</ol>
-{% endmacro %}
+{% from "_macros.html" import sleeve, tile, work, thread with context %}
 {% set title = r.heading ~ (" | הופעות" if r.live else " | " ~ r.artist.name) ~ " | השרת העיוור" %}
 {% set desc = "ביקורת על " ~ (r.album or r.artist.name) ~ " מאת " ~ r.writer_ent.name %}
 {% block content %}
