@@ -3,7 +3,7 @@ import json, os, re, shutil
 
 LINK = re.compile(r'<a href="([^"]*)">(.*?)</a>', re.S)
 IMG = re.compile(r'<img src="file:([^"]+)"')
-TOKEN = re.compile(r"(review|artist|writer|magart|issuefile|special|file):(.+)")
+TOKEN = re.compile(r"(review|artist|writer|magart|issuefile|special|guide|file):(.+)")
 
 
 def build(root_dir, out, site, render):
@@ -18,6 +18,8 @@ def build(root_dir, out, site, render):
     arts = {a["id"] for i in issues for a in i["articles"]}
     files = {i["file"]: i["n"] for i in issues}
     special_ids = {s["id"] for s in specials}
+    guides = data.get("guides", [])
+    guide_ids = {g["id"] for g in guides}
 
     def address(to, root):
         """Real address for a stored link; None if the target is not part of the site."""
@@ -40,6 +42,8 @@ def build(root_dir, out, site, render):
             return f"{root}articles.html#issue-{files[v]}"
         if kind == "special" and v in special_ids:
             return f"{root}specials/{v}.html"
+        if kind == "guide" and v in guide_ids:
+            return f"{root}guides/{v}.html"
         return None
 
     def resolve(html, root):
@@ -65,7 +69,7 @@ def build(root_dir, out, site, render):
     def src(token):
         return token[5:] if token else None
 
-    for d in ("mag", "specials"):
+    for d in ("mag", "specials", "guides"):
         os.makedirs(os.path.join(out, d), exist_ok=True)
     shutil.copytree(os.path.join(root_dir, "data", "mag-files"), os.path.join(out, "mag-files"), dirs_exist_ok=True)
 
@@ -74,7 +78,9 @@ def build(root_dir, out, site, render):
         for a in issue["articles"]:
             a["thumb_file"] = src(a["thumb"])
             a["writer_id"] = writers.get(a["author"]["id"]) if a["author"] else None
-    render("articles.html", "articles.html", "", issues=issues, specials=sorted(specials, key=lambda s: (-year_of(s), -s["id"])))
+    for g in guides:
+        g["logo_file"] = src(g["logo"])
+    render("articles.html", "articles.html", "", issues=issues, guides=guides, specials=sorted(specials, key=lambda s: (-year_of(s), -s["id"])))
     for issue in issues:
         for n, a in enumerate(issue["articles"]):
             render("mag_article.html", f"mag/{a['id']}.html", "../", issue=issue, a=a, body=resolve(a["body"], "../"),
@@ -85,6 +91,12 @@ def build(root_dir, out, site, render):
         items = [dict(it, r=site.reviews.get(it["review"])) for it in s["items"]]
         render("special.html", f"specials/{s['id']}.html", "../", s=s, items=items, intro=resolve(s["intro"], "../"),
                tree=comment_tree(s["comments"]), ncomments=len(s["comments"]))
+
+    for g in guides:
+        items = [dict(it, r=site.reviews.get(it["review"]), img_file=src(it["img"])) for it in g["items"]]
+        render("guide.html", f"guides/{g['id']}.html", "../", g=g, items=items, intro=resolve(g["intro"], "../"), more=resolve(g["more"], "../"),
+               writer_id=writers.get(g["author"]["id"]) if g["author"] else None,
+               tree=comment_tree(g["comments"]), ncomments=len(g["comments"]))
 
 
 def year_of(s):

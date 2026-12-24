@@ -12,7 +12,7 @@ import download as dl
 
 OUT = "mag-download"
 STATUS = f"{OUT}/status.json"
-PAGE = re.compile(r"/html/(mag_\d+|mag\d+sec\d+|special_\d+|magazine|specials)\.php$")
+PAGE = re.compile(r"/html/(mag_\d+|mag\d+sec\d+|special_\d+|magazine|specials|10uneed_\d+|all10uneed)\.php$")
 IMG = re.compile(r"""(?:<img\b[^>]*?\bsrc|\bbackground)\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))""", re.I)
 FURNITURE = re.compile(r"55x55x|albumthumb|letterbg|/site/|corner\.gif|logo\.gif|rss\.gif|emotions/|banners/|store_", re.I)
 

@@ -297,3 +297,6 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 #magazine, #specials { scroll-margin-top: 1rem; }
 .pick-note { direction: rtl; text-align: right; }
 .mag-body .gone { color: var(--paper-2); }
+#guides { scroll-margin-top: 1rem; margin-top: 3rem; }
+.guide-logo { display: block; width: 100%; height: auto; border-radius: 4px; margin-bottom: .75rem; }
+.pick-img { width: 100%; height: auto; border-radius: 3px; }

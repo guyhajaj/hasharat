@@ -81,7 +81,8 @@ def link(href, base):
     path = re.sub(r"/+", "/", u.path).removeprefix("/demo")
     q = urllib.parse.parse_qs(u.query)
     for pattern, token in ((r"/html/article_(\d+)\.php", "review"), (r"/html/mag\d+sec(\d+)\.php", "magart"),
-                           (r"/html/mag_(\d+)\.php", "issuefile"), (r"/html/special_(\d+)\.php", "special")):
+                           (r"/html/mag_(\d+)\.php", "issuefile"), (r"/html/special_(\d+)\.php", "special"),
+                           (r"/html/10uneed_(\d+)\.php", "guide")):
         m = re.fullmatch(pattern, path)
         if m:
             return f"{token}:{m[1]}"
@@ -271,17 +272,83 @@ def special(n):
     return s
 
 
+def picture(img, base):
+    try:
+        return file_token(urllib.parse.urljoin(base, img.get("src", ""))) if img else None
+    except ValueError:
+        return None
+
+
+def guides():
+    """The "10 you need" genre guides, in the order of the old index page."""
+    _, index, ibase = load("all10uneed")
+    listed = {}
+    for a in index.select("a[href]"):
+        m = re.fullmatch(r"10uneed_(\d+)\.php", a["href"])
+        if m:
+            g = listed.setdefault(int(m[1]), {"title": "", "logo": None})
+            g["title"] = g["title"] or text(a)
+            g["logo"] = g["logo"] or picture(a.find("img"), ibase)
+    nums = sorted(int(k[8:]) for k in status["pages"] if re.fullmatch(r"10uneed_\d+", k))
+    out = []
+    for n in nums:
+        raw, soup, base = load(f"10uneed_{n}")
+        heads = soup.select("div.headline")
+        albums = heads[0]
+        by = intro = None
+        box = soup.new_tag("div")
+        for el in [c for c in albums.parent.children if c is not albums]:
+            if el is albums:
+                break
+        before = list(albums.previous_siblings)[::-1]
+        for el in before:
+            wl = el.select_one("a[href*='writer.php']") if el.name else None
+            if wl and by is None and text(el).startswith("By"):
+                by = wl
+                continue
+            box.append(el.extract())
+        name = re.sub(r"^By\s*:\s*", "", text(by)) if by else ""
+        meta = listed.get(n, {})
+        title = meta.get("title") or text(soup.title).split(":", 1)[-1].strip()
+        g = {"id": n, "title": title, "logo": meta.get("logo"), "intro": tidy(clean(box, base)), "items": [],
+             "author": {"id": ex.qs(by.get("href"), "writerid"), "name": name} if name else None,
+             "more_title": "", "more": ""}
+        listing = albums.find_next_sibling("div")
+        for table in listing.find_all("table"):
+            a = table.select_one("a.urlheadline")
+            if not a:
+                continue
+            to = link(a.get("href"), base)
+            note = table.select_one("td.textbold")
+            m = re.fullmatch(r"review:(\d+)", to or "")
+            for own in note.select("a[href*='article_']") if note and not m else []:
+                m = m or re.fullmatch(r"review:(\d+)", link(own.get("href"), base) or "")
+            g["items"].append({"review": int(m[1]) if m else None,
+                               "url": to if to and to.startswith("http") else None,
+                               "heading": text(a), "note": text(note),
+                               "img": picture(table.find("img"), base)})
+        if len(heads) > 1:
+            tail = heads[-1].find_next_sibling("div")
+            if tail and text(tail) and "הכותב לא סיפק" not in text(tail):
+                g["more_title"], g["more"] = text(heads[-1]), tidy(clean(tail, base))
+        g["comments"] = comments(raw, n)
+        out.append(g)
+    return out
+
+
 def main():
     issues = [issue(int(k[4:])) for k in status["pages"] if re.fullmatch(r"mag_\d+", k)]
     issues = sorted((i for i in issues if i), key=lambda i: -i["n"])
     specials = [special(n) for n in SPECIALS]
+    ten = guides()
     shutil.rmtree(FILES, ignore_errors=True)
     os.makedirs(FILES)
     for key in sorted(used):
         path, name = stored[key]
         shutil.copy(path, f"{FILES}/{name}")
     with open(OUT, "w", encoding="utf-8") as f:
-        json.dump({"issues": issues, "specials": specials}, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"issues": issues, "specials": specials, "guides": ten}, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"{len(ten)} guides, {sum(len(g['items']) for g in ten)} guide albums")
     print(f"{len(issues)} issues, {sum(len(i['articles']) for i in issues)} articles, {len(specials)} specials, "
           f"{sum(len(s['items']) for s in specials)} special items, {len(used)} files")
 

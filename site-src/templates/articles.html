@@ -8,6 +8,7 @@
   <nav class="section-jump" aria-label="מדורים">
     <a href="#magazine">המגזין</a>
     <a href="#specials">ספיישלים</a>
+    <a href="#guides">עשרה שצריך</a>
   </nav>
 </div>
 <div class="wrap">
@@ -37,6 +38,18 @@
     <ul class="special-list">
       {% for s in specials %}
       <li><a href="{{ root }}specials/{{ s.id }}.html"><span class="mag-title" dir="auto">{{ s.title }}</span><span class="mag-by">{{ s['items'] | length | reviews_word }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section id="guides" aria-labelledby="gd-h">
+    <h2 class="sec-h" id="gd-h">עשרה שצריך</h2>
+    <ul class="special-list">
+      {% for g in guides %}
+      <li><a href="{{ root }}guides/{{ g.id }}.html">
+        {% if g.logo_file %}<img class="guide-logo" src="{{ root }}mag-files/{{ g.logo_file }}" alt="" loading="lazy">{% endif %}
+        <span class="mag-title" dir="rtl">{{ g.title }}</span>
+        {% if g.author %}<span class="mag-by">מאת <bdi>{{ g.author.name }}</bdi></span>{% endif %}
+      </a></li>
       {% endfor %}
     </ul>
   </section>
