@@ -241,6 +241,7 @@ class Site:
             wk = norm(w["name"])
             went = self.writers.setdefault(wk, {"id": w["id"], "name": w["name"], "reviews": []})
             went["id"] = min(went["id"], w["id"]) if w["id"] else went["id"]
+            went.setdefault("ids", set()).add(w["id"])
             r["artist"], r["writer_ent"] = ent, went
             r["heading"] = ent["name"] + (" \u2013 " + r["album"] if r["album"] else "")
             r["editorial"] = None if r["live"] else r["title"] if r["title"] and r["title"].lower() != (r["album"] or "").lower() and r["title"].lower() != ent["name"].lower() else None
@@ -329,6 +330,11 @@ def main():
         reviews = choose_sample(reviews, args.sample)
 
     covers = find_covers(reviews, os.path.join(ROOT, "archive"))
+    photos = {}  # writer id -> file name; the files themselves live in photos/ on the server, not in git
+    ppath = os.path.join(ROOT, "archive", "writer-photos.json")
+    if os.path.exists(ppath):
+        with open(ppath, encoding="utf-8") as f:
+            photos = json.load(f)
     profiles = {}
     wpath = os.path.join(ROOT, "data", "writers.json")
     if os.path.exists(wpath):
@@ -337,7 +343,9 @@ def main():
     site = Site(reviews, comments=not args.no_comments, covers=covers, live=set(overrides.get("live", [])),
                 fixed={int(k): v for k, v in overrides.get("fix", {}).items()})
     for w in site.writers.values():
-        w["profile"] = profiles.get(w["id"])
+        found = [profiles[i] for i in sorted(w["ids"]) if i in profiles]
+        w["profile"] = next((x for x in found if x["bio"] or x["home"]), None)
+        w["photo"] = next((photos[str(i)] for i in sorted(w["ids"]) if str(i) in photos), None)
     out = args.out
     shutil.rmtree(out, ignore_errors=True)
     for d in ("reviews", "artists", "writers", "genres", "years", "labels", "types", "released", "assets"):

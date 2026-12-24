@@ -248,3 +248,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .gdot.g-live { background: #E8604F; }
 .shows-link { color: var(--muted); margin: .25rem 0 1rem; }
 .shows-link a { color: var(--accent); }
+
+/* Writer photo beside the name; old photos are small, so never stretch them */
+.writer-head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+.writer-photo { flex: none; max-width: 180px; max-height: 220px; border-radius: 12px; }
+.writer-info { flex: 1 1 260px; min-width: 0; }
