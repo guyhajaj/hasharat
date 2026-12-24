@@ -56,3 +56,9 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 - `search.json` record: [id, artist, album, editorial title, writer, genre slug, review year, rating, release year, cover file, date ISO, art string, genre label].
 - `scripts/build.py` reads covers from `archive/covers-hires.json` (the old-image manifest is unused).
 - The sandbox Claude works in cannot reach archive.org, musicbrainz.org or coverartarchive.org, so downloads cannot be tested there. Python urllib fails certificate checks on the owner's Mac; use system `curl`.
+
+## Manual covers and corrections (segment 2 built)
+- `tools/manual-covers.html` (made by `python3 tools/make_manual_page.py`; Chrome only) lists published, non-live reviews without a cover. Covers are cropped to the largest centered square and saved as `<id>.jpg` (max 1200), `-1000`, `-400` into `covers-to-upload/`; progress and artist/album edits go to `covers-manual-work.json` in the project folder. "Re-crop saved covers" fixes covers saved by the earlier, non-cropping version.
+- `python3 tools/merge_manual.py covers-manual-work.json` merges the work file: covers into `archive/covers-hires.json` (`how: manual`), edits into `data/overrides.json` under `"fix"` (`{id: {artist, album}}`, applied by `scripts/build.py` exactly as typed, no title-casing). Review pages, artist pages and listings all follow the corrected text.
+- Reviews with no cover show their placeholder art with an "אין תמונת עטיפה" band (`.nocover` in `style.css`).
+- The owner uploads the contents of `covers-to-upload/` to the server's `covers/` folder by SFTP (not in git, not touched by the deploy).

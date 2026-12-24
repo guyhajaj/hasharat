@@ -68,7 +68,8 @@ def az_groups(ents):
 def load_overrides(path):
     """Hand corrections kept apart from the extracted data (data/reviews.json stays untouched).
     "exclude": review ids not to publish (broken duplicates).
-    "live": review ids that are live-show reviews, not album reviews (listed on shows.html, kept out of the album indexes)."""
+    "live": review ids that are live-show reviews, not album reviews (listed on shows.html, kept out of the album indexes).
+    "fix": {review id: {"artist": ..., "album": ...}} corrected artist and/or album text, used exactly as typed (written by tools/merge_manual.py)."""
     if not os.path.exists(path):
         return {}
     with open(path, encoding="utf-8") as f:
@@ -206,7 +207,7 @@ def placeholder_art(rid):
 
 
 class Site:
-    def __init__(self, reviews, comments=True, covers=None, live=()):
+    def __init__(self, reviews, comments=True, covers=None, live=(), fixed=None):
         self.reviews = {}
         self.artists, self.writers = {}, {}
         self._comment_authors = []
@@ -217,6 +218,13 @@ class Site:
             a["name"] = title_case(a["name"].strip()) or "ללא אמן מוגדר"
             key = norm(a["name"])
             r["album"] = title_case((r["album"] or "").strip()) or None
+            fx = (fixed or {}).get(r["id"])
+            if fx:   # hand correction from data/overrides.json: used exactly as typed (no title-casing)
+                if fx.get("artist", "").strip():
+                    a["name"] = fx["artist"].strip()
+                    key = norm(a["name"])
+                if "album" in fx:
+                    r["album"] = fx["album"].strip() or None
             r["body"] = [fix_quotes(p) for p in r["body"]]
             r["teaser"] = fix_quotes(r["teaser"])
             r["title"] = title_case(fix_quotes((r["title"] or "").strip())) or None
@@ -326,7 +334,8 @@ def main():
     if os.path.exists(wpath):
         with open(wpath, encoding="utf-8") as f:
             profiles = {w["id"]: w for w in json.load(f)}
-    site = Site(reviews, comments=not args.no_comments, covers=covers, live=set(overrides.get("live", [])))
+    site = Site(reviews, comments=not args.no_comments, covers=covers, live=set(overrides.get("live", [])),
+                fixed={int(k): v for k, v in overrides.get("fix", {}).items()})
     for w in site.writers.values():
         w["profile"] = profiles.get(w["id"])
     out = args.out
