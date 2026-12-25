@@ -81,7 +81,7 @@ Single articles still wait.
 - `app.js`, `style.css` and the JSON files are requested with `?v=<stamp>` (computed in build.py) because the server lets browsers cache them for days. JSON is gzipped through `deploy/htaccess`.
 
 ## Writer bios (2026-12-24)
-- `tools/fetch_bios.py` checked older Wayback captures (4 or more per writer, 2004 on) for all 64 writers with 5+ reviews and no bio. Only two ever had one: טל רודס (632, published) and diamond dog (564: there until 2010-04, blank by 2011-10, so probably removed on purpose; held back as `"bio": null` until the owner decides). The other 62 had an empty bio in every capture checked. Do not search again.
+- `tools/fetch_bios.py` checked older Wayback captures (4 or more per writer, 2004 on) for all 64 writers with 5+ reviews and no bio. Only two ever had one: טל רודס (632, published) and diamond dog (564: there until 2010-04, blank by 2011-10; the owner decided to publish it). The other 62 had an empty bio in every capture checked. Do not search again.
 - `data/bios.json` (made by `scripts/extract_bios.py`, then edited by hand) fills in only writers with no bio in `data/writers.json`.
 - Writers without a bio show just the number of reviews and the year(s), as the owner chose; every writer page already had that line.
 - The Claude desktop shell on the owner's Mac CAN reach web.archive.org (slowly; at most 2 downloads at a time, in runs under 3 minutes), so such downloads no longer need the owner to use Terminal.
