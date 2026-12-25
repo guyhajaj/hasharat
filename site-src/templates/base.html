@@ -15,7 +15,7 @@
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="{{ root }}index.html"><img class="brand-logo" src="{{ root }}assets/janitor.png?v={{ ver }}" alt=""><span class="brand-he">השרת העיוור</span><span class="brand-en">גרסת הארכיון</span></a>
+    <a class="brand" href="{{ root }}index.html"><span class="brand-he">השרת</span> <img class="brand-logo" src="{{ root }}assets/janitor.png?v={{ ver }}" width="28" height="44" alt=""> <span class="brand-he">העיוור</span> <span class="brand-en">גרסת הארכיון</span></a>
     <nav class="nav" aria-label="ניווט ראשי">
       {% for href, label, key in [('artists.html','אמנים','artists'),('writers.html','כותבים','writers'),('articles.html','כתבות','articles'),('about.html','אודות','about'),('search.html','חיפוש','search')] %}
       <a href="{{ root }}{{ href }}"{% if current == key %} aria-current="page"{% endif %}>{{ label }}</a>

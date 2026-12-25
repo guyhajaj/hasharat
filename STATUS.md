@@ -85,3 +85,6 @@ Single articles still wait.
 - `data/bios.json` (made by `scripts/extract_bios.py`, then edited by hand) fills in only writers with no bio in `data/writers.json`.
 - Writers without a bio show just the number of reviews and the year(s), as the owner chose; every writer page already had that line.
 - The Claude desktop shell on the owner's Mac CAN reach web.archive.org (slowly; at most 2 downloads at a time, in runs under 3 minutes), so such downloads no longer need the owner to use Terminal.
+
+## Header logo (2026-12-24)
+- `site-src/static/janitor.png`: the janitor figure cut from the old site's `logo.gif` (2005 capture), as a white silhouette. It stands between the two words of the site name (the owner's choice out of 4 options). The owner wants the header to keep its height (89px on desktop, 156px on phones).
