@@ -6,7 +6,7 @@
 """
 import argparse, collections, datetime, hashlib, html, json, os, random, re, shutil, unicodedata
 from jinja2 import Environment, FileSystemLoader, select_autoescape
-import build_mag, build_search
+import build_clean, build_mag, build_search
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -323,14 +323,14 @@ def main():
     args = ap.parse_args()
 
     with open(args.data, encoding="utf-8") as f:
-        reviews = json.load(f)
+        reviews = build_clean.load(f)
     overrides = load_overrides(os.path.join(ROOT, "data", "overrides.json"))
     skip = set(overrides.get("exclude", []))
     shows_path = os.path.join(os.path.dirname(args.data), "live.json")  # concert reviews (scripts/extract_articles.py)
     shows = []
     if os.path.exists(shows_path):
         with open(shows_path, encoding="utf-8") as f:
-            shows = json.load(f)
+            shows = build_clean.load(f)
         for r in shows:
             r["artists"] = r["artists"] or [{"id": 0, "name": ""}]
         known = {r["id"] for r in reviews}
@@ -351,11 +351,11 @@ def main():
     wpath = os.path.join(ROOT, "data", "writers.json")
     if os.path.exists(wpath):
         with open(wpath, encoding="utf-8") as f:
-            profiles = {w["id"]: w for w in json.load(f)}
+            profiles = {w["id"]: w for w in build_clean.load(f)}
     bpath = os.path.join(ROOT, "data", "bios.json")  # bios from older captures, for writers whose newest page has none
     if os.path.exists(bpath):
         with open(bpath, encoding="utf-8") as f:
-            for i, b in json.load(f).items():
+            for i, b in build_clean.load(f).items():
                 p = profiles.setdefault(int(i), {"id": int(i), "name": b["name"], "bio": None, "home": None, "photo": None})
                 p["bio"] = p["bio"] or b["bio"]
     site = Site(reviews, comments=not args.no_comments, covers=covers, live=live,

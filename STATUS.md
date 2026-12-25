@@ -92,3 +92,7 @@ Single articles still wait.
 - 95 more concert reviews on the הופעות page (114 in all), from `data/live.json`.
 - `tools/fetch_articles.py`, then `tools/fetch_article_images.py` (both run from `art-download/`, not in git) -> `python3 scripts/extract_articles.py art-download` -> `data/articles.json`, `data/live.json`, `data/art-files/` (uploaded by size only, like `mag-files/`).
 - Social-sharing tags are added to every page by `add_share_tags` in `scripts/build.py`; default picture `site-src/static/share.png`, reviews use their cover.
+
+## Slashes before quote marks (2026-12-25)
+- The old site left `\` (up to 15 in a row) before quote marks. `scripts/build_clean.py` removes them whenever a build script reads the data; the files in `data/` keep the text as extracted. Read any new text data through `build_clean.load()`.
+- Slashes people typed on purpose (4\4, פופ\מיינסטרים) stay. Names cut off after the slashes lose them; a name that was only slashes shows as אנונימי.
