@@ -31,15 +31,15 @@
     <h2 class="browse-h" id="browse-h">כל הביקורות</h2>
     <div class="sortbar" role="group" aria-label="מיון הביקורות">
       <span class="sortbar-l">מיון לפי</span>
+      <button type="button" class="sortbtn" data-sort="random" aria-pressed="true">אקראי</button>
       <button type="button" class="sortbtn" data-sort="rating" aria-pressed="false">ציון</button>
       <button type="button" class="sortbtn" data-sort="release" aria-pressed="false">שנת הוצאה</button>
-      <button type="button" class="sortbtn" data-sort="review" aria-pressed="true" data-dir="desc">שנת הביקורת</button>
+      <button type="button" class="sortbtn" data-sort="review" aria-pressed="false">שנת הביקורת</button>
     </div>
-    <p class="sortnote" id="sortnote" aria-live="polite">הביקורות החדשות ראשונות</p>
+    <p class="sortnote" id="sortnote" aria-live="polite">ביקורות בסדר אקראי</p>
     {% if n_live %}<p class="shows-link">ביקורות על הופעות ופסטיבלים נמצאות בעמוד <a href="{{ root }}shows.html">הופעות</a> ({{ n_live }}).</p>{% endif %}
-    <div class="tiles" id="browse-list">
-      {% for x in initial %}{{ tile(x, root) }}{% endfor %}
-    </div>
+    <div class="tiles" id="browse-list"></div>
+    <noscript><p>הביקורות החדשות ראשונות:</p><div class="tiles">{% for x in initial %}{{ tile(x, root) }}{% endfor %}</div></noscript>
     <p class="loadmore"><button type="button" class="more-btn" id="browse-more" hidden>הצג עוד</button></p>
     <noscript><p class="muted">כדי למיין צריך JavaScript. אפשר לדפדף לפי <a href="{{ root }}years.html">שנים</a> או <a href="{{ root }}genres.html">ז'אנרים</a>.</p></noscript>
   </div>
