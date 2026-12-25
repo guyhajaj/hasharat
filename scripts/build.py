@@ -447,7 +447,7 @@ def version(data):
     paths = [data] + [os.path.join(ROOT, "data", n) for n in ("magazine.json", "overrides.json")] + \
             [os.path.join(ROOT, "archive", "covers-hires.json")] + \
             [os.path.join(HERE, n) for n in ("build.py", "build_mag.py", "build_search.py")] + \
-            [os.path.join(SRC, "static", n) for n in ("app.js", "style.css")]
+            [os.path.join(SRC, "static", n) for n in ("app.js", "style.css", "janitor.png")]
     for p in paths:
         if os.path.exists(p):
             with open(p, "rb") as f:
