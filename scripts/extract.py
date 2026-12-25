@@ -31,6 +31,9 @@ def comment_html(v):
     return redact(re.sub(r"(?:<br>\s*){3,}", "<br><br>", clean_inline(frag))) if frag else ""
 
 
+PICTURE = None   # set by extract_articles.py to keep pictures; reviews are text only
+
+
 def clean_inline(node, base=""):
     """Return sanitised inline HTML for a node: only a few tags, no scripts, links kept."""
     out = []
@@ -52,7 +55,8 @@ def clean_inline(node, base=""):
             elif n in KEEP - {"a", "br"}:
                 out.append(f"<{n}>{inner}</{n}>")
             elif n == "img":
-                continue
+                if PICTURE:
+                    out.append(PICTURE(c))
             else:
                 out.append(inner + ("<br>" if n in ("p", "div", "li", "tr") else ""))
     return "".join(out)

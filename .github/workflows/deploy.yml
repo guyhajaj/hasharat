@@ -36,6 +36,7 @@ jobs:
             set sftp:auto-confirm yes
             set net:max-retries 5
             set net:timeout 30
-            mirror -R --only-newer --parallel=4 --verbose=1 --exclude-glob covers/ --exclude-glob mag-files/ .out $REMOTE_DIR
+            mirror -R --only-newer --parallel=4 --verbose=1 --exclude-glob covers/ --exclude-glob mag-files/ --exclude-glob art-files/ .out $REMOTE_DIR
             mirror -R --ignore-time --parallel=4 --verbose=1 .out/mag-files $REMOTE_DIR/mag-files
+            mirror -R --ignore-time --parallel=4 --verbose=1 .out/art-files $REMOTE_DIR/art-files
             bye"

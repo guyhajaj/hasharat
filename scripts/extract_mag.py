@@ -82,11 +82,13 @@ def link(href, base):
     q = urllib.parse.parse_qs(u.query)
     for pattern, token in ((r"/html/article_(\d+)\.php", "review"), (r"/html/mag\d+sec(\d+)\.php", "magart"),
                            (r"/html/mag_(\d+)\.php", "issuefile"), (r"/html/special_(\d+)\.php", "special"),
-                           (r"/html/10uneed_(\d+)\.php", "guide")):
+                           (r"/html/10uneed_(\d+)\.php", "guide"),
+                           (r"/html/live_(\d+)\.php", "review")):
         m = re.fullmatch(pattern, path)
         if m:
             return f"{token}:{m[1]}"
-    for page, key, token in (("/html/artist.php", "id", "artist"), ("/html/writer.php", "writerid", "writer")):
+    for page, key, token in (("/html/articlek.php", "id", "single"), ("/html/articleK.php", "id", "single"),
+                             ("/html/artist.php", "id", "artist"), ("/html/writer.php", "writerid", "writer")):
         if path == page and q.get(key, [""])[0].isdigit():
             return f"{token}:{q[key][0]}"
     return file_token(url)
