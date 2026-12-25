@@ -280,8 +280,9 @@
     };
     var dayNumber = function (iso) { var p = iso.split("-"); return Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000); };
 
+    var cardReady = Promise.resolve();
     if (card) {
-      fetch(root + "daily.json" + ver).then(function (r) { return r.json(); }).then(function (daily) {
+      cardReady = fetch(root + "daily.json" + ver).then(function (r) { return r.json(); }).then(function (daily) {
         var today = ISRAEL_DAY();
         var n = daily.ids.length, idx = ((dayNumber(today) - dayNumber(daily.epoch)) % n + n) % n;
         var id = daily.ids[idx];
@@ -319,14 +320,38 @@
         release: { f: 8, name: "\u05e9\u05e0\u05ea \u05d4\u05d5\u05e6\u05d0\u05d4", hi: "\u05d4\u05d0\u05dc\u05d1\u05d5\u05de\u05d9\u05dd \u05d4\u05d7\u05d3\u05e9\u05d9\u05dd \u05d1\u05d9\u05d5\u05ea\u05e8 \u05e8\u05d0\u05e9\u05d5\u05e0\u05d9\u05dd", lo: "\u05d4\u05d0\u05dc\u05d1\u05d5\u05de\u05d9\u05dd \u05d4\u05d9\u05e9\u05e0\u05d9\u05dd \u05d1\u05d9\u05d5\u05ea\u05e8 \u05e8\u05d0\u05e9\u05d5\u05e0\u05d9\u05dd", none: "\u05d1\u05d9\u05e7\u05d5\u05e8\u05d5\u05ea \u05d1\u05dc\u05d9 \u05e9\u05e0\u05ea \u05d4\u05d5\u05e6\u05d0\u05d4 \u05de\u05d5\u05e4\u05d9\u05e2\u05d5\u05ea \u05d1\u05e1\u05d5\u05e3" },
         review: { f: 10, name: "\u05e9\u05e0\u05ea \u05d4\u05d1\u05d9\u05e7\u05d5\u05e8\u05ea", hi: "\u05d4\u05d1\u05d9\u05e7\u05d5\u05e8\u05d5\u05ea \u05d4\u05d7\u05d3\u05e9\u05d5\u05ea \u05e8\u05d0\u05e9\u05d5\u05e0\u05d5\u05ea", lo: "\u05d4\u05d1\u05d9\u05e7\u05d5\u05e8\u05d5\u05ea \u05d4\u05d9\u05e9\u05e0\u05d5\u05ea \u05e8\u05d0\u05e9\u05d5\u05e0\u05d5\u05ea", none: "" }
       };
-      var state = { key: "review", dir: "desc" };
+      // "random" is the default: every visit or refresh gets a new seed, and the seed decides the order.
+      // Going back to this page (from a review) keeps the seed, the chosen sort, the number of tiles and the place on the page.
+      var newSeed = function () { return Math.floor(Math.random() * 4294967296); };
+      var state = { key: "random", dir: "", seed: newSeed() }, back = null;
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (nav && nav.type === "back_forward") back = JSON.parse(sessionStorage.getItem("home-list"));
+      } catch (_) {}
+      if (back && (back.key === "random" || KEYS[back.key])) state = { key: back.key, dir: back.dir, seed: back.seed }; else back = null;
+      window.addEventListener("pagehide", function () {
+        if (!sorted.length) return;
+        try { sessionStorage.setItem("home-list", JSON.stringify({ key: state.key, dir: state.dir, seed: state.seed, shown: shown, top: list.getBoundingClientRect().top })); } catch (_) {}
+      });
+      var shuffle = function (a, seed) {
+        var rnd = function () {   // mulberry32
+          seed = (seed + 0x6D2B79F5) | 0;
+          var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+        for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; }
+        return a;
+      };
       var paint = function () {
         list.innerHTML = sorted.slice(0, shown).map(tileHtml).join("");
         more.hidden = shown >= sorted.length;
       };
       var apply = function () {
         var k = KEYS[state.key], sign = state.dir === "desc" ? -1 : 1;
-        sorted = records.filter(function (r) { return !r[13]; }).sort(function (a, b) {
+        sorted = records.filter(function (r) { return !r[13]; });
+        if (!k) shuffle(sorted, state.seed);
+        else sorted.sort(function (a, b) {
           var x = a[k.f], y = b[k.f], mx = !x, my = !y;           // empty values always go last
           if (mx !== my) return mx ? 1 : -1;
           if (x !== y) return x < y ? -sign : sign;
@@ -337,21 +362,31 @@
         btns.forEach(function (b) {
           var on = b.getAttribute("data-sort") === state.key;
           b.setAttribute("aria-pressed", on ? "true" : "false");
-          if (on) b.setAttribute("data-dir", state.dir); else b.removeAttribute("data-dir");
+          if (on && k) b.setAttribute("data-dir", state.dir); else b.removeAttribute("data-dir");
         });
-        note.textContent = (state.dir === "desc" ? k.hi : k.lo) + (k.none ? ". " + k.none : "") + ". " + sorted.length.toLocaleString("he-IL") + " \u05d1\u05d9\u05e7\u05d5\u05e8\u05d5\u05ea";
+        var total = sorted.length.toLocaleString("he-IL") + " \u05d1\u05d9\u05e7\u05d5\u05e8\u05d5\u05ea";
+        note.textContent = !k ? total + " בסדר אקראי" : (state.dir === "desc" ? k.hi : k.lo) + (k.none ? ". " + k.none : "") + ". " + total;
         paint();
       };
       btns.forEach(function (b) {
         b.addEventListener("click", function () {
           var key = b.getAttribute("data-sort");
-          state = { key: key, dir: state.key === key ? (state.dir === "desc" ? "asc" : "desc") : "desc" };
+          if (key === "random") state = { key: key, dir: "", seed: newSeed() };
+          else state = { key: key, seed: state.seed, dir: state.key === key ? (state.dir === "desc" ? "asc" : "desc") : "desc" };
           if (!records) return;
           apply();
         });
       });
       more.addEventListener("click", function () { shown += PAGE; paint(); });
-      load().then(function () { apply(); });
+      load().then(function () {
+        apply();
+        if (!back) return;
+        shown = Math.max(PAGE, back.shown || 0); paint();
+        var place = function () { window.scrollBy({ top: list.getBoundingClientRect().top - back.top, behavior: "instant" }); };
+        place();
+        var y = window.scrollY;
+        cardReady.then(function () { if (Math.abs(window.scrollY - y) < 2) place(); });   // the review of the day may have changed the height above
+      }).catch(function () { note.textContent = "הרשימה לא נטענה. כדאי לרענן את הדף."; });
     }
   }
 
