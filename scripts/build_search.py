@@ -1,4 +1,4 @@
-"""Full-text search index: reviews, magazine articles, specials and the עשרה שצריך guides (not reader comments).
+"""Full-text search index: reviews, magazine articles, specials and interviews and articles, the עשרה שצריך guides (not reader comments).
 
 Writes <out>/search/:
   manifest.json   {"first": [first word of every piece], "docs": [magazine / specials / guides records]}
@@ -8,8 +8,9 @@ piece or two that hold the words being searched. Document numbers: a review is i
 kinds are OFFSET[kind] + id. norm() here and norm() in app.js must stay identical.
 """
 import collections, html, json, math, os, re, unicodedata
+import build_mag
 
-OFFSET = {"m": 100000, "s": 200000, "g": 300000}   # magazine article, special, guide
+OFFSET = {"m": 100000, "s": 200000, "g": 300000, "a": 400000}   # magazine article, special, guide, single article
 PIECE_BYTES = 90_000
 FINALS = str.maketrans("ךםןףץ", "כמנפצ")
 QUOTES = re.compile("[\"'\u05F3\u05F4\u2018\u2019\u201C\u201D`]")
@@ -59,6 +60,9 @@ def collect(root_dir, site):
     for g in mag.get("guides", []):
         add("g", g, g["title"], "", g["author"], "", g["logo"],
             [g["intro"], g["more_title"], g["more"]] + [t for it in g["items"] for t in (it["heading"], it["note"])])
+    for a in build_mag.load_singles(root_dir):
+        add("a", a, a["title"], a["subtitle"] if a["subtitle"] != a["title"] else "", a["author"],
+            "ראיון" if a["kind"] == "interview" else "מאמר", a["thumb"], [a["body"]])
     return docs, records
 
 

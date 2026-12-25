@@ -69,9 +69,9 @@
     var out = document.getElementById("results"), status = document.getElementById("search-status"), input = form.q;
     var kindsBar = document.getElementById("search-kinds"), moreBtn = document.getElementById("search-more");
     var intro = status.textContent, STEP = 30, WORD = /[\u05D0-\u05EA]+|[a-z0-9]+/g;
-    var KINDS = [["r", "ביקורות"], ["m", "מגזין"], ["s", "ספיישלים"], ["g", "עשרה שצריך"]];
-    var FOLDER = { r: "reviews/", m: "mag/", s: "specials/", g: "guides/" };
-    var ONE = { m: "מגזין", s: "ספיישל", g: "עשרה שצריך" };
+    var KINDS = [["r", "ביקורות"], ["m", "מגזין"], ["a", "כתבות"], ["s", "ספיישלים"], ["g", "עשרה שצריך"]];
+    var FOLDER = { r: "reviews/", m: "mag/", s: "specials/", g: "guides/", a: "articles/" };
+    var ONE = { m: "מגזין", s: "ספיישל", g: "עשרה שצריך", a: "כתבה" };
     var hits = [], kind = "", limit = STEP, terms = [], turn = 0, timer = null;
     var pieces = {}, entries = null, base = null;
 
@@ -84,7 +84,7 @@
         entries = {};
         d[0].forEach(function (r) { entries[r[0]] = { n: r[0], k: "r", id: r[0], f: [norm(r[1]), norm(r[2]), norm(r[3]), norm(r[4])], r: r }; });
         d[1].docs.forEach(function (r) {
-          entries[r[0]] = { n: r[0], k: " msg".charAt(Math.floor(r[0] / 100000)), id: r[0] % 100000, f: [norm(r[1]), "", norm(r[2]), norm(r[3])], r: r };
+          entries[r[0]] = { n: r[0], k: " msga".charAt(Math.floor(r[0] / 100000)), id: r[0] % 100000, f: [norm(r[1]), "", norm(r[2]), norm(r[3])], r: r };
         });
         return d[1].first;
       });
@@ -185,7 +185,7 @@
     var otherRow = function (e) {
       var r = e.r, href = root + FOLDER[e.k] + e.id + ".html";
       return '<li class="row"><a class="row-cover" tabindex="-1" aria-hidden="true" href="' + href + '">' +
-        (r[5] ? '<img class="row-pic" src="' + root + "mag-files/" + esc(r[5]) + '" alt="" loading="lazy" onerror="this.remove()">' : "") + "</a>" +
+        (r[5] ? '<img class="row-pic" src="' + root + (e.k === "a" ? "art-files/" : "mag-files/") + esc(r[5]) + '" alt="" loading="lazy" onerror="this.remove()">' : "") + "</a>" +
         '<div class="row-main"><a class="row-title" href="' + href + '"><bdi>' + esc(r[1]) + "</bdi></a>" +
         '<div class="row-sub">' + (r[4] ? esc(r[4]) : ONE[e.k]) + (r[3] ? ", מאת <bdi>" + esc(r[3]) + "</bdi>" : "") + "</div></div></li>";
     };

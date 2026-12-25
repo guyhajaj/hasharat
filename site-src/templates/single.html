@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_macros.html" import thread with context %}
+{% set title = a.title ~ " | " ~ a.label ~ " | השרת העיוור" %}
+{% set desc = a.subtitle or a.title %}
+{% set current = "articles" %}
+{% block content %}
+<div class="wrap page-head">
+  <p class="crumbs"><a href="{{ root }}articles.html">כתבות</a> · <a href="{{ root }}articles.html#{{ a.kind }}s">{{ a.group }}</a></p>
+  <h1 class="h1" dir="auto">{{ a.title }}</h1>
+  {% if a.subtitle and a.subtitle != a.title %}<p class="lede" dir="auto">{{ a.subtitle }}</p>{% endif %}
+  <p class="rv-by">{% if a.author %}מאת {% if a.writer_id %}<a href="{{ root }}writers/{{ a.writer_id }}.html"><bdi>{{ a.author.name }}</bdi></a>{% else %}<bdi>{{ a.author.name }}</bdi>{% endif %}{% if a.date %}, {% endif %}{% endif %}{{ a.date | hdate }}</p>
+</div>
+<div class="wrap rv-body">
+  <article class="sheet">
+    <div class="sheet-in">
+      <div class="prose mag-body" dir="rtl">{{ body | safe }}</div>
+    </div>
+  </article>
+  <nav class="mag-nav" aria-label="{{ a.group }}">
+    {% if prev %}<a href="{{ root }}articles/{{ prev.id }}.html">→ <bdi>{{ prev.title }}</bdi></a>{% endif %}
+    <a href="{{ root }}articles.html#{{ a.kind }}s">כל ה{{ a.group }}</a>
+    {% if next %}<a href="{{ root }}articles/{{ next.id }}.html"><bdi>{{ next.title }}</bdi> ←</a>{% endif %}
+  </nav>
+  {% if tree %}
+  <section class="discuss" aria-labelledby="cm-h">
+    <h2 class="sec-h" id="cm-h">תגובות <span class="muted">{{ ncomments }}</span></h2>
+    {{ thread(tree) }}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% set title = "חיפוש | השרת העיוור" %}
-{% set desc = "חיפוש בביקורות, במגזין, בספיישלים ובמדריכי עשרה שצריך" %}
+{% set desc = "חיפוש בביקורות, במגזין, בכתבות, בספיישלים ובמדריכי עשרה שצריך" %}
 {% set current = "search" %}
 {% block content %}
 <div class="wrap page-head">
@@ -10,7 +10,7 @@
     <input id="q" name="q" type="search" placeholder="אמן, אלבום, כותב או מילים מהטקסט" autocomplete="off" autofocus>
   </form>
   <div class="sortbar kinds" id="search-kinds" role="group" aria-label="סינון התוצאות" hidden></div>
-  <p class="lede" id="search-status" aria-live="polite">מחפש בשמות האמנים, האלבומים והכותבים, ובטקסט המלא של הביקורות, המגזין, הספיישלים ומדריכי עשרה שצריך.</p>
+  <p class="lede" id="search-status" aria-live="polite">מחפש בשמות האמנים, האלבומים והכותבים, ובטקסט המלא של הביקורות, המגזין, הכתבות, הספיישלים ומדריכי עשרה שצריך.</p>
 </div>
 <div class="wrap">
   <ul class="rows found" id="results"></ul>

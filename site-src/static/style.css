@@ -317,3 +317,4 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .brand-en { white-space: nowrap; }
 @media (max-width: 370px) { .brand-he { font-size: 1.75rem; } .brand-logo { height: 38px; } .brand-en { font-size: .8rem; } }
 @media (max-width: 340px) { .brand { gap: .3rem; } .brand-he { font-size: 1.55rem; } .brand-logo { height: 34px; } .brand-en { font-size: .74rem; margin-inline-start: .2rem; } }
+.mag-list .mag-sub { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

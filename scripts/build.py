@@ -326,6 +326,17 @@ def main():
         reviews = json.load(f)
     overrides = load_overrides(os.path.join(ROOT, "data", "overrides.json"))
     skip = set(overrides.get("exclude", []))
+    shows_path = os.path.join(os.path.dirname(args.data), "live.json")  # concert reviews (scripts/extract_articles.py)
+    shows = []
+    if os.path.exists(shows_path):
+        with open(shows_path, encoding="utf-8") as f:
+            shows = json.load(f)
+        for r in shows:
+            r["artists"] = r["artists"] or [{"id": 0, "name": ""}]
+        known = {r["id"] for r in reviews}
+        shows = [r for r in shows if r["id"] not in known]
+    reviews = reviews + shows
+    live = set(overrides.get("live", [])) | {r["id"] for r in shows}
     reviews = [r for r in reviews if r["body"] and r["artists"] and r["id"] not in skip]
     if args.sample:
         reviews = choose_sample(reviews, args.sample)
@@ -347,7 +358,7 @@ def main():
             for i, b in json.load(f).items():
                 p = profiles.setdefault(int(i), {"id": int(i), "name": b["name"], "bio": None, "home": None, "photo": None})
                 p["bio"] = p["bio"] or b["bio"]
-    site = Site(reviews, comments=not args.no_comments, covers=covers, live=set(overrides.get("live", [])),
+    site = Site(reviews, comments=not args.no_comments, covers=covers, live=live,
                 fixed={int(k): v for k, v in overrides.get("fix", {}).items()})
     for w in site.writers.values():
         found = [profiles[i] for i in sorted(w["ids"]) if i in profiles]
@@ -446,7 +457,7 @@ def version(data):
     """Short stamp of everything the scripts, styles and search files depend on. Added to their addresses (?v=...),
     because the server lets browsers keep those files for a day or two."""
     h = hashlib.sha1()
-    paths = [data] + [os.path.join(ROOT, "data", n) for n in ("magazine.json", "overrides.json")] + \
+    paths = [data] + [os.path.join(ROOT, "data", n) for n in ("magazine.json", "overrides.json", "articles.json", "live.json")] + \
             [os.path.join(ROOT, "archive", "covers-hires.json")] + \
             [os.path.join(HERE, n) for n in ("build.py", "build_mag.py", "build_search.py")] + \
             [os.path.join(SRC, "static", n) for n in ("app.js", "style.css", "janitor.png")]
@@ -482,7 +493,7 @@ def add_share_tags(out, extra):
             if len(text) > 200:
                 text = text[:200].rsplit(" ", 1)[0] + "\u2026"
             tags = [("og:site_name", "השרת העיוור"), ("og:locale", "he_IL"),
-                    ("og:type", "article" if rel.split("/")[0] in ("reviews", "mag") else "website"),
+                    ("og:type", "article" if rel.split("/")[0] in ("reviews", "mag", "articles") else "website"),
                     ("og:title", html.unescape(title[1])), ("og:description", text),
                     ("og:url", SITE_URL + ("" if rel == "index.html" else rel)),
                     ("og:image", SITE_URL + (picture or "assets/share.png"))]

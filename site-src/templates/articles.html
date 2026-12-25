@@ -1,12 +1,13 @@
 {% extends "base.html" %}
 {% set title = "כתבות | השרת העיוור" %}
-{% set desc = "המגזין והספיישלים של השרת העיוור" %}
+{% set desc = "המגזין, הראיונות, המאמרים והספיישלים של השרת העיוור" %}
 {% set current = "articles" %}
 {% block content %}
 <div class="wrap page-head">
   <h1 class="h1">כתבות</h1>
   <nav class="section-jump" aria-label="מדורים">
     <a href="#magazine">המגזין</a>
+    {% for g in groups %}<a href="#{{ g.anchor }}">{{ g.title }}</a>{% endfor %}
     <a href="#specials">ספיישלים</a>
     <a href="#guides">עשרה שצריך</a>
   </nav>
@@ -33,6 +34,21 @@
     </details>
     {% endfor %}
   </section>
+  {% for g in groups %}
+  <section id="{{ g.anchor }}" aria-labelledby="{{ g.anchor }}-h">
+    <h2 class="sec-h" id="{{ g.anchor }}-h">{{ g.title }}</h2>
+    <ul class="mag-list">
+      {% for e in g.entries %}
+      <li><a href="{{ root }}{{ e.href }}">
+        {% if e.pic %}<img src="{{ root }}{{ e.pic }}" alt="" loading="lazy">{% endif %}
+        <span><span class="mag-title" dir="auto">{{ e.a.title }}</span>
+        {% if e.a.subtitle and e.a.subtitle != e.a.title %}<span class="mag-sub" dir="auto">{{ e.a.subtitle }}</span>{% endif %}
+        {% if e.a.author %}<span class="mag-by">מאת <bdi>{{ e.a.author.name }}</bdi></span>{% endif %}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
   <section id="specials" aria-labelledby="sp-h">
     <h2 class="sec-h" id="sp-h">ספיישלים</h2>
     <ul class="special-list">
