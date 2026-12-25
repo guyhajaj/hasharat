@@ -48,7 +48,7 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 3. Later downloads: single articles, forum (magazine, specials and guides are done and live).
 4. Optional: social-sharing tags. Redirects from old URLs: decided against.
 5. Full-text search: DONE (see the end of this file).
-6. NEXT: writer bios. For the 64 writers with 5+ reviews and no bio, look for older Wayback captures (download on the owner's Mac); every other writer without a bio gets a factual line: review count, years, main genres.
+6. Writer bios: DONE (see the end of this file).
 
 ## Data notes
 11 artist names merged; 14 reviews without an artist; review 2077 excluded (no body); 948 reviews without a critic rating; 40 without a genre.
@@ -79,3 +79,9 @@ Single articles still wait.
 - All words must match (in names or text). Name matches come first, then text by relevance. Hebrew prefixes (ו ה ב ל מ ש כ) are handled at build time; words of 3+ letters also match as beginnings of longer words. `norm()` in `build_search.py` and in `app.js` must stay identical.
 - The passage under each result is cut from the result's own HTML page, fetched when the row scrolls into view (so there are no extra text files). If the index fails to load, search falls back to names only.
 - `app.js`, `style.css` and the JSON files are requested with `?v=<stamp>` (computed in build.py) because the server lets browsers cache them for days. JSON is gzipped through `deploy/htaccess`.
+
+## Writer bios (2026-12-24)
+- `tools/fetch_bios.py` checked older Wayback captures (4 or more per writer, 2004 on) for all 64 writers with 5+ reviews and no bio. Only two ever had one: טל רודס (632, published) and diamond dog (564: there until 2010-04, blank by 2011-10; the owner decided to publish it). The other 62 had an empty bio in every capture checked. Do not search again.
+- `data/bios.json` (made by `scripts/extract_bios.py`, then edited by hand) fills in only writers with no bio in `data/writers.json`.
+- Writers without a bio show just the number of reviews and the year(s), as the owner chose; every writer page already had that line.
+- The Claude desktop shell on the owner's Mac CAN reach web.archive.org (slowly; at most 2 downloads at a time, in runs under 3 minutes), so such downloads no longer need the owner to use Terminal.

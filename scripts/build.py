@@ -341,6 +341,12 @@ def main():
     if os.path.exists(wpath):
         with open(wpath, encoding="utf-8") as f:
             profiles = {w["id"]: w for w in json.load(f)}
+    bpath = os.path.join(ROOT, "data", "bios.json")  # bios from older captures, for writers whose newest page has none
+    if os.path.exists(bpath):
+        with open(bpath, encoding="utf-8") as f:
+            for i, b in json.load(f).items():
+                p = profiles.setdefault(int(i), {"id": int(i), "name": b["name"], "bio": None, "home": None, "photo": None})
+                p["bio"] = p["bio"] or b["bio"]
     site = Site(reviews, comments=not args.no_comments, covers=covers, live=set(overrides.get("live", [])),
                 fixed={int(k): v for k, v in overrides.get("fix", {}).items()})
     for w in site.writers.values():
