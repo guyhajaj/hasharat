@@ -371,4 +371,12 @@
       if (empty) empty.hidden = shown > 0;
     });
   }
+
+  // כתבות: issues start closed; a link to one issue (articles.html#issue-12) opens that one
+  function openIssue() {
+    var d = /^#issue-\d+$/.test(location.hash) && document.querySelector("details" + location.hash);
+    if (d) { d.open = true; d.scrollIntoView(); }
+  }
+  openIssue();
+  window.addEventListener("hashchange", openIssue);
 })();
