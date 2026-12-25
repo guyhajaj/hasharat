@@ -12,11 +12,11 @@
     <a href="#guides">עשרה שצריך</a>
   </nav>
 </div>
-<div class="wrap">
+<div class="wrap mag-sections">
   <section id="magazine" aria-labelledby="mag-h">
     <h2 class="sec-h" id="mag-h">המגזין</h2>
     {% for i in issues %}
-    <details class="issue" id="issue-{{ i.n }}"{% if loop.first %} open{% endif %}>
+    <details class="issue" id="issue-{{ i.n }}">
       <summary><span class="issue-n">גיליון {{ i.n }}</span><span class="muted">{{ i.when }}</span></summary>
       <div class="issue-in">
         {% if i.cover_file %}<img class="issue-cover" src="{{ root }}mag-files/{{ i.cover_file }}" alt="" loading="lazy">{% endif %}
