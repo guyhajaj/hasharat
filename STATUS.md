@@ -18,7 +18,7 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 - Home: sort by rating / release year / review year with up/down arrows; "Review of the Day" changes at Israel midnight (`daily.json`).
 - Linked genre, type, label, release year and review year on each review; label, type and release-year listing pages. Source data has only one genre per review and no free-form tags.
 - Comments shown with commenter nicknames; a nickname matching a writer links to the writer page. Writer profiles shown on writer pages.
-- Site name "השרת העיוור" with "גרסת הארכיון" (no English); record favicon (`site-src/static/favicon.*`); top menu: אמנים, כותבים, אודות, חיפוש (genres, labels, years pages still exist, linked from reviews); About page text written by the owner; writers page A–Z like the artists page; `robots.txt` (indexing allowed) and `sitemap.xml` written by the build.
+- Site name "השרת העיוור" with "הארכיון, רימאסטרד" (no English); record favicon (`site-src/static/favicon.*`); top menu: אמנים, כותבים, אודות, חיפוש (genres, labels, years pages still exist, linked from reviews); About page text written by the owner; writers page A–Z like the artists page; `robots.txt` (indexing allowed) and `sitemap.xml` written by the build.
 - `data/overrides.json` holds hand corrections applied by `scripts/build.py` (reviews.json untouched): `exclude` (review 0, a broken duplicate of 6667) and `live` (19 live-show reviews: no artist/album/cover, heading is the show title, listed on `shows.html` linked from the home page, kept out of the album wall, artist indexes, genre/year/label lists and review of the day; still on writer pages and in search). To add a live review, add its id to `live`.
 - Covers chosen by hand are recorded in `archive/covers-hires.json` with `"how": "manual"` (e.g. 13526, Secret Love).
 - Stale pages `reviews/0.html` and `artists/0.html`: deleted from the server by the owner (2026-12-24).
@@ -43,12 +43,9 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 - Side-track, abandoned: `tools/fetch_covers.py` and `tools/covers*.csv/json` fetch the old site's 200 px images from archive.org. They are NOT part of the cover upgrade; ignore them and do not use `archive/images/`.
 
 ## Pending
-1. Covers: DONE and live (checked 2026-12-23: all 2,226 published reviews with a cover have all three sizes on the server, including the 354 manual ones). Optional: 37 album reviews still have no cover. Still to upload: the hand-picked Secret Love cover (13526); the server has the old files.
-2. Writer pages and photos: DONE (see the end of this file).
-3. Later downloads: single articles, forum (magazine, specials and guides are done and live).
-4. Optional: social-sharing tags. Redirects from old URLs: decided against.
-5. Full-text search: DONE (see the end of this file).
-6. Writer bios: DONE (see the end of this file).
+Nothing is queued.
+- Optional, on the owner's side: upload the hand-picked Secret Love cover (13526) by SFTP; 37 album reviews still have no cover; delete stale `reviews/0.html` and `artists/0.html` on the server.
+- Out of scope (owner, 2026-12-24): the forum, Hebrew/English artist-name matching, redirects from old URLs.
 
 ## Data notes
 11 artist names merged; 14 reviews without an artist; review 2077 excluded (no body); 948 reviews without a critic rating; 40 without a genre.
@@ -88,3 +85,10 @@ Single articles still wait.
 
 ## Header logo (2026-12-24)
 - `site-src/static/janitor.png`: the janitor figure cut from the old site's `logo.gif` (2005 capture), as a white silhouette. It stands between the two words of the site name (the owner's choice out of 4 options). The owner wants the header to keep its height (89px on desktop, 156px on phones).
+
+## Interviews, articles, concert reviews, sharing tags (LIVE, 2026-12-24)
+- 20 ראיונות and 28 מאמרים under כתבות (6 of the latter are magazine issue 20 pages: `ALSO_IN_MAGAZINE` in `scripts/build_mag.py`). The launch notice (id 3) is left out on purpose.
+- Not in the archive, do not recreate: interviews with רוקפור, גבע and Extra Life, "אפריל לאין קץ", the mixtape call, "פצצות למוח".
+- 95 more concert reviews on the הופעות page (114 in all), from `data/live.json`.
+- `tools/fetch_articles.py`, then `tools/fetch_article_images.py` (both run from `art-download/`, not in git) -> `python3 scripts/extract_articles.py art-download` -> `data/articles.json`, `data/live.json`, `data/art-files/` (uploaded by size only, like `mag-files/`).
+- Social-sharing tags are added to every page by `add_share_tags` in `scripts/build.py`; default picture `site-src/static/share.png`, reviews use their cover.
