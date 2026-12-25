@@ -4,7 +4,7 @@
     python3 scripts/build.py                      # full site into site/
     python3 scripts/build.py --sample 80 --out preview --fragment-home
 """
-import argparse, collections, datetime, hashlib, json, os, random, re, shutil, unicodedata
+import argparse, collections, datetime, hashlib, html, json, os, random, re, shutil, unicodedata
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 import build_mag, build_search
 
@@ -436,6 +436,8 @@ def main():
                 r["year"] if r.get("year") and r["year"] >= 1920 else 0, 1 if r.get("has_cover") else 0, r["date"] or "", r["art"], r["glabel"], 1 if r["live"] else 0] for r in allr]
     with open(os.path.join(out, "search.json"), "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, separators=(",", ":"))
+    add_share_tags(out, {f"reviews/{r['id']}.html": (r["teaser"], f"covers/{r['id']}-1000.jpg" if r["has_cover"] else None)
+                         for r in site.reviews.values()})
     write_seo(out, n_pages)
     print(f"{len(site.reviews)} reviews, {len(site.artists)} artists, {len(site.writers)} writers, {n_pages} pages -> {out}/")
 
@@ -456,6 +458,38 @@ def version(data):
 
 
 SITE_URL = "https://hasharat.haoneg.com/"
+
+
+def add_share_tags(out, extra):
+    """Preview tags for links shared on WhatsApp, Facebook etc., added to every built page from its own
+    title and description. extra: {page: (better description or None, picture or None)}; pages without
+    a picture of their own get assets/share.png."""
+    for dirpath, _, files in os.walk(out):
+        for fn in files:
+            if not fn.endswith(".html"):
+                continue
+            path = os.path.join(dirpath, fn)
+            rel = os.path.relpath(path, out).replace(os.sep, "/")
+            with open(path, encoding="utf-8") as f:
+                page = f.read()
+            title = re.search(r"<title>(.*?)</title>", page, re.S)
+            desc = re.search(r'<meta name="description" content="(.*?)">', page, re.S)
+            if not title or not desc:
+                continue
+            better, picture = extra.get(rel, (None, None))
+            text = html.unescape(re.sub(r"<[^>]+>", " ", better or "")) or html.unescape(desc[1])
+            text = " ".join(text.split())
+            if len(text) > 200:
+                text = text[:200].rsplit(" ", 1)[0] + "\u2026"
+            tags = [("og:site_name", "השרת העיוור"), ("og:locale", "he_IL"),
+                    ("og:type", "article" if rel.split("/")[0] in ("reviews", "mag") else "website"),
+                    ("og:title", html.unescape(title[1])), ("og:description", text),
+                    ("og:url", SITE_URL + ("" if rel == "index.html" else rel)),
+                    ("og:image", SITE_URL + (picture or "assets/share.png"))]
+            block = "".join(f'<meta property="{k}" content="{html.escape(v)}">\n' for k, v in tags)
+            block += f'<meta name="twitter:card" content="{"summary" if picture else "summary_large_image"}">\n'
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(page[:desc.end()] + "\n" + block + page[desc.end():].lstrip("\n"))
 
 
 def write_seo(out, _n):
