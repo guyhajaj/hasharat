@@ -1,5 +1,6 @@
 """The כתבות section: magazine issues and specials, from data/magazine.json (scripts/extract_mag.py)."""
 import json, os, re, shutil
+import build_clean
 
 LINK = re.compile(r'<a href="([^"]*)">(.*?)</a>', re.S)
 IMG = re.compile(r'<img src="file:([^"]+)"')
@@ -15,7 +16,7 @@ def build(root_dir, out, site, render):
     if not os.path.exists(path):
         return
     with open(path, encoding="utf-8") as f:
-        data = json.load(f)
+        data = build_clean.load(f)
     issues, specials = data["issues"], data["specials"]
     writers = {i: w["id"] for w in site.writers.values() for i in w["ids"] if i and w["id"]}
     artists = {r["artists"][0]["id"]: r["artist"]["id"] for r in site.reviews.values() if not r["live"] and r["artists"][0]["id"]}
@@ -136,7 +137,7 @@ def load_singles(root_dir):
     if not os.path.exists(path):
         return []
     with open(path, encoding="utf-8") as f:
-        return json.load(f)
+        return build_clean.load(f)
 
 
 def year_of(s):

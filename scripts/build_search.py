@@ -8,7 +8,7 @@ piece or two that hold the words being searched. Document numbers: a review is i
 kinds are OFFSET[kind] + id. norm() here and norm() in app.js must stay identical.
 """
 import collections, html, json, math, os, re, unicodedata
-import build_mag
+import build_clean, build_mag
 
 OFFSET = {"m": 100000, "s": 200000, "g": 300000, "a": 400000}   # magazine article, special, guide, single article
 PIECE_BYTES = 90_000
@@ -44,7 +44,7 @@ def collect(root_dir, site):
     if not os.path.exists(path):
         return docs, records
     with open(path, encoding="utf-8") as f:
-        mag = json.load(f)
+        mag = build_clean.load(f)
 
     def add(kind, item, title, sub, author, where, image, texts):
         n = OFFSET[kind] + item["id"]
