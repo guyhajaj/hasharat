@@ -4,6 +4,14 @@ AddCharset UTF-8 .html .json .js .css
 AddType font/woff2 .woff2
 DirectoryIndex index.html
 
+# Addresses have no .html (reviews/1 is the file reviews/1.html). artists, search etc. are also folders: the page wins.
+DirectorySlash Off
+Options -Indexes
+RewriteEngine On
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.*[^/])$ /$1.html [L]
+ErrorDocument 404 /404.html
+
 # Cache. Styles and scripts carry ?v=... in their address, which changes when they change, and the fonts never do:
 # browsers may keep them for a year. Covers rarely change.
 <IfModule mod_expires.c>

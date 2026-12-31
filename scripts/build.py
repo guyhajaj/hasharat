@@ -4,7 +4,7 @@
     python3 scripts/build.py                      # full site into site/
     python3 scripts/build.py --sample 80 --out preview --fragment-home
 """
-import argparse, collections, datetime, hashlib, html, json, os, random, re, shutil, unicodedata
+import argparse, collections, datetime, hashlib, html, json, os, posixpath, random, re, shutil, unicodedata
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 import build_clean, build_mag, build_search
 
@@ -448,6 +448,7 @@ def main():
                 r["year"] if r.get("year") and r["year"] >= 1920 else 0, 1 if r.get("has_cover") else 0, r["date"] or "", r["art"], r["glabel"], 1 if r["live"] else 0] for r in allr]
     with open(os.path.join(out, "search.json"), "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, separators=(",", ":"))
+    clean_links(out)
     add_share_tags(out, {f"reviews/{r['id']}.html": (r["teaser"], f"covers/{r['id']}-1000.jpg" if r["has_cover"] else None, review_data(r))
                          for r in site.reviews.values()})
     write_seo(out, n_pages)
@@ -472,6 +473,37 @@ def version(data):
 SITE_URL = "https://hasharat.haoneg.com/"
 
 
+def address(rel):
+    """A built page's public address: without .html, and nothing at all for index.html."""
+    return "" if rel == "index.html" else rel.removesuffix(".html")
+
+
+def clean_links(out):
+    """Cloudflare Pages serves reviews/1.html at reviews/1 and redirects the longer address, so links between the
+    site's own pages drop .html. The templates keep writing file names; only links to a page that exists are changed."""
+    pages, dead = set(), set()
+    for dirpath, _, files in os.walk(out):
+        pages.update(os.path.relpath(os.path.join(dirpath, fn), out).replace(os.sep, "/") for fn in files if fn.endswith(".html"))
+    for rel in pages:
+        path = os.path.join(out, rel)
+        with open(path, encoding="utf-8") as f:
+            page = f.read()
+
+        def clean(m):
+            link, rest = m[1], m[2]
+            target = posixpath.normpath(posixpath.join("/", posixpath.dirname(rel), link)).lstrip("/")
+            if target not in pages:
+                dead.add(link)
+                return m[0]
+            link = link[:-len("index.html")] or "./" if target == "index.html" else link[:-len(".html")]
+            return f'href="{link}{rest}"'
+        page = re.sub(r'href="(?![a-z][a-z0-9+.-]*:|//)([^"#?]*\.html)([^"]*)"', clean, page)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(page)
+    if dead:
+        print(f"links to pages that do not exist: {sorted(dead)[:10]}")
+
+
 def shorten(text, n):
     text = " ".join(text.split())
     return text if len(text) <= n else text[:n].rsplit(" ", 1)[0].rstrip(" ,;:-\u2013") + "\u2026"
@@ -479,7 +511,7 @@ def shorten(text, n):
 
 def review_data(r):
     """schema.org description of a review: what was reviewed, who wrote it, when, and the score if there is one."""
-    d = {"author": {"@type": "Person", "name": r["writer_ent"]["name"], "url": f"{SITE_URL}writers/{r['writer_ent']['id']}.html"},
+    d = {"author": {"@type": "Person", "name": r["writer_ent"]["name"], "url": f"{SITE_URL}writers/{r['writer_ent']['id']}"},
          "inLanguage": "he"}
     if r["date"]:
         d["datePublished"] = r["date"]
@@ -516,7 +548,7 @@ def add_share_tags(out, extra):
                 continue
             better, picture, data = extra.get(rel, (None, None, None))
             text = shorten(html.unescape(re.sub(r"<[^>]+>", " ", better or "")) or html.unescape(desc[1]), 200)
-            url = SITE_URL + ("" if rel == "index.html" else rel)
+            url = SITE_URL + address(rel)
             by = (data or {}).get("author", {}).get("name")
             search_text = shorten((f"מאת {by}: " if better and by else "") + text, 200)
             meta = f'<meta name="description" content="{html.escape(search_text)}">\n<link rel="canonical" href="{url}">'
@@ -547,7 +579,7 @@ def write_seo(out, _n):
         for fn in sorted(files):
             if fn.endswith(".html") and fn != "404.html":
                 rel = os.path.relpath(os.path.join(dirpath, fn), out).replace(os.sep, "/")
-                urls.append(SITE_URL + ("" if rel == "index.html" else rel))
+                urls.append(SITE_URL + address(rel))
     urls.sort(key=lambda u: (u.count("/"), u))
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')

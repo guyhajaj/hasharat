@@ -31,7 +31,7 @@
       (r[9] ? '<img src="' + root + "covers/" + r[0] + (big ? "-1000" : "-400") + '.jpg" alt="" loading="lazy" onerror="this.remove()">' : '<span class="nocover">\u05d0\u05d9\u05df \u05ea\u05de\u05d5\u05e0\u05ea \u05e2\u05d8\u05d9\u05e4\u05d4</span>') + "</span>";
   }
   function tileHtml(r) {
-    var href = root + "reviews/" + r[0] + ".html";
+    var href = root + "reviews/" + r[0];
     return '<a class="tile" href="' + href + '"><span class="tile-art">' + sleeve(r, false) +
       (r[7] ? '<span class="badge" title="\u05d3\u05d9\u05e8\u05d5\u05d2 \u05d4\u05de\u05d1\u05e7\u05e8">' + r[7] + "</span>" : "") + "</span>" +
       '<span class="tile-meta"><span class="tile-g"><i class="gdot g-' + r[5] + '"></i>' + esc(r[12] || "") + "</span>" +
@@ -39,7 +39,7 @@
       '<span class="tile-by">\u05de\u05d0\u05ea <bdi>' + esc(r[4]) + "</bdi>" + (r[10] ? ", " + hdate(r[10]) : "") + "</span></span></a>";
   }
   function rowHtml(r, release) {
-    var href = root + "reviews/" + r[0] + ".html";
+    var href = root + "reviews/" + r[0];
     return '<li class="row"><a class="row-cover" tabindex="-1" href="' + href + '">' + sleeve(r, true) + "</a>" +
       '<div class="row-main"><a class="row-title" href="' + href + '">' + work(r) + "</a>" +
       '<div class="row-sub">\u05de\u05d0\u05ea <bdi>' + esc(r[4]) + "</bdi>" + (r[10] ? ", " + hdate(r[10]) : r[6] ? ", " + r[6] : "") + "</div>" +
@@ -50,7 +50,7 @@
   // random review
   document.querySelectorAll("[data-random]").forEach(function (b) {
     b.addEventListener("click", function () {
-      load().then(function (d) { location.href = root + "reviews/" + d[Math.floor(Math.random() * d.length)][0] + ".html"; });
+      load().then(function (d) { location.href = root + "reviews/" + d[Math.floor(Math.random() * d.length)][0]; });
     });
   });
 
@@ -60,7 +60,7 @@
     e.preventDefault();
     var q = home.q.value.trim();
     try { sessionStorage.setItem("q", q); } catch (_) {}
-    location.href = root + "search.html?q=" + encodeURIComponent(q);
+    location.href = root + "search?q=" + encodeURIComponent(q);
   });
 
   // search page: names (search.json) and full text (search/*.json, only the pieces that hold the searched words)
@@ -183,7 +183,7 @@
     }, { rootMargin: "200px" }) : null;
 
     var otherRow = function (e) {
-      var r = e.r, href = root + FOLDER[e.k] + e.id + ".html";
+      var r = e.r, href = root + FOLDER[e.k] + e.id;
       return '<li class="row"><a class="row-cover" tabindex="-1" aria-hidden="true" href="' + href + '">' +
         (r[5] ? '<img class="row-pic" src="' + root + (e.k === "a" ? "art-files/" : "mag-files/") + esc(r[5]) + '" alt="" loading="lazy" onerror="this.remove()">' : "") + "</a>" +
         '<div class="row-main"><a class="row-title" href="' + href + '"><bdi>' + esc(r[1]) + "</bdi></a>" +
@@ -292,7 +292,7 @@
         return load().then(function (d) {
           var r = d.filter(function (x) { return x[0] === id; })[0];
           if (!r) return;
-          var href = root + "reviews/" + id + ".html";
+          var href = root + "reviews/" + id;
           return fetch(href).then(function (x) { return x.text(); }).then(function (html) {
             var doc = new DOMParser().parseFromString(html, "text/html");
             var ed = doc.querySelector(".editorial"), sf = doc.querySelector(".standfirst");
