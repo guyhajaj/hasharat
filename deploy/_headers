@@ -1,0 +1,32 @@
+# Cloudflare Pages: caching. Everything not listed here is checked for changes on every visit.
+# Keep the paths from overlapping: a header set twice for one file is joined, not replaced.
+
+# Their address changes (?v=...) when they change; the fonts never do
+/assets/style.css
+  Cache-Control: public, max-age=31536000, immutable
+/assets/app.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/janitor.png
+  Cache-Control: public, max-age=31536000, immutable
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 30 days
+/search.json
+  Cache-Control: public, max-age=2592000
+/search/*
+  Cache-Control: public, max-age=2592000
+/covers/*
+  Cache-Control: public, max-age=2592000
+/photos/*
+  Cache-Control: public, max-age=2592000
+/mag-files/*
+  Cache-Control: public, max-age=2592000
+/art-files/*
+  Cache-Control: public, max-age=2592000
+
+# Keep the pages.dev copies out of search engines
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

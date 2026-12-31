@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% set title = "העמוד לא נמצא | השרת העיוור" %}
+{% set desc = "העמוד לא נמצא" %}
+{% block content %}
+<div class="wrap page-head">
+  <h1 class="h1">העמוד לא נמצא</h1>
+  <p class="lede">אולי הקישור שבור, ואולי העמוד לא שרד בארכיון. אפשר לחפש אותו כאן:</p>
+  <form class="bigsearch" role="search" data-search-form>
+    <label class="sr" for="q">חיפוש בכל האתר</label>
+    <input id="q" name="q" type="search" placeholder="אמן, אלבום, כותב או מילים מהטקסט" autocomplete="off">
+  </form>
+  <p class="lede"><a href="{{ root }}index.html">לדף הבית</a></p>
+</div>
+{% endblock %}

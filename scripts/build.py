@@ -441,6 +441,7 @@ def main():
     build_search.build(ROOT, out, site)
     render("search.html", "search.html", "")
     render("about.html", "about.html", "")
+    render("404.html", "404.html", "/")  # shown at any address, so its links start at the top of the site
 
     records = [[r["id"], r["artist"]["name"], r["album"] or "", r["editorial"] or "", r["writer_ent"]["name"], r["gslug"],
                 int((r["date"] or "0")[:4]), r.get("rating"),
@@ -503,7 +504,7 @@ def add_share_tags(out, extra):
     a picture of their own get assets/share.png."""
     for dirpath, _, files in os.walk(out):
         for fn in files:
-            if not fn.endswith(".html"):
+            if not fn.endswith(".html") or fn == "404.html":
                 continue
             path = os.path.join(dirpath, fn)
             rel = os.path.relpath(path, out).replace(os.sep, "/")
@@ -544,7 +545,7 @@ def write_seo(out, _n):
     urls = []
     for dirpath, _, files in os.walk(out):
         for fn in sorted(files):
-            if fn.endswith(".html"):
+            if fn.endswith(".html") and fn != "404.html":
                 rel = os.path.relpath(os.path.join(dirpath, fn), out).replace(os.sep, "/")
                 urls.append(SITE_URL + ("" if rel == "index.html" else rel))
     urls.sort(key=lambda u: (u.count("/"), u))
