@@ -6,7 +6,7 @@
 """
 import argparse, collections, datetime, hashlib, html, json, os, posixpath, random, re, shutil, unicodedata
 from jinja2 import Environment, FileSystemLoader, select_autoescape
-import build_clean, build_mag, build_search
+import build_clean, build_links, build_mag, build_search
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -448,6 +448,7 @@ def main():
                 r["year"] if r.get("year") and r["year"] >= 1920 else 0, 1 if r.get("has_cover") else 0, r["date"] or "", r["art"], r["glabel"], 1 if r["live"] else 0] for r in allr]
     with open(os.path.join(out, "search.json"), "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, separators=(",", ":"))
+    build_links.fix(ROOT, out, site, SITE_URL)
     clean_links(out)
     add_share_tags(out, {f"reviews/{r['id']}.html": (r["teaser"], f"covers/{r['id']}-1000.jpg" if r["has_cover"] else None, review_data(r))
                          for r in site.reviews.values()})

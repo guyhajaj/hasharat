@@ -112,6 +112,11 @@ Single articles still wait.
 - To bring a caption back as a headline, add `"headline": "text"` to its entry; to undo everything, delete the file.
 - Real headlines were left as they are, at the owner's request. Concert reviews keep their pictures and captions.
 
+## Links to the old site inside reviews and comments (2026-12-31)
+- `scripts/build_links.py` (called by build.py) points links to hasharat.co.il (about 1,170) to the same page here, using the old site's page numbers, on the built pages; `data/` is untouched. Addresses without a number are in `BY_HAND`. Artists who only have a concert review here go to that review.
+- 5 links have no page (Willie Nelson's artist page, review 23423, a forum post, a forum image, bonemachine): the words stay, the link is removed. The build prints them.
+- 20 old addresses typed as text in comments are links to the new address; 3 forum ones stay as text.
+
 ## Search engines, speed, easter egg (2026-12-31)
 - `add_share_tags()` in `scripts/build.py` writes each page's description (reviews: writer and opening of the text), canonical address and schema.org data (album reviews: Review of a MusicAlbum with writer and score). Titles say ביקורת אלבום / ביקורת הופעה.
 - Rubik is served from `site-src/static/fonts` (variable font, OFL), not from Google. `deploy/_headers` lets browsers keep styles, scripts and fonts for a year (their address changes through `?v=`; `version()` must cover every file they depend on). Pages are checked for changes on every visit.
