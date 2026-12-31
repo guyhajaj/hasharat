@@ -99,3 +99,9 @@ Single articles still wait.
 ## Slashes before quote marks (2026-12-25)
 - The old site left `\` (up to 15 in a row) before quote marks. `scripts/build_clean.py` removes them whenever a build script reads the data; the files in `data/` keep the text as extracted. Read any new text data through `build_clean.load()`.
 - Slashes people typed on purpose (4\4, פופ\מיינסטרים) stay. Names cut off after the slashes lose them; a name that was only slashes shows as אנונימי.
+
+## Photo captions in reviews (2026-12-31)
+- 1,771 pictures inside 1,132 album reviews were dropped at extraction (reviews were text only), which left their captions stuck to the paragraph above. The owner decided not to recover the pictures (comparable ones are about 450px wide; he wanted 700+).
+- `data/captions.json` lists the 1,210 captions of 807 reviews by place. 81 of them (59 reviews, all over 800 words) have a `headline` and show as headlines, because they make sense without the picture; the rest are hidden. Applied by `load_reviews()` in `scripts/build_clean.py`. `data/reviews.json` is untouched.
+- To bring a caption back as a headline, add `"headline": "text"` to its entry; to undo everything, delete the file.
+- Real headlines were left as they are, at the owner's request. Concert reviews keep their pictures and captions.
