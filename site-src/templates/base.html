@@ -2,13 +2,14 @@
 <title>{{ title }}</title>
 <meta name="description" content="{{ desc }}">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
+<link rel="preload" href="{{ root }}assets/fonts/rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ root }}assets/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ root }}assets/style.css?v={{ ver }}">
 <link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{{ root }}favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="{{ root }}assets/apple-touch-icon.png">
+{# browsers that know this fetch a page when a link to it is hovered or pressed, so it opens at once #}
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 {% endmacro %}
 
 {% macro chrome_top(current='') %}
@@ -49,6 +50,8 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+{% include "janitor.txt" %}
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {{ page_head(title, desc) }}
 </head>

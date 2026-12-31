@@ -1,17 +1,23 @@
 # Hebrew pages are UTF-8
 AddDefaultCharset UTF-8
 AddCharset UTF-8 .html .json .js .css
+AddType font/woff2 .woff2
 DirectoryIndex index.html
 
-# Cache: covers rarely change
+# Cache. Styles and scripts carry ?v=... in their address, which changes when they change, and the fonts never do:
+# browsers may keep them for a year. Covers rarely change.
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/jpeg "access plus 30 days"
-  ExpiresByType text/css "access plus 1 day"
-  ExpiresByType application/javascript "access plus 1 day"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/gif "access plus 30 days"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
 
-# Compress the JSON files (search) too
+# Send text files compressed (3 to 5 times smaller)
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE application/json
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml text/xml application/xml
 </IfModule>

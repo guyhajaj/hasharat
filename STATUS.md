@@ -105,3 +105,10 @@ Single articles still wait.
 - `data/captions.json` lists the 1,210 captions of 807 reviews by place. 81 of them (59 reviews, all over 800 words) have a `headline` and show as headlines, because they make sense without the picture; the rest are hidden. Applied by `load_reviews()` in `scripts/build_clean.py`. `data/reviews.json` is untouched.
 - To bring a caption back as a headline, add `"headline": "text"` to its entry; to undo everything, delete the file.
 - Real headlines were left as they are, at the owner's request. Concert reviews keep their pictures and captions.
+
+## Search engines, speed, easter egg (2026-12-31)
+- `add_share_tags()` in `scripts/build.py` writes each page's description (reviews: writer and opening of the text), canonical address and schema.org data (album reviews: Review of a MusicAlbum with writer and score). Titles say ביקורת אלבום / ביקורת הופעה.
+- Rubik is served from `site-src/static/fonts` (variable font, OFL), not from Google. `deploy/htaccess` compresses text files and lets browsers keep styles, scripts and fonts for a year (their address changes through `?v=`; `version()` must cover every file they depend on). Pages stay at the server's 10 minutes.
+- Links are prefetched on hover or press where the browser supports it (speculation rules in `base.html`).
+- `site-src/templates/janitor.txt`: ASCII drawing of the logo, in the source of every page. Leave it in; it is an easter egg.
+- NEXT, decided: move hosting from DreamHost to Cloudflare Pages (free plan, up to 20,000 files; CNAME for hasharat.haoneg.com, the haoneg.com domain itself does not move). Needs a 404.html, and covers/ and photos/ (only on the server and the owner's Mac) included in the upload.

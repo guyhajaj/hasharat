@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "_macros.html" import tile with context %}
-{% set title = w.name ~ " | כותבים | השרת העיוור" %}
-{% set desc = "הביקורות של " ~ w.name %}
+{% set title = w.name ~ " | ביקורות מוזיקה | השרת העיוור" %}
+{% set desc = "ביקורות המוזיקה של " ~ w.name ~ " מארכיון השרת העיוור, על " ~ (w.reviews | map(attribute="heading") | join(", ")) %}
 {% set current = "writers" %}
 {% block content %}
 <div class="wrap page-head writer-head">
