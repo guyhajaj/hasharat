@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "_macros.html" import tile with context %}
-{% set title = a.name ~ " | אמנים | השרת העיוור" %}
-{% set desc = "ביקורות על " ~ a.name %}
+{% set title = a.name ~ " | ביקורות אלבומים | השרת העיוור" %}
+{% set desc = "ביקורות על " ~ a.name ~ " מארכיון השרת העיוור: " ~ (a.reviews | map(attribute="album") | select | unique | join(", ")) %}
 {% set current = "artists" %}
 {% block content %}
 <div class="wrap page-head">

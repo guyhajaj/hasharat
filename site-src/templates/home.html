@@ -4,6 +4,7 @@
 {% set desc = "ארכיון ביקורות המוזיקה של אתר השרת העיוור, 2001–2011" %}
 {% set current = "home" %}
 {% block content %}
+<link rel="preload" href="search.json?v={{ ver }}" as="fetch" crossorigin>
 <section class="today" aria-labelledby="today-h">
   <div class="wrap">
     <div class="today-top">

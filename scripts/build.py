@@ -447,7 +447,7 @@ def main():
                 r["year"] if r.get("year") and r["year"] >= 1920 else 0, 1 if r.get("has_cover") else 0, r["date"] or "", r["art"], r["glabel"], 1 if r["live"] else 0] for r in allr]
     with open(os.path.join(out, "search.json"), "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, separators=(",", ":"))
-    add_share_tags(out, {f"reviews/{r['id']}.html": (r["teaser"], f"covers/{r['id']}-1000.jpg" if r["has_cover"] else None)
+    add_share_tags(out, {f"reviews/{r['id']}.html": (r["teaser"], f"covers/{r['id']}-1000.jpg" if r["has_cover"] else None, review_data(r))
                          for r in site.reviews.values()})
     write_seo(out, n_pages)
     print(f"{len(site.reviews)} reviews, {len(site.artists)} artists, {len(site.writers)} writers, {n_pages} pages -> {out}/")
@@ -457,9 +457,9 @@ def version(data):
     """Short stamp of everything the scripts, styles and search files depend on. Added to their addresses (?v=...),
     because the server lets browsers keep those files for a day or two."""
     h = hashlib.sha1()
-    paths = [data] + [os.path.join(ROOT, "data", n) for n in ("magazine.json", "overrides.json", "articles.json", "live.json")] + \
+    paths = [data] + [os.path.join(ROOT, "data", n) for n in ("magazine.json", "overrides.json", "articles.json", "live.json", "captions.json")] + \
             [os.path.join(ROOT, "archive", "covers-hires.json")] + \
-            [os.path.join(HERE, n) for n in ("build.py", "build_mag.py", "build_search.py")] + \
+            [os.path.join(HERE, n) for n in ("build.py", "build_clean.py", "build_mag.py", "build_search.py")] + \
             [os.path.join(SRC, "static", n) for n in ("app.js", "style.css", "janitor.png")]
     for p in paths:
         if os.path.exists(p):
@@ -471,9 +471,35 @@ def version(data):
 SITE_URL = "https://hasharat.haoneg.com/"
 
 
+def shorten(text, n):
+    text = " ".join(text.split())
+    return text if len(text) <= n else text[:n].rsplit(" ", 1)[0].rstrip(" ,;:-\u2013") + "\u2026"
+
+
+def review_data(r):
+    """schema.org description of a review: what was reviewed, who wrote it, when, and the score if there is one."""
+    d = {"author": {"@type": "Person", "name": r["writer_ent"]["name"], "url": f"{SITE_URL}writers/{r['writer_ent']['id']}.html"},
+         "inLanguage": "he"}
+    if r["date"]:
+        d["datePublished"] = r["date"]
+    if r["live"]:
+        return {"@type": "Article", "headline": r["heading"], **d}
+    album = {"@type": "MusicAlbum", "name": r["album"] or r["heading"], "byArtist": {"@type": "MusicGroup", "name": r["artist"]["name"]}}
+    if r["has_cover"]:
+        album["image"] = f"{SITE_URL}covers/{r['id']}-1000.jpg"
+    if r.get("year") and r["year"] >= 1920:
+        album["datePublished"] = str(r["year"])
+    if r.get("rating"):
+        d["reviewRating"] = {"@type": "Rating", "ratingValue": r["rating"], "bestRating": 10, "worstRating": 0}
+    if r["editorial"]:
+        d["headline"] = r["editorial"]
+    return {"@type": "Review", "itemReviewed": album, **d}
+
+
 def add_share_tags(out, extra):
-    """Preview tags for links shared on WhatsApp, Facebook etc., added to every built page from its own
-    title and description. extra: {page: (better description or None, picture or None)}; pages without
+    """For search engines and for links shared on WhatsApp, Facebook etc., added to every built page from its own
+    title and description: description, the page's one address (canonical), schema.org data, preview tags.
+    extra: {page: (better description or None, picture or None, schema.org data or None)}; pages without
     a picture of their own get assets/share.png."""
     for dirpath, _, files in os.walk(out):
         for fn in files:
@@ -487,20 +513,30 @@ def add_share_tags(out, extra):
             desc = re.search(r'<meta name="description" content="(.*?)">', page, re.S)
             if not title or not desc:
                 continue
-            better, picture = extra.get(rel, (None, None))
-            text = html.unescape(re.sub(r"<[^>]+>", " ", better or "")) or html.unescape(desc[1])
-            text = " ".join(text.split())
-            if len(text) > 200:
-                text = text[:200].rsplit(" ", 1)[0] + "\u2026"
+            better, picture, data = extra.get(rel, (None, None, None))
+            text = shorten(html.unescape(re.sub(r"<[^>]+>", " ", better or "")) or html.unescape(desc[1]), 200)
+            url = SITE_URL + ("" if rel == "index.html" else rel)
+            by = (data or {}).get("author", {}).get("name")
+            search_text = shorten((f"מאת {by}: " if better and by else "") + text, 200)
+            meta = f'<meta name="description" content="{html.escape(search_text)}">\n<link rel="canonical" href="{url}">'
+            if data is None and rel == "index.html":
+                data = {"@type": "WebSite", "name": "השרת העיוור", "url": SITE_URL, "inLanguage": "he"}
+            elif data is None and rel.split("/")[0] in ("mag", "articles"):
+                data = {"@type": "Article", "headline": html.unescape(title[1]).split(" | ")[0], "inLanguage": "he"}
+            if data:
+                data = {"@context": "https://schema.org", **data, "url": url}
+                if data["@type"] != "WebSite":
+                    data["publisher"] = {"@type": "Organization", "name": "השרת העיוור", "url": SITE_URL}
+                meta += '\n<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
             tags = [("og:site_name", "השרת העיוור"), ("og:locale", "he_IL"),
                     ("og:type", "article" if rel.split("/")[0] in ("reviews", "mag", "articles") else "website"),
                     ("og:title", html.unescape(title[1])), ("og:description", text),
-                    ("og:url", SITE_URL + ("" if rel == "index.html" else rel)),
+                    ("og:url", url),
                     ("og:image", SITE_URL + (picture or "assets/share.png"))]
             block = "".join(f'<meta property="{k}" content="{html.escape(v)}">\n' for k, v in tags)
             block += f'<meta name="twitter:card" content="{"summary" if picture else "summary_large_image"}">\n'
             with open(path, "w", encoding="utf-8") as f:
-                f.write(page[:desc.end()] + "\n" + block + page[desc.end():].lstrip("\n"))
+                f.write(page[:desc.start()] + meta + "\n" + block + page[desc.end():].lstrip("\n"))
 
 
 def write_seo(out, _n):
