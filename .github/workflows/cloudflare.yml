@@ -6,7 +6,7 @@ name: Deploy site to Cloudflare Pages
 on:
   push:
     branches: [main]
-    paths: ["data/**", "scripts/build.py", "scripts/build_clean.py", "scripts/build_mag.py", "scripts/build_search.py", "scripts/check_site.py", "site-src/**", "deploy/_headers", "archive/covers-hires.json", "archive/writer-photos.json", ".github/workflows/cloudflare.yml"]
+    paths: ["data/**", "scripts/build.py", "scripts/build_clean.py", "scripts/build_links.py", "scripts/build_mag.py", "scripts/build_search.py", "scripts/check_site.py", "site-src/**", "deploy/_headers", "archive/covers-hires.json", "archive/writer-photos.json", ".github/workflows/cloudflare.yml"]
   workflow_dispatch:
 
 concurrency: cloudflare
