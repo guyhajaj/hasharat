@@ -1,7 +1,7 @@
 # hasharat.co.il rebuild: status
 
 Read-only static archive of the Hebrew music-review site "The Blind Janitor" (השרת), rebuilt from the Wayback Machine.
-Goal: static HTML + JSON, hosted on a subdomain at the owner's DreamHost (hasharat.haoneg.com, live). Deploys run via GitHub Actions with a limited login in repo Secrets; never ask for credentials in chat.
+Goal: static HTML + JSON, hosted on Cloudflare Pages at hasharat.haoneg.com. Deploys run via GitHub Actions with a limited token in repo Secrets; never ask for credentials in chat.
 Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews with by-artist and by-reviewer indexes, 2) magazine articles and lists, 3) forum.
 
 ## Working agreement with the owner
@@ -25,15 +25,18 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 - Archive download (Actions): reviews 2,290/2,290, letters 48/49, writers 374/498.
 
 ## Live site and deployment (READ THIS BEFORE CHANGING THE SITE)
-- MOVING TO CLOUDFLARE PAGES (started 2026-12-31). Pushes to `main` now deploy to the Pages project `hasharat` through `.github/workflows/cloudflare.yml` (secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`). The DreamHost deploy below only runs by hand, and hasharat.haoneg.com stays on DreamHost until its DNS is switched. Every Cloudflare upload replaces the whole site, so covers and writer photos come from `site-pictures.zip` in the GitHub release `pictures` (made by `tools/pack_pictures.py` on the owner's Mac; after replacing it, run the workflow by hand). `scripts/check_site.py` stops the deploy if a picture is missing. Caching rules: `deploy/_headers`.
-- The site is LIVE and open to everyone at https://hasharat.haoneg.com (a DreamHost subdomain; https works). It is a static site: plain HTML + JSON, no server code.
-- How a change goes live: edit `site-src/` (templates, CSS, JS), `scripts/build*.py` or `data/`, open a pull request, merge it (the owner has allowed Claude to merge PRs in this repo itself). A push to `main` that touches `data/**`, `scripts/build.py`, `site-src/**`, `deploy/**`, `archive/covers-hires.json` or the workflow starts `.github/workflows/deploy.yml`. It builds the site (`python3 scripts/build.py --out .out`, Python 3.12 + jinja2), copies `deploy/htaccess` to `.htaccess`, and uploads by SFTP with `lftp` into the server folder `hasharat.haoneg.com`. It takes a few minutes; the Actions tab shows a green tick when done. Changes to other files (for example this file, `tools/`) do NOT trigger a deploy. `workflow_dispatch` lets the owner run it by hand from the Actions tab.
-- Deploy never deletes anything on the server (`mirror -R --only-newer`, `covers/` excluded), so a page removed from the build stays on the server until the owner deletes it by SFTP. Mention this when removing or renaming pages.
-- Secrets (repo Settings > Secrets): `SFTP_HOST`, `SFTP_USER`, `SFTP_PASSWORD`, a limited SFTP login. Never ask for credentials in chat.
-- Covers: all uploaded by the owner by hand with an SFTP app into `covers/` on the server (upload FINISHED). They are not in git and the deploy never touches that folder. 1,879 of 2,283 reviews have a cover; the rest show the placeholder art. New or replaced covers: the owner uploads the files again by hand.
-- Every deploy uses GitHub Actions minutes. Batch changes into one pull request. `scripts/budget.py` counts ALL runs in the repo (including deploys) against its LIMIT of 800 for the archive download, which is already used up; deploys are not blocked by it.
-- To preview locally: `python3 scripts/build.py --out .out --copy-covers` (needs jinja2, beautifulsoup4).
-- Old-site paths are not redirected. `deploy/htaccess` sets UTF-8 and caching only.
+- Public address: https://hasharat.haoneg.com. Hosting is Cloudflare Pages (free plan), project `hasharat`; its own address, https://hasharat.pages.dev, is hidden from search engines and is never used publicly. The haoneg.com domain and its DNS stay at DreamHost, with a CNAME for `hasharat`.
+- DNS SWITCH: PENDING (2026-12-31). Until it is done, hasharat.haoneg.com still shows the DreamHost copy from 2026-12-31. Order: add the custom domain in Cloudflare first, then in DreamHost remove hosting for the subdomain only and add the CNAME `hasharat` -> `hasharat.pages.dev`. Delete this line when done.
+- How a change goes live: edit `site-src/`, `scripts/build*.py` or `data/`, open a pull request, merge it (the owner has allowed Claude to merge PRs in this repo itself). A push to `main` that touches the paths listed in `.github/workflows/cloudflare.yml` builds the site and uploads it, in about 2 minutes. Changes to other files (this file, `tools/`) do not deploy. It can also be run by hand from the Actions tab.
+- Every upload replaces the whole site: a page removed from the build is gone from the site.
+- Covers and writer photos are not in git. They are in `site-pictures.zip`, attached to the GitHub release `pictures`. To add or replace pictures: put the files in `covers-to-upload/` (or `writer-photos/`) on the owner's Mac, run `python3 tools/pack_pictures.py`, replace the zip in the release, then run the workflow by hand. `scripts/check_site.py` stops the deploy if a picture is missing or a plan limit is passed (20,000 files, 25 MB a file; the site has about 11,700 files).
+- Addresses have no `.html` (`/reviews/13526`). Templates still write file names; `clean_links()` in `build.py` shortens the links at the end of the build, and `app.js` writes them short. Cloudflare redirects the old `.html` addresses. `artists`, `search` etc. are both a page and a folder; the page wins.
+- `404.html` is shown for unknown addresses. Caching rules are in `deploy/_headers`.
+- Secrets (repo Settings > Secrets): `CLOUDFLARE_API_TOKEN` (Pages: Edit only), `CLOUDFLARE_ACCOUNT_ID`, and the old `SFTP_HOST`, `SFTP_USER`, `SFTP_PASSWORD`. Never ask for credentials in chat.
+- Fallback: `.github/workflows/deploy.yml` uploads to DreamHost by SFTP, only when run by hand. It never deletes and does not touch `covers/` and `photos/` there. `deploy/htaccess` makes the short addresses work on Apache. Can be removed, with the SFTP secrets and the server files, once Cloudflare has run well for a couple of weeks.
+- Local preview: `python3 scripts/build.py --out .out --copy-covers`, then `npx wrangler@4 pages dev .out` (a plain file server does not know the short addresses).
+- Google Search Console is verified by a DNS record on haoneg.com.
+- Old-site (hasharat.co.il) paths are not redirected.
 
 ## Open site questions (not decided)
 - Search-engine indexing: DECIDED, allowed (robots.txt + sitemap). Sitemap submitted to Google Search Console (2026-12-24); no social-sharing tags yet.
@@ -45,7 +48,7 @@ Owner: reads Hebrew, wants minimal work on their side. Priorities: 1) reviews wi
 
 ## Pending
 Nothing is queued.
-- Optional, on the owner's side: upload the hand-picked Secret Love cover (13526) by SFTP; 37 album reviews still have no cover; delete stale `reviews/0.html` and `artists/0.html` on the server.
+- Optional: 37 album reviews still have no cover.
 - Out of scope (owner, 2026-12-24): the forum, Hebrew/English artist-name matching, redirects from old URLs.
 
 ## Data notes
@@ -55,6 +58,8 @@ Nothing is queued.
 - `search.json` record: [id, artist, album, editorial title, writer, genre slug, review year, rating, release year, cover file, date ISO, art string, genre label].
 - `scripts/build.py` reads covers from `archive/covers-hires.json` (the old-image manifest is unused).
 - The sandbox Claude works in cannot reach archive.org, musicbrainz.org or coverartarchive.org, so downloads cannot be tested there. Python urllib fails certificate checks on the owner's Mac; use system `curl`.
+
+(Older notes below mention uploading by SFTP and the DreamHost server; the section "Live site and deployment" is the current one.)
 
 ## Manual covers and corrections (segment 2 built)
 - `tools/manual-covers.html` (made by `python3 tools/make_manual_page.py`; Chrome only) lists published, non-live reviews without a cover. Covers are cropped to the largest centered square and saved as `<id>.jpg` (max 1200), `-1000`, `-400` into `covers-to-upload/`; progress and artist/album edits go to `covers-manual-work.json` in the project folder. "Re-crop saved covers" fixes covers saved by the earlier, non-cropping version.
@@ -109,7 +114,6 @@ Single articles still wait.
 
 ## Search engines, speed, easter egg (2026-12-31)
 - `add_share_tags()` in `scripts/build.py` writes each page's description (reviews: writer and opening of the text), canonical address and schema.org data (album reviews: Review of a MusicAlbum with writer and score). Titles say ביקורת אלבום / ביקורת הופעה.
-- Rubik is served from `site-src/static/fonts` (variable font, OFL), not from Google. `deploy/htaccess` compresses text files and lets browsers keep styles, scripts and fonts for a year (their address changes through `?v=`; `version()` must cover every file they depend on). Pages stay at the server's 10 minutes.
+- Rubik is served from `site-src/static/fonts` (variable font, OFL), not from Google. `deploy/_headers` lets browsers keep styles, scripts and fonts for a year (their address changes through `?v=`; `version()` must cover every file they depend on). Pages are checked for changes on every visit.
 - Links are prefetched on hover or press where the browser supports it (speculation rules in `base.html`).
 - `site-src/templates/janitor.txt`: ASCII drawing of the logo, in the source of every page. Leave it in; it is an easter egg.
-- NEXT, decided: move hosting from DreamHost to Cloudflare Pages (free plan, up to 20,000 files; CNAME for hasharat.haoneg.com, the haoneg.com domain itself does not move). Needs a 404.html, and covers/ and photos/ (only on the server and the owner's Mac) included in the upload.
