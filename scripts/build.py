@@ -323,7 +323,7 @@ def main():
     args = ap.parse_args()
 
     with open(args.data, encoding="utf-8") as f:
-        reviews = build_clean.load(f)
+        reviews = build_clean.load_reviews(f)
     overrides = load_overrides(os.path.join(ROOT, "data", "overrides.json"))
     skip = set(overrides.get("exclude", []))
     shows_path = os.path.join(os.path.dirname(args.data), "live.json")  # concert reviews (scripts/extract_articles.py)
